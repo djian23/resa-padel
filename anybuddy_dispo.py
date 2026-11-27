@@ -38,7 +38,7 @@ def get(path, params=None, retries=4):
         headers["Authorization"] = f"Bearer {key}"
     for attempt in range(retries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=10) as r:
                 return json.load(r)
         except urllib.error.HTTPError as e:
             if e.code in (403, 429, 500, 502, 503) and attempt < retries - 1:
@@ -70,7 +70,7 @@ def find_centers(city=None, query=None, activity="padel"):
 
 
 def center_details(center_id):
-    """Renvoie (nom du club, {serviceId: nom de la piste})."""
+    """Renvoie (nom du club, {serviceId: nom de la piste}, adresse)."""
     d = get(f"/v1/centers/{center_id}")
     resources = {r["id"]: r.get("name") for r in d.get("resources", [])}
     courts, counter = {}, {}
@@ -80,7 +80,7 @@ def center_details(center_id):
         courts[s["id"]] = (
             s.get("name") or resources.get(s.get("resourceId")) or f"Terrain {counter[s.get('serviceTypeId')]}"
         )
-    return d.get("name", center_id), courts
+    return d.get("name", center_id), courts, d.get("address") or {}
 
 
 def availabilities(center_id, day_from, day_to, activity="padel"):
@@ -111,8 +111,7 @@ def scrape_center(center, a, day_from, day_to):
     slots = [x for x in slots if a.hfrom <= x["startDateTime"][11:16] <= a.hto]
     if not slots:
         return []  # pas besoin d'appeler le détail du club
-    name, courts = center_details(cid)
-    addr = center.get("address") or {}
+    name, courts, addr = center_details(cid)
     rows = []
     for slot in slots:
         start = slot["startDateTime"]
