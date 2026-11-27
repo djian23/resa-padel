@@ -5,6 +5,8 @@ Utilise l'API publique en lecture seule documentée sur
 https://api.anybuddyapp.com/doc/disponibilites
 
 Exemples :
+    python3 anybuddy_dispo.py --format csv -o dispo_france.csv     # tous les clubs de France
+    python3 anybuddy_dispo.py --list-clubs -o clubs.csv            # liste des clubs seulement
     python3 anybuddy_dispo.py --city paris
     python3 anybuddy_dispo.py --city lyon --date 2026-12-05 --days 3 --from 18:00 --to 22:00
     python3 anybuddy_dispo.py --center 4padel-paris-20 --format csv > dispo.csv
@@ -19,6 +21,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, datetime, timedelta
 
 API = "https://api.anybuddyapp.com"
@@ -101,12 +104,47 @@ def booking_link(center_id, sport, start, duration, service_id):
     return f"https://www.anybuddyapp.com/fr/club/{center_id}/{sport}?{q}"
 
 
+def scrape_center(center, a, day_from, day_to):
+    """Renvoie la liste des créneaux d'un club (dicts prêts à exporter)."""
+    cid = center["id"]
+    slots = availabilities(cid, day_from, day_to, a.sport)
+    slots = [x for x in slots if a.hfrom <= x["startDateTime"][11:16] <= a.hto]
+    if not slots:
+        return []  # pas besoin d'appeler le détail du club
+    name, courts = center_details(cid)
+    addr = center.get("address") or {}
+    rows = []
+    for slot in slots:
+        start = slot["startDateTime"]
+        for s in slot.get("services", []):
+            if a.duration and s.get("duration") not in a.duration:
+                continue
+            rows.append(
+                {
+                    "club_id": cid,
+                    "club": name.strip(),
+                    "ville": addr.get("city"),
+                    "code_postal": addr.get("postalCode"),
+                    "date": start[:10],
+                    "heure": start[11:16],
+                    "duree_min": s.get("duration"),
+                    "piste": courts.get(s["id"], s["id"]),
+                    "prix_eur": round((s.get("discountPrice") or s.get("price") or 0) / 100, 2),
+                    "lien": booking_link(cid, a.sport, start, s.get("duration"), s["id"]),
+                }
+            )
+    return rows
+
+
 def main():
-    p = argparse.ArgumentParser(description="Scrape les disponibilités Anybuddy")
+    p = argparse.ArgumentParser(description="Scrape les disponibilités Anybuddy (par défaut : tous les clubs de France)")
     g = p.add_mutually_exclusive_group()
-    g.add_argument("--city", help="ville (ex: paris)")
+    g.add_argument("--city", help="limiter à une ville (ex: paris)")
     g.add_argument("--center", action="append", help="id de club (répétable), ex: 4padel-paris-20")
     p.add_argument("--query", help="filtre texte sur le nom du club")
+    p.add_argument("--country", default="FR", help="code pays (FR, ES, BE, CH) ou 'all' (défaut: FR)")
+    p.add_argument("--include-non-partners", action="store_true",
+                   help="interroger aussi les clubs non partenaires (ils n'ont normalement aucun créneau)")
     p.add_argument("--sport", default="padel", help="padel, tennis, squash, badminton... (défaut: padel)")
     p.add_argument("--date", default=date.today().isoformat(), help="premier jour YYYY-MM-DD (défaut: aujourd'hui)")
     p.add_argument("--days", type=int, default=1, help="nombre de jours (défaut: 1)")
@@ -114,67 +152,74 @@ def main():
     p.add_argument("--to", dest="hto", default="23:59", help="heure de début max HH:MM")
     p.add_argument("--duration", type=int, action="append", help="durée en minutes (répétable), ex: 90")
     p.add_argument("--format", choices=["table", "csv", "json"], default="table")
-    p.add_argument("--delay", type=float, default=1.0, help="pause entre clubs en secondes (défaut: 1)")
+    p.add_argument("-o", "--output", help="fichier de sortie (défaut: écran)")
+    p.add_argument("--workers", type=int, default=4, help="requêtes en parallèle (défaut: 4)")
+    p.add_argument("--delay", type=float, default=0.5, help="pause après chaque club, par worker (défaut: 0.5 s)")
+    p.add_argument("--list-clubs", action="store_true", help="liste seulement les clubs, sans les créneaux")
     a = p.parse_args()
-
-    if not a.city and not a.center and not a.query:
-        a.city = "paris"
 
     day_from = date.fromisoformat(a.date)
     day_to = day_from + timedelta(days=a.days - 1)
 
     if a.center:
-        center_ids = a.center
+        centers = [{"id": c} for c in a.center]
     else:
-        center_ids = [c["id"] for c in find_centers(a.city, a.query, a.sport)]
-        print(f"{len(center_ids)} club(s) trouvé(s)", file=sys.stderr)
+        centers = find_centers(a.city, a.query, a.sport)
+        total = len(centers)
+        if a.country.lower() != "all":
+            centers = [c for c in centers if (c.get("address") or {}).get("country", "").upper() == a.country.upper()]
+        if not a.include_non_partners:
+            centers = [c for c in centers if c.get("isPartner")]
+        print(f"{total} club(s) {a.sport} sur Anybuddy, {len(centers)} retenu(s) "
+              f"(pays={a.country}, {'tous' if a.include_non_partners else 'partenaires seulement'})", file=sys.stderr)
 
-    rows = []
-    for i, cid in enumerate(center_ids):
-        if i:
-            time.sleep(a.delay)
+    out = open(a.output, "w", newline="", encoding="utf-8") if a.output else sys.stdout
+
+    if a.list_clubs:
+        w = csv.writer(out)
+        w.writerow(["club_id", "club", "ville", "code_postal", "pays", "partenaire", "lat", "lon"])
+        for c in centers:
+            ad, loc = c.get("address") or {}, c.get("location") or {}
+            w.writerow([c["id"], c.get("name"), ad.get("city"), ad.get("postalCode"), ad.get("country"),
+                        c.get("isPartner"), loc.get("lat"), loc.get("lon")])
+        return
+
+    def job(center):
         try:
-            name, courts = center_details(cid)
-            slots = availabilities(cid, day_from, day_to, a.sport)
+            return center["id"], scrape_center(center, a, day_from, day_to), None
         except Exception as e:  # un club en erreur ne doit pas bloquer les autres
-            print(f"[{cid}] erreur ({e}), ignoré", file=sys.stderr)
-            continue
-        n = 0
-        for slot in slots:
-            start = slot["startDateTime"]
-            if not (a.hfrom <= start[11:16] <= a.hto):
-                continue
-            for s in slot.get("services", []):
-                if a.duration and s.get("duration") not in a.duration:
-                    continue
-                n += 1
-                rows.append(
-                    {
-                        "club_id": cid,
-                        "club": name,
-                        "date": start[:10],
-                        "heure": start[11:16],
-                        "duree_min": s.get("duration"),
-                        "piste": courts.get(s["id"], s["id"]),
-                        "prix_eur": round((s.get("discountPrice") or s.get("price") or 0) / 100, 2),
-                        "lien": booking_link(cid, a.sport, start, s.get("duration"), s["id"]),
-                    }
-                )
-        print(f"[{cid}] {n} créneau(x)", file=sys.stderr)
+            return center["id"], [], e
+        finally:
+            time.sleep(a.delay)
+
+    rows, errors, done = [], [], 0
+    with ThreadPoolExecutor(max_workers=max(1, a.workers)) as ex:
+        for fut in as_completed([ex.submit(job, c) for c in centers]):
+            cid, r, err = fut.result()
+            done += 1
+            rows += r
+            if err:
+                errors.append(cid)
+                print(f"\n[{cid}] erreur ({err}), ignoré", file=sys.stderr)
+            if sys.stderr.isatty():
+                print(f"\r{done}/{len(centers)} clubs, {len(rows)} créneaux", end="", file=sys.stderr)
+            elif done % 50 == 0 or done == len(centers):
+                print(f"{done}/{len(centers)} clubs, {len(rows)} créneaux", file=sys.stderr)
+    print(f"\nTerminé : {len(rows)} créneau(x) dans {len({r['club_id'] for r in rows})} club(s), "
+          f"{len(errors)} club(s) en erreur", file=sys.stderr)
 
     rows.sort(key=lambda r: (r["date"], r["heure"], r["club"], r["piste"] or ""))
 
     if a.format == "json":
-        json.dump(rows, sys.stdout, ensure_ascii=False, indent=2)
-        print()
+        json.dump(rows, out, ensure_ascii=False, indent=2)
     elif a.format == "csv":
-        w = csv.DictWriter(sys.stdout, fieldnames=list(rows[0]) if rows else ["club"])
+        w = csv.DictWriter(out, fieldnames=list(rows[0]) if rows else ["club"])
         w.writeheader()
         w.writerows(rows)
     else:
         for r in rows:
-            print(f"{r['date']} {r['heure']}  {r['duree_min']:>3} min  {r['prix_eur']:>6.2f} €  {r['club']} — {r['piste']}")
-        print(f"\n{len(rows)} créneau(x)", file=sys.stderr)
+            print(f"{r['date']} {r['heure']}  {r['duree_min']:>3} min  {r['prix_eur']:>6.2f} €  "
+                  f"{r['club']} ({r['ville']}) — {r['piste']}", file=out)
 
 
 if __name__ == "__main__":

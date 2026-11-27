@@ -1,0 +1,582 @@
+club_id,club,ville,code_postal,pays,partenaire,lat,lon
+2b-sport-villeurbanne,2B Sports,Villeurbanne,69100,FR,True,45.7846303,4.899064999999999
+2v2-padel-club-cormeilles-en-parisis,2v2 Padel Club,Cormeilles-en-Parisis,95240,FR,True,48.9549464,2.1895657
+3set-padel-chateaugiron,3Set Padel,Châteaugiron,35410,FR,True,48.03996799999999,-1.518899
+4padel-amiens-amiens,4PADEL Amiens,Amiens,80000,FR,True,49.9091574,2.2678688
+4padel-antony-morangis,4PADEL Antony,Antony,92160,FR,True,48.7317934,2.3073859
+4padel-argenteuil,4PADEL Argenteuil,Argenteuil,95100,FR,True,48.94979800000001,2.2103022
+4padel-cao-saint-denis,4PADEL CAO Saint-Denis,Saint-Denis,93200,FR,True,48.9253037,2.3566689
+4padel-challans-sallertaine,4PADEL Challans,Sallertaine,85300,FR,True,46.854672,-1.904159
+4padel-dijon-chevigny-saint-sauveur,4Padel Dijon,Chevigny-Saint-Sauveur,21800,FR,True,47.30215399999999,5.114277
+4padel-epinay-sur-seine,4PADEL Epinay,Épinay-sur-Seine,93800,FR,True,48.9546321,2.3332385
+le-five-annemasse-ville-la-grand,4PADEL / Le Five Annemasse,Ville-La-Grand,74100,FR,True,46.20676,6.279689
+4padel-bordeaux,4PADEL / Le Five   - Bordeaux,Bordeaux,33300,FR,True,44.87939679999999,-0.5586086
+4padel-le-five-champigny-sur-marne,4PADEL / Le Five - Champigny,Champigny-Sur-Marne,94500,FR,True,48.81903699999999,2.52545
+4padel-creteil,4PADEL / Le Five - Créteil,Créteil,94000,FR,True,48.7641651,2.4706016
+4padel-le-five-dunkerque,4PADEL / Le Five - Dunkerque,Dunkerque,59640,FR,True,51.01442669999999,2.3483329
+4padel-le-five-lens-lievin,4PADEL / Le Five - Lens / Liévin,Liévin,62800,FR,True,50.4292546,2.7426168
+le-five-marville-la-courneuve,4PADEL / Le Five - Marville - La Courneuve,La Courneuve,93120,FR,True,48.9347906,2.3829802
+le-five-moulins-les-metz,4PADEL / Le Five - Metz,Moulins-Lès-Metz,57160,FR,True,49.0663241,6.1433778
+4-padel-le-five-mulhouse-wittenheim,4PADEL / Le Five - Mulhouse,Wittenheim,68270,FR,True,47.7980792,7.310996
+4padel-limoges,4PADEL Limoges,Limoges,87100,FR,True,45.8712004,1.262561
+4-padel-merignac,4Padel Mérignac,Mérignac,33700,FR,True,44.8425365,-0.6858385
+4-padel-montreuil,4PADEL Montreuil,Montreuil,93100,FR,True,48.8614857,2.4650819
+4padel-neuville-conflans-neuville-sur-oise,4Padel Neuville-Conflans,Neuville-sur-Oise,95000,FR,True,49.00706109999999,2.0757851
+4padel-orleans-fleury-les-aubrais,4PADEL Orléans-Fleury,Fleury-Les-Aubrais,45400,FR,True,47.94078409999999,1.9373914
+4padel-paris-20,4PADEL Paris 20,Paris,75020,FR,True,48.8533632,2.4154745
+4padel-reims,4PADEL Reims,Reims,51100,FR,True,49.2680685,4.0384329
+4padel-ronchin-ronchin,4PADEL Ronchin,Ronchin,59790,FR,True,50.6117093,3.1067155
+4padel-rouen,4PADEL Rouen,Le Petit Quevilly,76140,FR,True,49.4275777,1.0480207
+4-padel-saint-ouen-saint-ouen-sur-seine,4Padel Saint-Ouen ,Saint-Ouen-sur-Seine,93400,FR,True,48.9132499,2.3414176
+4padel-saint-priest,4PADEL Saint-Priest,Saint-Priest,69800,FR,True,45.71132,4.9170085
+4padel-seclin,4PADEL Seclin,Seclin,59113,FR,True,50.5459326,3.0456563
+4padel-strasbourg-eckbolsheim,4PADEL / Soccer Park - Strasbourg,Eckbolsheim,67201,FR,True,48.5896773,7.681115500000001
+4padel-torcy-vaires-sur-marne,4PADEL Torcy,Vaires-sur-Marne,77360,FR,True,48.8640928,2.6431535
+4padel-valenciennes-petite-foret,4PADEL Valenciennes,Petite-Forêt,59494,FR,True,50.3814649,3.4710951
+4padel-velizy-velizy-villacoublay,4PADEL Vélizy,Vélizy-Villacoublay,78140,FR,True,48.78189450000001,2.1781283
+acacia-tennis-padel-squash-carcassonne,Acacia Academy - Cité des sports ,Carcassonne,11000,FR,True,43.2170955,2.3630081
+ace-padel-evry-courcouronnes,Ace padel,Évry-Courcouronnes,91080,FR,True,48.6269257,2.4068161
+ace-padel-club-colomiers,Ace padel Club,Colomiers,31770,FR,True,43.6188031,1.3434
+ermont-act,Act Ermont ,Ermont,95120,FR,True,48.97902248717956,2.262356296325674
+auc-tennis-padel-aix-provence,Aix Université Club (Auc Tennis),Aix-En-Provence,13100,FR,True,43.511361,5.466158
+albert-tennis-stade,Albert Tennis Stade,Albert,80300,FR,True,50.0069749,2.6598117
+aldea-padel-villabe,Aldea Padel,Villabé,91280,FR,True,48.5845204,2.4452417
+all-in-padel-macon-charnay-les-macon,ALL IN PADEL Mâcon ,Charnay-lès-Mâcon,71850,FR,True,46.28837110000001,4.780842
+amicale-tennis-guadeloupe,Amicale Tennis Club Guadeloupe,Le Gosier,97190,FR,True,16.21895258160639,-61.51875182012937
+andrezieux-boutheon-tc,Andrezieux Boutheon (Tc),Andrezieux boutheon,42160,FR,True,45.5264318,4.2620909
+api-padel-basse-ham,Api Padel,Basse-Ham,57970,FR,True,49.37764809999999,6.2244132
+area-padel-caen-verson,Area Padel Caen,Verson,14790,FR,True,49.1582391,-0.459736
+arena-18-caudan,Arena 18,Caudan,56850,FR,True,47.7811928,-3.3327897
+arena-complexe-bessines-bessines,Arena complexe Bessines,Bessines,79000,FR,True,46.30723829999999,-0.4872791
+arena-padel-lannion,Arena Padel ,Lannion,22300,FR,True,48.7463834,-3.4820369
+arena-padel-niort-niort,Arena Padel Niort ,Niort,79000,FR,True,46.3375451,-0.4030194
+armoric-sports-brezillet-ploufragan,Armoric Sports Brézillet,Ploufragan,22000,FR,True,48.49866480000001,-2.766495
+armoric-sports-plerin,Armoric Sports Plérin,Plérin,22190,FR,True,48.5364411,-2.7638532
+arsenal-padel-tarbes,Arsenal Padel,Tarbes,65000,FR,True,43.2414853,0.0828877
+as-entremont-rixheim,As Entremont Rixheim,Rixheim,68170,FR,True,47.7548687,7.386844200000001
+as-mantaise-mantes-la-jolie,As Mantaise Tennis,Mantes-la-Jolie,78200,FR,True,48.9997614,1.7162553
+asptt-grand-lyon-saint-priest,Asptt Grand Lyon,Saint-Priest,69800,FR,True,45.722931,4.936492
+at-grand-tours,Association Tennis Grand Tours,Tours,37000,FR,True,47.37796785605457,0.727843468786622
+sarcellois-tc-ass,ASS Tennis Padel Sarcellois,Sarcelles,95200,FR,True,48.983627,2.382156
+astarac-padel-mirande,Astarac Padel,Mirande,32300,FR,True,43.50452,0.399494
+tennis-padel-lucois,As Tennis Padel Lucois,Le Luc,83340,FR,True,43.3864127,6.3069044
+tarnos-turbomeca-asc,Astt Tennis Padel Safran,Tarnos,40220,FR,True,43.537859,-1.489696
+atlas-padel-club-saint-geours-de-maremne,Atlas Padel club,Saint-Geours-de-Maremne,40230,FR,True,43.70938,-1.233973
+avenue-padel-fuveau-fuveau,Avenue Padel Fuveau,Fuveau,13710,FR,True,43.45255,5.5444764
+b14-bondoufle,B14,Bondoufle,91070,FR,True,48.62262606558699,2.380063200524898
+bad-pad-morangis,BAD PAD,Morangis,91420,FR,True,48.6943535,2.3377682
+ball-in-dor-dreux-dreux,Ball In d'Or Dreux,Dreux,28100,FR,True,48.7468231,1.3611978
+banana-padel-crest,Banana Padel ,Crest,26400,FR,True,44.73231759999999,5.0006761
+barbezieux-tc-barbezieux-saint-hilaire,Barbezieux Tennis Club,Barbezieux-Saint-Hilaire,16300,FR,True,45.47956988575318,-0.15936001457213633
+base-de-loisirs-du-forez-saint-just-saint-rambert,Base de loisirs du Forez,Saint-Just-Saint-Rambert,42170,FR,True,45.4980876,4.2613144
+bbr-padel-carpentras,BBR Padel,Carpentras,84200,FR,True,44.0370685,5.0338249
+beaumont-le-roger-tc,Beaumont Le Roger Tc,Beaumont le roger,27170,FR,True,49.07493138388174,0.778120106778182
+belleffet-saint-marcel-les-valence,Bell'effet,Saint-Marcel-lès-Valence,26320,FR,True,44.9743737,4.9450068
+bergerac-tennis-club-bergerac,Bergerac Tennis Club ,Bergerac,24100,FR,True,44.84056683257284,0.4993466713027761
+biarritz-olympique,Biarritz Olympique,Biarritz,64200,FR,True,43.48268226457415,-1.535624279345702
+big-five-padel-saint-brice-sous-foret,Big Five & Padel,Saint-Brice-sous-Forêt,95350,FR,True,48.9896813,2.3615885
+big-padel-merignac,Big Padel, Mérignac,33700,FR,True,44.8287376,-0.6799839999999999
+big-padel-bergerac-creysse-creysse,Big Padel Bergerac Creysse,Creysse,24100,FR,True,44.84731,0.5303720000000001
+boomsy-saint-malo-saint-malo,BOOMSY Saint-Malo,Saint-Malo,35400,FR,True,48.6375778,-1.9891233
+bourg-de-peage-tc,Bourg De Peage Tc,Bourg-de-peage,26300,FR,True,45.03429029999999,5.064517899999999
+bourgenay-padel-club-talmont-saint-hilaire,Bourgenay Padel Club ,Talmont-Saint-Hilaire,85440,FR,True,46.4462683,-1.6789719
+brison-st-innocent-t-plus,Brison St Innocent T Plus,Brison saint innocent,73100,FR,True,45.73457176886016,5.892558752670283
+buenavista-padel-club-camblanes-et-meynac,Buenavista Padel club,Camblanes-et-Meynac,33360,FR,True,44.7693508,-0.4675743000000001
+camping-sunelia-air-marin-vias-plage,Camping Club L'Air Marin, Vias Plage,34450,FR,True,43.302177,3.422602
+camping-de-la-plage-sainte-marie-la-mer,Camping de la Plage,Sainte-Marie-la-Mer,66470,FR,True,42.7393182,3.0345215
+camping-del-padel-les-avenieres-veyrins-thuellin,Camping Del Padel,Les Avenières Veyrins-Thuellin,38630,FR,True,45.634286147178074,5.571845655017098
+cap-7-padel-marseille,Cap 7 Padel,Marseille,13010,FR,True,43.2757763,5.4068253
+cap-padel-coquelles,Cap Padel,Coquelles,62231,FR,True,50.9299759,1.8499853
+caramel-padel-club-croix,Caramel padel club,Croix,59170,FR,True,50.679255,3.140603
+carre-padel-moissy-cramayel,Carré Padel,Moissy-Cramayel,77550,FR,True,48.6205905,2.5708172
+casaperta-padel-club-pancheraccia,Casaperta Padel Club,Aleria,20270,FR,True,42.1732696,9.4213659
+casa-riviera-sport-spa-le-plessis-robinson,Casa Riviera Padel & Spa,Le Plessis-Robinson,92350,FR,True,48.7845661,2.2781318
+castellas-padel-chateauneuf-les-martigues,Castellas Padel,Châteauneuf-les-Martigues,13220,FR,True,43.3926263,5.1416327
+c-chartres-tennis,C'Chartres Tennis,Chartres,28000,FR,True,48.4602636,1.4871987
+cedres-cote-club-castres,Cèdres Côté Club,Castres,81100,FR,True,43.59819299999999,2.289527
+central-club-notre-dame-doe,Central Club ,Notre-Dame-d'Oé,37390,FR,True,47.4377905,0.694301
+centre-sportif-les-bruyeres-pau,Centre Sportif Les Bruyères,Pau,64000,FR,True,43.315338136775246,-0.3367965209014989
+mairie-de-champniers-champniers,Champniers - Pauline Déroulède,Champniers,16430,FR,True,45.7106194,0.2100315
+chantilly-tennis,Chantilly Tennis Club,Chantilly,60500,FR,True,49.1989326457145,2.4680571878356883
+chassieu-tennis,Chassieu Tennis,Chassieu,69680,FR,True,45.746369,4.958138
+chateau-de-luzac-lussac,Château de Lussac,Lussac,33570,FR,True,44.9510851,-0.0950119
+chateau-leognan-leognan,Château Léognan,Léognan,33850,FR,True,44.7061715,-0.6385525
+chatuzange-le-goubet-tc,Chatuzange Le Goubet Tc,Chatuzange le goubet,26300,FR,True,44.99842001671105,5.093064588360612
+chez-pape-padel-avignon,Chez Papé Padel,Avignon,84140,FR,True,43.9392818,4.8516887
+chiquita-padel-malemort-malemort,Chiquita Padel Malemort,Malemort,19360,FR,True,45.1631814,1.5628576
+club-45-chateaurenard,Club 45 Padel ,Châteaurenard,13160,FR,True,43.8775302,4.8340081
+cocoon-padel-club-saint-aubin-celloville,Cocoon Padel Club,Saint-Aubin-Celloville,76520,FR,True,49.394415,1.181121
+coco-padel-saint-leu,Coco Padel,Saint-Leu,97436,FR,True,46.227638,2.213749
+commune-de-beine-nauroy-beine-nauroy,Commune de Beine-Nauroy,Beine-Nauroy,51490,FR,True,49.24981543060679,4.207414870671954
+ville-de-galargues-galargues,Commune de Galargues,Galargues,34160,FR,True,43.7699019,4.0225776
+communes-de-gouvernes-gouvernes,Commune de Gouvernes,Gouvernes,77400,FR,True,48.8618858,2.6955235
+commune-de-saint-gence-saint-gence,Commune de Saint-Gence,Saint-Gence,87510,FR,True,45.92499767914133,1.139475878118139
+commune-de-saint-sauves-dauvergne-saint-sauves-dauvergne,COMMUNE DE SAINT-SAUVES D’AUVERGNE,Saint-Sauves-d'Auvergne,63950,FR,True,45.60984800000001,2.6862541
+mairie-saint-drezery-saint-drezery,Commune Saint-Drézéry,Saint-Drézéry,34160,FR,True,43.733340042818256,3.9785434238037176
+concept-ball-champforgeuil,Concept Ball,Champforgeuil,71530,FR,True,46.8198042,4.8450066
+coquelicot-padel-boissy-saint-leger,Coquelicot Padel,Boissy-Saint-Léger,94470,FR,True,48.7598477,2.4963897
+country-club-de-barbossi-mandelieu-la-napoule,Country Club de Barbossi ,Mandelieu-la-Napoule,06210,FR,True,43.5249068,6.915119499999999
+cpadel-club-virsac,C'Padel Club,Virsac,33240,FR,True,45.0167081,-0.4297682
+crocodils-servian,Crocodil's,Servian,34290,FR,True,43.3882522,3.3116827
+brigode-villeneuve-ascq,Cs Brigode-Villeneuve D'Ascq,Villeneuve D'Ascq,59650,FR,True,50.631367406542765,3.1575106637542616
+cysoing-padel-club-cysoing,Cysoing Padel Club,Cysoing,59830,FR,True,50.5738575,3.2127175
+dardilly-champagne-tennis,Dardilly Champagne (Tennis Club),Champagne au mont d or,69410,FR,True,45.80135857917494,4.771109941069809
+davezieux-tennis,Davezieux Tennis Club,Davezieux,07430,FR,True,45.2517509,4.702939499999999
+delso-padel-valmont,Delso Padel,Valmont,57730,FR,True,49.08723029999999,6.7162829
+tc-denain,Denain Tennis Padel la Porte du Hainaut,Denain,59220,FR,True,50.3245151,3.4037155
+domaine-des-forges-forges-les-eaux,Domaine de Forges,Forges-les-Eaux,76440,FR,True,49.6078324,1.5317549
+domaine-de-grosmesnil-cottevrard,Domaine de Grosmesnil,Cottévrard,76850,FR,True,49.642218,1.208715
+domaine-de-la-navicelle-le-pradet,Domaine de la Navicelle,Le Pradet,83220,FR,True,43.09649539999999,6.045806499999999
+domaine-de-lassy-luzarches,Domaine de Lassy ,Lassy,95270,FR,True,49.103534600443105,2.4416880019607667
+domaine-padel-gaillac-gaillac,Domaine Padel Gaillac,Gaillac,81600,FR,True,43.9092249,1.9176286
+endaia-padel-club-hendaye,Endaia Padel Club,Hendaye,64700,FR,True,43.3447408,-1.7714803
+enjoy-padel-lancon-provence,Enjoy Padel,Lançon-Provence,13680,FR,True,43.5811202,5.2104361
+epibal-epinal,Epibal,Épinal,88000,FR,True,48.18829969999999,6.473068199999999
+escapad-champigny-sur-marne-champigny-sur-marne,Escapad Champigny sur Marne,Champigny-sur-Marne,94500,FR,True,48.8202985,2.5261979
+escapad-lille-lille,ESCAPAD Lille,Lille,59777,FR,True,50.6372213,3.0742948
+es-massy,Es Massy,Massy,91300,FR,True,48.736581223354385,2.253240473332978
+espace-padel-argentan-ecouche-les-vallees,Espace Padel Argentan,Écouché-les-Vallées,61200,FR,True,48.7262309,-0.0537803
+espace-verberie,Espace Sport ,Verberie,60410,FR,True,49.3195966,2.7594387
+esprit-padel-la-boisse-la-boisse,Esprit Padel La Boisse,La Boisse,01120,FR,True,45.8455146,5.0551781
+esprit-padel-macon-saint-andre-de-bage,Esprit Padel Mâcon,Saint-André-de-Bâgé,01380,FR,True,46.2919367,4.9140136
+esprit-padel-saint-priest-saint-priest,Esprit Padel Saint-Priest,Saint-Priest,69800,FR,True,45.7101155,4.974216699999999
+estan-padel-estancarbon,Estan Padel,Estancarbon,31800,FR,True,43.109814,0.8013796
+etoile-de-pompadour-beyssac,Etoile De Pompadour,Beyssac,19230,FR,True,45.383336,1.397599
+factory5-soissons,Factory5 Soissons,Soissons,02200,FR,True,49.391375,3.334986
+family-parc-biguglia,Family Parc,Biguglia,20620,FR,True,42.632395,9.4399398
+five-arena-meaux,Five Arena,Meaux,77100,FR,True,48.9539465,2.9154573
+flixecourt-tc-flixecourt,Flixecourt Tennis Club,Flixecourt,80420,FR,True,50.013805,2.075931
+aquaboulevard-de-paris,Forest Hill Aquaboulevard De Paris,Paris,75015,FR,True,48.831068040016255,2.2758409214264086
+forest-hill-marnes-la-coquette,Forest Hill La Marche Marnes-La-Coquette,Marnes-La-Coquette,92430,FR,True,48.8375342,2.1658083
+forest-hill-nanterre-la-defense,Forest Hill Nanterre-La Défense,Nanterre,92000,FR,True,48.8881434,2.2075495
+forest-hill-versailles,Forest Hill Versailles,Versailles,78000,FR,True,48.8136415,2.1251566
+forever-padel-canejan,Forever Padel,Canéjan,33610,FR,True,44.7736765,-0.6503384
+frenchy-padel-la-reole,Frenchy Padel,La Réole,33190,FR,True,44.58318389999999,-0.07418219999999999
+full-padel-limoges,Full Padel,Limoges,87280,FR,True,45.8751919,1.2719977
+galaxy-padel-poitiers-mignaloux-beauvoir,Galaxy Padel Poitiers,Mignaloux-Beauvoir,86550,FR,True,46.5644274,0.4098832
+gard-o-padel-generac,Gard O Padel,Générac,30510,FR,True,43.7434006,4.3451659
+ginga-stadium-merignac,Ginga Stadium,Mérignac,33700,FR,True,44.81810309999999,-0.678014
+girondins-bordeaux,Girondins de Bordeaux,Merignac,33700,FR,True,44.8490013,-0.7080379
+gisors-tc,Gisors Tc,Gisors,27140,FR,True,49.2827519,1.7711355
+glaz-padel-dinard,Glaz Padel,Dinard,35800,FR,True,48.6159313,-2.0631003
+gm-padel-santeny,GM Padel,Santeny,94440,FR,True,48.7167433,2.566925700000001
+gones-padel-irigny,Gones Padel,Irigny,69540,FR,True,45.6928888,4.8255401
+grain-de-sport-ger,Grains De Sport,Ger,64530,FR,True,43.2504043,-0.08696
+gravity-padel-arena-buhl-lorraine,Gravity Padel Arena ,Buhl-Lorraine,57400,FR,True,48.725246,7.084579000000001
+grinta-padel-jasseron,Grinta Padel,Jasseron,01250,FR,True,46.212764,5.308853
+gsem-nice,Gsem Nice,Nice,06300,FR,True,43.7450337,7.303040999999999
+gs-padel-saint-meard-de-gurcon,G.S Padel,Saint-Méard-de-Gurçon,24610,FR,True,44.9174898,0.1868266
+guignicourt-union-sportive,Guignicourt Union Sportive,Guignicourt,02190,FR,True,49.43996622086175,3.9631935143941064
+tennis-haguenau,Haguenau Tennis Club,Haguenau,67500,FR,True,48.80058011184293,7.76070699364015
+hangar-24-nantes,Hangar 24,Nantes,44200,FR,True,47.1997218,-1.5622117
+haut-padel-25-valdahon,Haut Padel 25,Valdahon,25800,FR,True,47.14596479999999,6.3287732
+hola-padel-saint-medard-en-jalles,Hola Padel,Saint-Médard-en-Jalles,33160,FR,True,44.88009,-0.6893849999999999
+hombourg-haut-tc,Hombourg Haut Tc,Hombourg haut,57470,FR,True,49.1249839,6.772664799999999
+home-padel-meaux,Home Padel,Meaux,77100,FR,True,48.9605204,2.9137276
+hoops-factory-mons-en-barul,Hoops Factory,Mons-en-Barœul,59370,FR,True,50.6388129,3.0967374
+tennis-soorts-hossegor-odyssey,Hossegor Tennis club ,Soorts-Hossegor,40150,FR,True,43.66246766037978,-1.4205422111144972
+hpadel-le-padel-du-ried-jebsheim,HPadel le Padel du Ried,Jebsheim,68320,FR,True,48.12364940000001,7.474032999999999
+indoor64-lescar,Indoor64,Lescar,64230,FR,True,43.3235778,-0.4419531
+indoor-center-narbonne,Indoor Center,Narbonne,11100,FR,True,43.1575,2.9677778
+inner-padel-argentre-du-plessis,Inner Padel,Argentré-du-Plessis,35370,FR,True,48.052776,-1.160684
+inside-sport-reims,Inside Sport,Reims,51100,FR,True,49.23074339999999,4.0793776
+io-padel-le-chateau-doleron,IO Padel ,Le Château-d'Oléron,17480,FR,True,45.8697014,-1.2095225
+it-padel-tregueux,IT Padel,Trégueux,22950,FR,True,48.4922419,-2.7687561
+jlna-padel-lisle-sur-la-sorgue,JLNA Padel,L'Isle-sur-la-Sorgue,84800,FR,True,43.92225029999999,5.0350014
+jonzac,Jonzac Atc,Jonzac,17500,FR,True,45.45044,-0.4461365
+jura-padel-chassal-molinges,Jura Padel,Chassal-Molinges,39360,FR,True,46.3530543,5.7578173
+kervel-padel-chateaugiron,Kervel Padel,Châteaugiron,35410,FR,True,48.042036,-1.512703
+la-bajada-semoy,La Bajada,Semoy,45400,FR,True,47.9250148,1.9573044
+la-bulle-padel-club-charentilly,La Bulle Padel Club,Charentilly,37390,FR,True,47.4648322,0.6211154999999999
+la-centrale-sport-co-saint-bauzille-de-putois, LA CENTRALE SPORT & CO,Saint-Bauzille-de-Putois,34190,FR,True,43.8880687,3.7411907
+la-chataigneraie-tc,La Chataigneraie,Rueil malmaison,92500,FR,True,48.860683,2.174536
+lagord-tennis-squash,Lagord Tennis Squash,Lagord,17140,FR,True,46.19428449999999,-1.158713
+la-maison-du-padel-verquigneul,La Maison du Padel,Verquigneul,62400,FR,True,50.49032829999999,2.6572179
+la-raquette-villeneuve-d-ascq-lille,La Raquette,Villeneuve-D'Ascq,59650,FR,True,50.628756899553835,3.1537408981475856
+latribu-padel-bauge-en-anjou-bauge-en-anjou,Latribu Padel Baugé-en-Anjou,Baugé-en-Anjou,49150,FR,True,47.5384044,-0.0952302
+latribu-padel-domerat-domerat,Latribu Padel Domérat,Domérat,03410,FR,True,46.357109,2.5475569
+latribu-padel-la-fleche-la-fleche,Latribu Padel La FLeche,La Flèche,72200,FR,True,47.706453,-0.087508
+la-tribu-padel-saint-remy-sur-durolle,Latribu Padel Saint Remy sur Durolle,Saint-Rémy-sur-Durolle,63550,FR,True,45.896553,3.603428799999999
+latribu-padel-sautron-sautron,Latribu Padel Sautron,Sautron,44880,FR,True,47.2665605,-1.6818087
+lattes-padel-club-lattes,Lattes Padel Club,Lattes,34970,FR,True,43.587274,3.916036
+tennis-club-la-bauquiere-allauch,Lb13 Padel Tennis Club,Allauch,13190,FR,True,43.333991205342826,5.48036821114922
+complexe-13-puma, Le 13,Marseille,13014,FR,True,43.3335545,5.3705378
+le-cercle-du-padel-simiane-collongue,Le Cercle Du Padel,Simiane-Collongue,13109,FR,True,43.4292177,5.4186345
+le-complexe-vezenobres-vezenobres,Le complexe Vézénobres,Vézénobres,30360,FR,True,44.0625454,4.1243249
+le-coucou-sportif-cocumont,Le Coucou Sportif,Cocumont,47250,FR,True,44.4512753,0.0231602
+court-padel-hyere,Le Court Padel Hyeres,Hyères,83400,FR,True,43.1098362305019,6.103653495700847
+le-f-padel-saint-sauveur-des-landes,Le F Padel,Saint-Sauveur-des-Landes,35133,FR,True,48.33935049999999,-1.3041784
+le-lob-padel-ploemeur,Le Lob Padel,Ploemeur,56270,FR,True,47.73754,-3.456481
+lempdes-padel-lempdes,Lempdes Padel,Lempdes,63370,FR,True,45.7806411,3.1985792
+le-padel-du-parc-arles,Le Padel du Parc,Arles,13200,FR,True,43.670874,4.631449
+le-padel-wellness-le-thillay,LE PADEL WELLNESS,Le Thillay,95500,FR,True,48.9952185,2.478748
+le-par-4-ploneour-lanvern,Le Par 4,Plonéour-Lanvern,29720,FR,True,47.8695427,-4.2443278
+lepark-servon-servon,LePark Servon,Servon,77170,FR,True,48.7119047,2.5771201
+le-petit-filet-duisans,Le Petit Filet,Duisans,62161,FR,True,50.30557289999999,2.7248971
+le-petit-gazon-le-touvet,Le Petit Gazon,Le Touvet,38660,FR,True,45.3503506,5.947223699999999
+le-punto-boucau,Le Punto,Boucau,64340,FR,True,43.524377,-1.465558
+le-qg-padel-saint-laurent-des-arbres,Le QG Padel,Saint-Laurent-des-Arbres,30126,FR,True,44.058601,4.715388
+le-rebond-des-joueurs-hem,Le Rebond des Joueurs,Hem,59510,FR,True,50.6530678,3.2056526
+le-rebond-maubourguet-maubourguet,Le Rebond Maubourguet,Maubourguet,65700,FR,True,43.48737,0.083338
+le-rebond-noyon-noyon,Le Rebond Noyon,Noyon,60400,FR,True,49.573816,3.0257567
+le-set-le-bignon,LE SET Nantes,Le Bignon,44140,FR,True,47.1246543,-1.5066691
+le-shaft-lille,Le Shaft,Lille,59000,FR,True,50.6172491,3.0843324
+lesigny-usc-lesigny,Lesigny Usc,Lesigny,77150,FR,True,48.7396439,2.6084138
+la-jeunesse-sportive-de-coulaines-coulaines,Les Jeunesses Sportives De Coulaines,Coulaines,72190,FR,True,48.02510830000001,0.2148196
+le-stadium-compiegne,Le Stadium,Compiègne,60200,FR,True,49.4283235,2.8488186
+le-temple-tarbes,Le temple,Tarbes,65000,FR,True,43.23152169999999,0.0453532
+le-temple-five-center-perpignan,Le Temple Five Center,Perpignan,66000,FR,True,42.6851653,2.8541333
+le-wam-wambrechies,Le Wam,Wambrechies,59118,FR,True,50.678744,3.047075
+lexclusif-pirey,L'exclusif,Pirey,25480,FR,True,47.2528008,5.9658944
+limoges-bas-fargeas-tennis,Limoges Bas Fargeas Tennis,Limoges,87000,FR,True,45.820023,1.285136
+live-padel-selestat,LIVE PADEL,Sélestat,67600,FR,True,48.252041,7.432843999999999
+lodyssee-padel-saint-folquin,L'odyssée Padel,Saint-Folquin,62370,FR,True,50.95135510000001,2.1310404
+lopen5-fontaine-le-comte,L'Open5,Fontaine-le-Comte,86240,FR,True,46.52926309385038,0.27917711841584314
+lusopadel-chagny,LUSOPADEL,Chagny,71150,FR,True,46.90932303661921,4.767245893161407
+lyon-7-lyon,Lyon 7,Lyon,69007,FR,True,45.7407318384582,4.841570828836059
+lyon-padel-vv-vaulx-en-velin,Lyon V&V Padel ,Vaulx-en-Velin,69120,FR,True,45.77487120000001,4.9096776
+tennis-magny-vexin,Magny (Tc),Magny en vexin,95420,FR,True,49.151161105506944,1.7834036362152217
+maire-arles-sur-tech-arles-sur-tech,Mairie Arles sur tech,Arles-sur-Tech,66150,FR,True,42.45688196267741,2.6285557195739884
+mairie-croissy-beaubourg-croissy-beaubourg,Mairie Croissy Beaubourg,Croissy-Beaubourg,77183,FR,True,48.830946,2.661471
+mairie-de-cambrin-cambrin,Mairie de Cambrin,Cambrin,62149,FR,True,50.5091313,2.7438274
+mairie-de-guillac-guillac,Mairie de Guillac,Guillac,33420,FR,True,44.80384064782755,-0.21180532645874273
+mairie-de-st-alban-sur-limagnole-saint-alban-sur-limagnole,Mairie de Saint Alban sur Limagnole,Saint-Alban-sur-Limagnole,48120,FR,True,44.7811615,3.3864222
+mairie-des-arcs-sur-argens-les-arcs,Mairie Des Arcs-sur-Argens,Les Arcs,83460,FR,True,43.4458129778463,6.476357733621225
+marie-de-wallers-wallers,Mairie de Wallers,Wallers,59135,FR,True,50.37338700000001,3.3927614
+mairie-ignaux-ignaux,Mairie Ignaux,Ignaux,09110,FR,True,42.73173849627955,1.841960670639029
+mairie-saint-victor-et-melvieu-saint-victor-et-melvieu,Mairie Saint Victor et Melvieu,Saint-Victor-et-Melvieu,12400,FR,True,44.051192,2.830621
+maison-padel-saint-jean-bournay,Maison Padel,Saint-Jean-de-Bournay,38440,FR,True,45.5007236,5.1195373
+make-it-padel-olivet,Make it padel,Olivet,45160,FR,True,47.8474537,1.9128332
+mamsoccer-5-padel-boisset-et-gaujac,Mam'soccer 5 Padel,Boisset-et-Gaujac,30140,FR,True,44.066049,4.017209
+marea-padel-santa-lucia-di-moriani,Marea padel,Santa-Lucia-di-Moriani,20230,FR,True,42.3896599,9.5305404
+marie-de-cheyssieu-cheyssieu,Marie de Cheyssieu,Cheyssieu,38550,FR,True,45.42508498263051,4.8353811607132124
+martillac-offside-martillac,Martillac Offside ,Martillac,33650,FR,True,44.720282,-0.534665
+max-arena-fontenay-le-comte,Max Arena,Fontenay-le-Comte,85200,FR,True,46.4481237,-0.8064376
+mb-horizon-padel-chateau-arnoux-saint-auban,MB Horizon Padel,Château-Arnoux-Saint-Auban,04160,FR,True,44.0804062,5.996077199999999
+mp-padel-bordeaux,Mb Padel,Sainte-Eulalie,33560,FR,True,44.9032358494055,-0.4921890171966603
+medullienne-tennis,Medullienne Tc (La),Castelnau de medoc,33480,FR,True,45.03203080000001,-0.7916137
+mezzavia-tennis,Mezzavia Tennis Club,Ajaccio,20167,FR,True,41.9505400870451,8.768652843902585
+migennes-asuc-migennes,Migennes A.S.U.C.,Migennes,89400,FR,True,47.9563058,3.5094048
+mirabel-piegon-tennis,Mirabel Piegon Tennis Club,Mirabel aux baronnies,26110,FR,True,44.30345,5.056585
+modern-squash-marseille,Modern Squash,Marseille,13014,FR,True,43.3325963,5.3742926
+moncourt-padel-moncourt-fromonville,Moncourt Padel,Moncourt-Fromonville,77140,FR,True,48.2969985,2.7056301
+mont2padel-mazerolles,Mont2Padel,Mazerolles,40090,FR,True,43.8906856,-0.4362235
+mont-blanc-padel-passy,MONT BLANC PADEL,Passy,74190,FR,True,45.9144559,6.6963446
+montelo-padel-savasse,Montelo Padel,Savasse,26740,FR,True,44.597083,4.763361
+montereau-cs,Montereau Cs,Montereau fault yonne,77130,FR,True,48.38787461665519,2.94140534893494
+montreal-la-cluse-as,Montreal La Cluse (As),Montreal la cluse,01460,FR,True,46.1844889,5.5756832
+moods-padel-sorgues,Moods Padel,Sorgues,84700,FR,True,44.00912599999999,4.887898
+mooving-arena-le-versoud,Mooving Arena,Le Versoud,38420,FR,True,45.228609,5.8756042
+moret-padel-moret-loing-et-orvanne,Moret Padel,Ecuelles,77250,FR,True,48.3698681,2.839394
+mortagne-au-perche-tc,Mortagne Au Perche Tc,Mortagne,61400,FR,True,48.5120138,0.5536930999999999
+moulins-les-metz-tc,Moulins Les Metz Tc,Moulins les metz,57160,FR,True,49.102728,6.113859
+mundo-padel-club-saint-mard,Mundo Padel Club,Saint-Mard,77230,FR,True,49.03486751691058,2.6800395264587573
+my-padel-indoor-montayral,My Padel Indoor,Montayral,47500,FR,True,44.4850709,0.9784484000000001
+my-sport-center-bueil,My Sport Center,Bueil,27730,FR,True,48.9418681,1.4377977
+new-padel-club-chambly,New Padel Club,Chambly,60230,FR,True,49.15933219999999,2.2499776
+ngo-padel-marange-silvange,N'GO Padel,Marange-Silvange,57535,FR,True,49.2306238,6.1440754
+no-ad-padel-cernay-les-reims,NOAD Padel Club,Cernay-lès-Reims,51420,FR,True,49.24067789999999,4.0910118
+noisiel-tc,Noisiel Tennis Club,Noisiel,77186,FR,True,48.8426554,2.6249737
+nokort-padel-indoor-villeneuve-sur-lot,Nokort Padel Indoor,Villeneuve-sur-Lot,47300,FR,True,44.397988,0.707819
+nr-soccer-5-grasse,NR Soccer 5,Grasse,06130,FR,True,43.6563385,6.934449400000001
+olympia-sports-pont-eveque,Olympia Sports,Pont-Évêque,38780,FR,True,45.5293273,4.9061188
+oustal-padel-carcasonne-carcassonne,Oustal Padel Carcasonne,Carcassonne,11000,FR,True,43.21250149999999,2.294595
+p3-by-marina-peypin,P3 By Marina,Peypin,13124,FR,True,43.397852,5.561425
+p4-padel-indoor-lancon-provence,P4 Padel Indoor,Lançon-Provence,13680,FR,True,43.5864461,5.1093806
+padel-15-paris,Padel 15,Paris,75015,FR,True,48.8298304,2.3047983
+squashbad33-bordeaux,Padel33 Bordeaux,Bordeaux,33300,FR,True,44.8891086,-0.5446331999999999
+padel33-bruges,Padel33 Bruges,Bruges,33520,FR,True,44.8956641,-0.604636
+padel33-gradignan,Padel33 Gradignan,Gradignan,33170,FR,True,44.7858084,-0.6007349
+padel33-merignac,Padel33 Mérignac,Mérignac,33700,FR,True,44.839315,-0.6932448
+padel33-villenave-villenave-dornon,Padel33 Villenave,Villenave-d'Ornon,33140,FR,True,44.78823,-0.526942
+padel4people-claye-souilly-claye-souilly,Padel4People Claye-Souilly,Claye-Souilly,77410,FR,True,48.947324851870974,2.658880917422266
+padel-82-saint-etienne-de-tulmont,Padel 82,Saint-Étienne-de-Tulmont,82410,FR,True,44.0504553,1.459351
+padel-95-pontoise,Padel 95,Pontoise,95300,FR,True,49.04773369999999,2.0788481
+padel-ac-tremblay-en-france,Padel AC Paris Nord - Roissy,Roissy en France ,95700,FR,True,48.9787741,2.5017769
+padel-altitude-crots,Padel Altitude,Crots,05200,FR,True,44.542004,6.4799235
+padel-and-co-saix,Padel And Co,Saïx,81710,FR,True,43.59152,2.154327
+padel-and-foot-strasbourg-bischheim,Padel And Foot Strasbourg,Bischheim,67800,FR,True,48.6275752,7.770196599999998
+padel-arena-isneauville,Padel Arena,Isneauville,76230,FR,True,49.503733,1.149542
+padel-arena-gaillon-saint-aubin-sur-gaillon,Padel Arena Gaillon,Saint-Aubin-sur-Gaillon,27600,FR,True,49.14284869999999,1.3113845
+padel-boulevard-aix-en-provence,Padel Boulevard,Aix-en-Provence,13290,FR,True,43.4959738,5.3520135
+padelbreak-bondues,PadelBreak Bondues,Bondues,59910,FR,True,50.722461,3.1255305
+padel-break-saint-saulve-bruay-sur-lescaut,PadelBreak Saint Saulve,Bruay-sur-l'Escaut,59860,FR,True,50.38976721514838,3.548410080950939
+padel-by-self-tulle,Padel by Self,Tulle,19000,FR,True,45.2424729,1.73693
+padel-camp-acheres,Padel Camp,Achères,78260,FR,True,48.9650871,2.0608321
+fc5-football-club-rosny-sur-seine,Padel Club ,Rosny-sur-Seine,78710,FR,True,48.994969,1.648947
+padel-club-flavacourtois-flavacourt,Padel Club Flava'courtois,Flavacourt,60590,FR,True,49.34022299999999,1.8300669
+padel-compagnie-senas,Padel & Compagnie,Sénas,13560,FR,True,43.74371989999999,5.0848106
+padel-cotiere-neyron,Padel Côtière,Neyron,01700,FR,True,45.8136335648263,4.932901193115229
+padel-de-saint-sever-saint-sever,Padel de Saint-Sever,Saint-Sever,40500,FR,True,43.7719,-0.56951
+padel-des-ancises-creuzier-le-neuf,Padel Des Ancises,Creuzier-Le-Neuf,03300,FR,True,46.1825708,3.4552683
+padel-district-sequedin,Padel District,Sequedin,59320,FR,True,50.6278538,2.9757821
+padel-dunois-saint-denis-lanneray,Padel Dunois,Saint-Denis-Lanneray,28200,FR,True,48.069768,1.307914
+padelea-les-mesneux,Padelea,Les Mesneux,51370,FR,True,49.2247563,3.9608658
+padel-eaunes-eaunes,Padel Eaunes,Eaunes,31600,FR,True,43.4353780105274,1.3585098822784225
+padel-evolution-digne-les-bains-digne-les-bains,Padel Evolution Digne-Les-Bains,Digne-les-Bains,04000,FR,True,44.0772445,6.2087638
+padel-factory-lescar,Padel Factory,Lescar,64230,FR,True,43.324064,-0.4341361
+padel-family-club-brebieres,Padel Family Club,Brebières,62117,FR,True,50.3423155,3.0313691
+padel-family-le-controis-en-sologne,Padel Family Contres,Le Controis-en-Sologne,41700,FR,True,47.4283553,1.4277402
+padel-farm-ambonnay,Padel Farm,Val De Livre,51150,FR,True,49.07837319999999,4.1699753
+padel-football-club-beauchamp,Padel Football club Beauchamp,Beauchamp,95250,FR,True,49.0175433,2.1771676
+padel-football-club-noyelles-sur-selle,Padel Football club Noyelles-sur-Selle,Noyelles-sur-Selle,59282,FR,True,50.2841039,3.387945
+padel-futur-dammarie-dammarie-les-lys,Padel Futur Dammarie,Dammarie-les-Lys,77190,FR,True,48.5182915,2.6238852
+padel-garden-cambrai-cambrai, Padel Garden Cambrai,Cambrai,59400,FR,True,50.1670273,3.2335711
+padel-ground-lescar-lescar,Padel Ground Lescar,Lescar,64230,FR,True,43.3178323,-0.4365399
+padel-hopps-aix-en-provence,Padel Hopps,Aix-en-Provence,13290,FR,True,43.4744435,5.3670886
+padel-horizon-lomme-lille,Padel Horizon Lomme,Lille,59160,FR,True,50.6539898,2.9873584
+padel-horizon-sucy-en-brie,Padel Horizon Sucy en Brie,Sucy En Brie,94370,FR,True,48.7741462,2.5036557
+padel-house-cenon,PADEL HOUSE,Cenon,33150,FR,True,44.8539767,-0.5225493999999999
+padelimite-graveson,Padelimite,Graveson,13690,FR,True,43.883319,4.7805989
+padel-in-graulhet-graulhet,Padel in Graulhet,Graulhet,81300,FR,True,43.7614768,1.9727881
+le-rouret-pv-padel-grospierres,Padelistes - Ardèche P&V,Grospierres,07120,FR,True,44.3802624,4.275004099999999
+les-padelistes-bercy-paris,Padelistes Bercy - Paris 12 ,Paris,75012,FR,True,48.8265488,2.3917122
+branville-pv-padel-branville,Padelistes - Branville P&V,Branville,14430,FR,True,49.267113,0.0223299
+belle-dune-pv-padel-fort-mahon-plage,Padelistes - Fort-Mahon P&V,Fort-Mahon-Plage,80120,FR,True,50.33357,1.5663935
+padelistes-quimper,Padelistes Quimper,Quimper,29000,FR,True,47.9622052,-4.081523199999999
+padeliste-soissons-belleu,Padelistes Soissons,Belleu,02200,FR,True,49.35606571659197,3.3275273081269363
+versus-padel-ploudaniel,Padel Klub,Ploudaniel,29260,FR,True,48.559182,-4.320857999999999
+padel-klub-morlaix-saint-martin-des-champs,Padel Klub Morlaix,Saint-Martin-des-Champs,29600,FR,True,48.5808249,-3.8629875
+padel-max-95-persan,Padel Max 95,Persan,95340,FR,True,49.1508634,2.2574258
+padelmouv-saint-dionisy,PadelMouv,Saint-Dionisy,30980,FR,True,43.808424,4.225909
+padelnblock-saint-avit,PadelNBlock,Saint-Avit,40090,FR,True,43.918464,-0.44781
+padel-occitanie-montauban,Padel Occitanie,Montauban,82000,FR,True,44.0326761,1.3720689
+padel-paradise-spay,Padel Paradise,Spay,72700,FR,True,47.9352307,0.1631731
+padel-paradise-montois-la-montagne,Padel Paradise Montois-la-Montagne,Montois-la-Montagne,57860,FR,True,49.2142057,6.0088425
+padel-passo-chartres,Padel Passo ,Chartres,28000,FR,True,48.4398912,1.5223404
+padel-pioline-aix-en-provence,Padel Pioline,Aix-en-Provence,13290,FR,True,43.50888614531709,5.406436127230854
+padel-pop-cergy,Padel POP,Cergy,95000,FR,True,49.039121,2.0788722
+soccer-rennais-rennes,Padel Rennais,Rennes,35000,FR,True,48.1003888,-1.7320165
+padel-rush-couture-boussey,Padel Rush,La Couture-Boussey,27780,FR,True,48.9064203,1.428772
+padel-sauvian-sauvian,Padel Sauvian,Sauvian,34410,FR,True,43.2959433,3.2439995
+padelshot-caen-mondeville,Padelshot Caen Mondeville,Mondeville,14120,FR,True,49.1568298,-0.3091582
+padelshot-clermont-ferrand-clermont-ferrand,Padelshot Clermont-Ferrand,Clermont-Ferrand,63100,FR,True,45.7903254,3.1364174
+padelshot-le-mans-saint-pavace,PadelShot Le Mans,Saint-Pavace,72190,FR,True,48.025204,0.194744
+padelshot-lille-lille,PadelShot Lille,Lille,59260,FR,True,50.6187461,3.1089423
+padelshot-lyon-craponne,Padelshot Lyon Craponne,Craponne,69290,FR,True,45.74745893023154,4.747738141104523
+padelshot-metz-woippy,PadelShot Metz,Woippy,57140,FR,True,49.1451678,6.1589423
+padelshot-reims-reims,Padelshot Reims,Reims,51100,FR,True,49.269751,4.0058265
+padelshot-rennes-chantepie,PadelShot Rennes,Chantepie,35135,FR,True,48.0871943,-1.6288231
+padelshot-rouen-barentin,PadelShot Rouen,Barentin,76360,FR,True,49.54038389999999,0.9640528
+padelshot-saint-etienne-saint-etienne,Padelshot Saint-Etienne,Saint-Étienne,42000,FR,True,45.46081885323636,4.39255635581969
+padelshot-saint-genis-laval-saint-genis-laval,PadelShot Saint-Genis-Laval,Saint-Genis-Laval,69230,FR,True,45.6920539,4.814157499999999
+padelshot-saint-quentin-en-yvelines-trappes,PadelShot Saint-Quentin-en-Yvelines,Trappes,78190,FR,True,48.76910729999999,1.9988067
+padelshot-la-ville-aux-dames-la-ville-aux-dames,Padelshot Tours - La Ville-Aux-Dames,La Ville-aux-Dames,37700,FR,True,47.3902747,0.7640928
+padelshot-tours-saint-pierre-des-corps,PadelShot Tours - St Pierre des Corps,Saint-Pierre-des-Corps,37700,FR,True,47.3808198,0.727467
+padel-signature-montauban,Padel Signature,Montauban,82000,FR,True,43.973584,1.322501
+padel-smi-marseille,Padel Smi Paulet,Marseille,13013,FR,True,43.3219912,5.4197738
+padel-sporting-club-evreux-evreux,Padel Sporting Club - Evreux,Évreux,27000,FR,True,49.019478,1.175679
+padel-squad-sainte-croix-en-plaine,Padel Squad,Sainte-Croix-en-Plaine,68127,FR,True,48.0202801,7.3746213
+padel-stadium-ecquevilly,Padel Stadium,Ecquevilly,78920,FR,True,48.9541507,1.9277576
+padel-st-bo-family-saint-bauzille-de-montmel,Padel St Bô Family,Saint-Bauzille-de-Montmel,34160,FR,True,43.769574,3.982975
+padel-st-do-saint-donat-sur-lherbasse,Padel St Do',Saint-Donat-sur-l'Herbasse,26260,FR,True,45.11668900000001,4.973044
+padel-street-soccer-valentigney,Padel Street Soccer,Valentigney,25700,FR,True,47.4496793,6.8372335
+padel-tennis-club-faramans-faramans,Padel Tennis Club Faramans,Faramans,38260,FR,True,45.393588,5.1760021
+padel-tolosa-albi-albi,Padel Tolosa Albi,Albi,81000,FR,True,43.933464,2.1895017
+padel-tolosa-carcassonne-carcassonne,Padel Tolosa Carcassonne,Carcassonne,11000,FR,True,43.2332696,2.3188619
+padel-tolosa-montauban,Padel Tolosa Montauban,Montauban,82000,FR,True,44.041299499999994,1.3624455851806827
+padel-tolosa-rodez-luc-la-primaube,Padel Tolosa Rodez,Luc-la-Primaube,12450,FR,True,44.3155635,2.5595359
+padel-tolosa-toulouse,Padel Tolosa Toulouse,Toulouse,31000,FR,True,43.5780868,1.476443
+padel-touch-arcachon,Padel Touch,La Teste-De-Buch,33260,FR,True,44.6076039,-1.1216239
+padel-up-21-chatillon-sur-seine,Padel Up 21,Châtillon-sur-Seine,21400,FR,True,47.875414619864344,4.566160053411861
+padel-zone-tarbes,Padel Zone,Tarbes,65000,FR,True,43.25476390000001,0.07245549999999999
+pad-five-lexy,PAD FIVE,Lexy,54720,FR,True,49.5086297,5.7136605
+palatium-lavau,Palatium,Lavau,10150,FR,True,48.3305526,4.1024295
+pa-padel-nieppe,PA Padel,Nieppe,59850,FR,True,50.68592334131455,2.839202801327505
+parc-koaland-menton,Parc Koaland ,Menton,06500,FR,True,43.7680388,7.4893004
+parc-praden-marguerittes,Parc Praden,Marguerittes,30320,FR,True,43.8591178,4.4316314
+paris-padel,Paris Padel,Paris,75020,FR,True,48.8742397,2.3888057
+passage-as,Passage As,Le passage,47520,FR,True,44.19085491476535,0.6042517716888574
+patapim-padel-et-nousty,Patapim Padel et +,Nousty,64420,FR,True,43.2732222,-0.2081484
+paul-louis-sport-le-pontet,PAUL & LOUIS SPORT,Le Pontet,84130,FR,True,43.9820573,4.8631969
+p-comme-padel-saint-martin-lez-tatinghem,P COMME PADEL,Saint-Martin-lez-Tatinghem,62500,FR,True,50.76307010000001,2.2283496
+pearl-padel-gerardmer,Pearl Padel,Gérardmer,88400,FR,True,48.071121,6.815678999999999
+pic-padel-sauteyrargues,Pic Padel,Sauteyrargues,34270,FR,True,43.8455299,3.919591
+platinium-padel-peyrolles-en-provence,Platinium Padel,Peyrolles-en-Provence,13860,FR,True,43.6561339,5.576677399999999
+play-and-chill-mayenne,PLAY AND CHILL,Mayenne,53100,FR,True,48.29224199999999,-0.6134959999999999
+player63-pont-du-chateau,Player63,Pont-du-Château,63430,FR,True,45.78735349999999,3.2241587
+player-77-mitry-mory,Player 77,Mitry-Mory,77290,FR,True,48.980156155312656,2.6235977381286713
+play-padel-alfortville,Play Padel Alfortville,Alfortville,94140,FR,True,48.7794817,2.4264332
+mairie-de-cherisy-cherisy,Pôle multi raquettes de Cherisy ,Cherisy,28500,FR,True,48.75196909747581,1.428287206251544
+pole-padel-belleville-en-beaujolais,Pole Padel,Belleville-en-Beaujolais,69220,FR,True,46.1013767,4.7306835
+pontoise-tc,Pontoise Tennis Club,Pontoise,95300,FR,True,49.04274909999999,2.0974746
+prisse-tennis,Prisse Tennis Club,Prisse,71960,FR,True,46.324599877474235,4.742877599861153
+provence-padel-chateauneuf-de-gadagne,Provence Padel,Châteauneuf-de-Gadagne,84470,FR,True,43.93779749999999,4.9504351
+punto-de-oro-vineuil,Punto de Oro Padel Club,Vineuil,41350,FR,True,47.5662797,1.379217
+pure-padel-la-roche-sur-yon-la-roche-sur-yon,Pure Padel La Roche-sur-Yon,La Roche-sur-Yon,85000,FR,True,46.6563795,-1.4391544
+pure-padel-montaigu-montaigu-vendee,Pure Padel Montaigu,Montaigu-Vendée,85600,FR,True,46.97003,-1.327385
+tennis-du-golf-de-la-boulie-versailles,Racing Club de France La Boulie,Versailles,78000,FR,True,48.78675301957728,2.150027022090142
+racket-world-saint-laurent-blangy,Racket World,Saint-Laurent-Blangy,62223,FR,True,50.2942294,2.7996332
+padel-rasteau,Rasteau Padel Club,Rasteau,84110,FR,True,44.2244898,4.9802266
+rc-padel-vallon-pont-darc,RC Padel,Vallon-Pont-d'Arc,07150,FR,True,44.4143603,4.3688449
+road-padel-house-grans,Road Padel House,Grans,13450,FR,True,43.60148466192913,5.070556033451843
+tennis-saint-paul-romans,Romans Tennis & Padel,Saint-Paul-Lès-Romans,26750,FR,True,45.0643521,5.0937203
+padel-versaille-versailles,Royal Padel Club : Trianon Palace Versailles,Versailles,78000,FR,True,48.80935419999999,2.1314021
+rue-le-crotoy-tennis,  Rue Le Crotoy Tennis Club,Rue des Roulettes ,80550,FR,True,50.2215042,1.6218749
+saint-andre-de-corcy-tcm,Saint Andre De Corcy (Tcm),St andre de corcy,01390,FR,True,45.9292843,4.956411399999999
+saint-avold-tc,Saint Avold Tc,Saint avold,57500,FR,True,49.107080755856714,6.700258755294799
+saint-florentin-es,Saint Florentin Es,Vergigny,89600,FR,True,47.9647594,3.721630899999999
+saint-maurice-beynost-tennis,Saint Maurice de Beynost Tennis et Padel,Saint-Maurice-de-Beynost,01700,FR,True,45.8261087,4.9866627
+saint-rambert-dalbon-saint-rambert-dalbon,Saint Rambert D'Albon,Saint-Rambert-d'Albon,26140,FR,True,45.300316,4.8173606
+sannois-oss,Sannois Oss ,Sannois,95110,FR,True,48.976844410875145,2.2431560846557463
+rochefort,SA Rochefort Tennis Squash Padel,Rochefort,17300,FR,True,45.925362,-0.9673229999999999
+sartrouville-tc,Sartrouville Tennis Club,Sartrouville,78500,FR,True,48.950382,2.181198
+senart-padel-combs-la-ville,Sénart Padel,Combs-la-Ville,77380,FR,True,48.6512842,2.5629122
+smash-club-lannion-lannion,Smash Club Lannion,Lannion,22300,FR,True,48.757625,-3.4580617
+smash-club-rixheim,Smash Club Rixheim,Rixheim,68170,FR,True,47.76164869999999,7.398284899999999
+smash-padel-castellet-signes,Smash Padel Castellet,Signes,83870,FR,True,43.2590619,5.7953928
+smash-padel-club-saint-denis-en-val,Smash Padel Club,Saint-Denis-en-Val,45560,FR,True,47.8660477,1.9670469
+smash-zone-le-mans,Smash Zone,Le Mans,72000,FR,True,48.017048,0.149851
+so-viriat,So Club,Viriat,01440,FR,True,46.2342734,5.2062156
+so-five-valence,So Five ,Valence,26000,FR,True,44.8963439,4.886743099999999
+spin-padel-88-epinal,Spin padel 88,Épinal,88000,FR,True,48.203931,6.457612999999999
+sport-dans-ma-ville-lyon,Sport dans la Ville,Lyon,69009,FR,True,45.781788409561784,4.809719481228645
+sport-events-bolbec,Sport Events,Bolbec,76210,FR,True,49.5702031,0.4821094
+sportfield-courbevoie-la-defense,Sportfield La Défense,Courbevoie,92400,FR,True,48.8908841,2.2513332
+sportfield-padel-rochelle,Sportfield La Rochelle,La Rochelle,17000,FR,True,46.1562778,-1.1874304
+sportfield-lyon,Sportfield Lyon 7,Lyon,69007,FR,True,45.741172,4.834447
+sportfield-lyon-part-dieu-lyon,Sportfield Lyon Part-Dieu,Lyon,69003,FR,True,45.7624144,4.8560915
+sportfield-bercy-paris,Sportfield Paris 12 - Bercy,Paris,75012,FR,True,48.82979779999999,2.3906819
+sportfield-paris,Sportfield Paris 16 - Tour Eiffel,Paris,75016,FR,True,48.851219,2.278951
+sport-in-park-saint-berthevin,Sport In Park,Saint-Berthevin,53940,FR,True,48.069874,-0.8061159999999999
+sportoo-goussainville,Sportoo,Goussainville,95190,FR,True,49.011953,2.4710265
+sport-set-issoire,SPORT SET,Issoire,63500,FR,True,45.532435,3.258287
+square-bourges-bourges,Square Bourges,Bourges,18000,FR,True,47.0602278,2.3613381
+squash-padel-club-parc-ducup-perpignan,Squash Padel Club Parc Ducup,Perpignan,66000,FR,True,42.6912958,2.8502511
+stade-montois-tennis-padel,Stade Montois Tennis Padel,Mont De Marsan,40000,FR,True,43.89765449999999,-0.4781051000000001
+le-stadium-saint-martin-de-la-lieue,Stadium,Saint-Martin-de-la-Lieue,14100,FR,True,49.1095269,0.2149703
+stadium-antibes-antibes,Stadium Antibes,Antibes,06600,FR,True,43.6121609,7.122323
+stadium-caen-epron,Stadium Caen,Épron,14610,FR,True,49.2202934,-0.3579389
+stadium-riom-riom,Stadium Riom,Riom,63200,FR,True,45.8970904,3.1376336
+stadium-thiais-thiais,Stadium Thiais,Thiais,94320,FR,True,48.7504867,2.3716764
+sud-padel-vailhauques,Sud Padel,Vailhauquès,34570,FR,True,43.64460252217491,3.73762808147581
+tc-challandais-challans,Tc Challandais,Challans,85300,FR,True,46.83401492131115,-1.8855389418335
+tc-de-surbourg,Tc De Surbourg,Surbourg,67250,FR,True,48.90895399999999,7.850128000000001
+tc-fonsorbes-fonsorbes,TC Fonsorbes,Fonsorbes,31470,FR,True,43.53277730000001,1.2363367
+tennis-frontignan,TC Frontignan,Frontignan,34110,FR,True,43.4492778,3.755445
+tchole-padel-club-coudeville-sur-mer,Tcholé Padel Club,Coudeville-sur-Mer,50290,FR,True,48.8686035,-1.5244629
+tc-la-celle-saint-cloud-la-celle-saint-cloud,T.C. LA CELLE SAINT-CLOUD,La Celle-Saint-Cloud,78170,FR,True,48.8420982,2.1163238
+tennis-la-roseraie-fontmerle-antibes,Tc La Roseraie Fontmerle,Antibes,06600,FR,True,43.581203,7.0959128
+tc-lezignan-corbieres-lezignan-corbieres,TC Lézignan Corbières,Lézignan-Corbières,11200,FR,True,43.2049639,2.7523163
+tennis-club-municipal-du-5eme-lyon,Tcm5 Lyon - Tennis Club Municipal Du 5ème,Lyon,69005,FR,True,45.74896400148253,4.779853998533623
+tc-montigny-en-gohelle,Tc Montigny En Gohelle,Montigny-en-gohelle,62640,FR,True,50.43114732888058,2.927570362849501
+tc-muyois,Tc Muyois,Le muy,83490,FR,True,43.469707519096865,6.554399069836427
+tc-pyrenees-bigorre-chis,TC Pyrénées Bigorre,Chis,65800,FR,True,43.29336079999999,0.1117134
+tc-ramatuellois-section,Tc Ramatuellois - Section,Ramatuelle,83350,FR,True,43.215199,6.615773000000001
+tc-roquebrune,Tc Roquebrune,Roquebrune sur argens,83520,FR,True,43.4426435776066,6.647659173610676
+tc-st-andre-de-la-roche-l-abadie,Tc St Andre De La Roche L'Abadie,St andre de la roche,06730,FR,True,43.74324284449668,7.286072271302793
+team-padel-saint-peray,Team Padel,Saint-Péray,07130,FR,True,44.9410184,4.8598836
+team-padel-mondragon,Team Padel Mondragon,Mondragon,84430,FR,True,44.247737,4.70855
+team-padel-mondragon-outdoor,Team Padel - Outdoor,Mondragon,84430,FR,True,44.2359359,4.7174062
+tennis-altitude-500-grasse,Tennis Altitude 500 Grasse,Grasse,06130,FR,True,43.6674,6.92125
+athletic-de-cambrai-cambrai,Tennis Athletic Club De Cambrai,Cambrai,59400,FR,True,50.171352,3.224197
+tcam-amiens,Tennis Club Amiens Métropole,Amiens,80080,FR,True,49.909790254969586,2.2896253938484357
+tc-auversois,Tennis Club Auversois,Auvers-Sur-Oise,95430,FR,True,49.0678935,2.1591666
+tennis-bailly-noisy-le-roi,Tennis Club Bailly Noisy Le Roi,Noisy le roi,78590,FR,True,48.83936260000001,2.0652364
+tennis-club-beaumontois-beaumont-de-lomagne,Tennis Club Beaumontois,Beaumont-de-Lomagne,82500,FR,True,43.878315154981784,0.9838774416641316
+tennis-biterrois-beziers,Tennis Club Biterrois,Béziers,34500,FR,True,43.36524221512675,3.216203172283163
+tennis-club-boulogne-sur-mer,Tennis Club Boulogne-Sur-Mer,Saint-Martin-Boulogne,62280,FR,True,50.72486462798571,1.617520392585672
+tennis-caluire-cuire,Tennis Club Caluire,Caluire Et Cuire    ,69300,FR,True,45.80351022081646,4.8690056441802865
+tennis-carpentras,Tennis Club Carpentras,Carpentras,84200,FR,True,44.052883,5.050495
+tennis-castelbriantais-chateaubriant,Tennis Club Castelbriantais Châteaubriant,Châteaubriant,44110,FR,True,47.7092992,-1.3607986
+tennis-club-de-balma-balma,Tennis Club De Balma,Balma,31130,FR,True,43.609001,1.486335
+tennis-courrieres,Tennis Club De Courrières,Courrières ,62710,FR,True,50.4516698,2.9493336
+tennis-club-de-coye-la-foret-coye-la-foret,Tennis Club De Coye La Forêt,Coye-la-Forêt,60580,FR,True,49.13638859497157,2.470275942852802
+tennis-de-la-viere-saint-thibery,Tennis Club De La Viere,Saint-Thibéry,34630,FR,True,43.381696,3.401195
+tennis-club-de-paray-le-monial,Tennis Club De Paray-Le-Monial,Paray-Le-Monial,71600,FR,True,46.45411439999999,4.109643
+tennis-club-de-vauvert-vauvert,Tennis Club De Vauvert,Vauvert,30600,FR,True,43.7037391,4.2688856
+tennis-dommartin-bron,Tennis Club Dommartin,Dommartin ,69380,FR,True,45.83187033551304,4.7175628920654455
+tc-du-pinsan-eysines,Tennis Club Du Pinsan,Eysines,33320,FR,True,44.8724011,-0.6544633
+tc-gondecourt,Tennis Club Gondecourt,Gondecourt,59147,FR,True,50.5414958,2.9903285
+hem-tennis-club,Tennis Club Hem,Hem,59510,FR,True,50.659014,3.188824
+tennis-jonage,Tennis Club Jonage ,Jonage ,69330,FR,True,45.7910178,5.0502992
+tc-lagny-pomponne,Tennis Club Lagny Pomponne,Pomponne,77400,FR,True,48.8731509,2.7199209
+tennis-club-la-pape,Tennis Club La Pape,Rillieux-La-Pape,69140,FR,True,45.80626090000001,4.8984992
+tennis-la-teste-bassin-arcachon,Tennis Club La Teste Bassin D'Arcachon,La Teste,33260,FR,True,44.6216959,-1.1183473
+tennis-latresne,Tennis Club Latresne, Latresne,33360,FR,True,44.7849053,-0.497979
+tc-loubesien,Tennis Club Loubesien,Saint-Loubès,33450,FR,True,44.9129808,-0.4295497
+tennis-mareil-sur-mauldre,Tennis Club Mareil Sur Mauldre,Mareil-Sur-Mauldre,78124,FR,True,48.8898485,1.8854856
+tennis-melun,Tennis Club Melun,Melun,77000,FR,True,48.52937810644466,2.6647621165329083
+tennis-club-monplaisir,Tennis Club Monplaisir,Thézan-Lès-Béziers,34490,FR,True,43.4235741,3.1624268
+tennis-club-padel-baraqueville,Tennis Club Padel Baraqueville,Baraqueville,12160,FR,True,44.2752442,2.4351245
+tennis-quillan,Tennis Club Quillan,Quillan,11500,FR,True,42.8853962,2.1938758
+route-dargent-tennis-club-luc-la-primaube,Tennis Club Route D'Argent,Luc-la-Primaube,12450,FR,True,44.2880233,2.5605008
+saintes,Tennis Club Saintes,Saintes,17100,FR,True,45.75312704114592,-0.6461328227539109
+tcsm-orgeval,Tennis Club Saint Marc Orgeval,Orgeval,78630,FR,True,48.918524,1.96978
+tc-st-omer,Tennis Club Saint Omer,Saint-Omer,62500,FR,True,50.742242,2.2512803
+tennis-club-saint-priest,Tennis Club Saint Priest,Saint-Priest,69800,FR,True,45.6943235,4.956695499999999
+tennis-padel-club-saleillenc,Tennis Club Saleillenc,Saleilles,66280,FR,True,42.6563691,2.9584301
+tennis-club-senlis,Tennis Club Senlis,Senlis,60300,FR,True,49.20868470000002,2.5791425951065117
+tennis-sorguais,Tennis Club Sorguais,Sorgues,84700,FR,True,44.0014344,4.906058
+tcs-calonne-ricouart,Tennis Club-Squash Calonne-Ricouart - Tcs,Calonne-Ricouart,62470,FR,True,50.4926741,2.4986645
+tennis-taden-dinan,Tennis Club Taden Dinan,Taden,22100,FR,True,48.4727661,-2.0209926
+tennis-targon,Tennis Club Targon ,Targon,33760,FR,True,44.7373309,-0.2626444
+tc-toulonnais-valette-du-var,Tennis Club Toulonnais (Tct),La Valette-Du-Var,83160,FR,True,43.1342806,6.000350099999999
+trevoux-tennis-de,Tennis Club Trévoux,Trevoux,01600,FR,True,45.9467068,4.7514759
+tennis-de-la-vertonne-vertou,Tennis de la Vertonne,Vertou,44120,FR,True,47.1801093,-1.4759767
+bois-d-ars-limonest-tennis,Tennis Et Padel Club Du Bois D'Ars Limonest,Limonest,69760,FR,True,45.842306495973745,4.756918660713203
+tennis-loisirs-levens,Tennis Loisirs Levens,Levens,06670,FR,True,43.8611133,7.2284356
+tennis-padel-bois-colombes-bois-colombes,Tennis Padel Bois-Colombes,Bois-Colombes,92700,FR,True,48.9238495,2.2703915
+padel-carreau-de-lanes-nimes,Tennis Padel Carreau de Lanes,Nîmes,30900,FR,True,43.82615865664518,4.305670663229377
+tennis-padel-barcares,Tennis Padel Club Barcarès,Le Barcares,66420,FR,True,42.8167385,3.0291217
+feurs-tennis-de,Tennis Padel Club de Feurs,Feurs,42110,FR,True,45.7514269,4.2266335
+la-raquette-melgorienne-mauguio,Tennis Padel Club de Mauguio,Mauguio,34130,FR,True,43.61178959999999,4.0125445
+tennis-padel-montaleigne-cagnes-sur-mer,Tennis Padel Club De Montaleigne,Cagnes-Sur-Mer,06800,FR,True,43.6930676,7.1745397
+la-ferte-sous-jouarre-asm,Tennis Padel Club La Ferte sous Jouarre,Reuil en brie,77260,FR,True,48.952408961320344,3.1374907486877346
+teich-delta-tennis,TENNIS PADEL CLUB LE TEICH,Le Teich,33470,FR,True,44.61513763590706,-1.0342510123031623
+tennis-nans-les-pins,Tennis Padel Club Nans-Les-Pins,Nans-Les-Pins,83860,FR,True,43.3744419,5.7778538
+tennis-padel-peynier,Tennis Padel Club Peynier,Peynier,13790,FR,True,43.44669150000001,5.6332171
+tennis-rambouillet,Tennis Padel Club Rambouillet,Rambouillet,78120,FR,True,48.6348123,1.8343589
+roissy-en-brie-ast,Tennis Padel Club Roissy En Brie AST,Roissy en brie,77680,FR,True,48.7905641,2.6449708
+senones-tc,TENNIS PADEL PICKLE CLUB DU PAYS DES ABBAYES,Senones,88210,FR,True,48.399153,6.986462
+saint-maurice-l-exil-tennis,Tennis Padel Samauritain,St maurice l exil,38550,FR,True,45.39632215963183,4.769400933868413
+beausoleil,Tennis Padel Soleil,Beausoleil,06240,FR,True,43.7474555,7.419383
+t-populaire-weisweiller,Tennis Populaire Weisweiller,Antibes,06600,FR,True,43.59632765493342,7.083325013214101
+tennis-squash-badminton-jarville-tsb-heillecourt,Tennis Squash Badminton Jarville (TSB),Heillecourt,54180,FR,True,48.65731539999999,6.206898799999999
+tennis-squash-badminton-valenciennes,Tennis Squash Badminton Valenciennes,Valenciennes,59300,FR,True,50.3478606,3.5300835
+tennis-squash-padel-mas-perpignan,Tennis Squash Padel Club Du Mas,Perpignan,66000,FR,True,42.678598,2.889072
+the-country-club-cornebarrieu,The Country Club,Cornebarrieu,31700,FR,True,43.6477536,1.3364716
+the-loft-experience-padel-herblay-sur-seine,The Loft Experience Padel,Herblay-sur-Seine,95220,FR,True,49.0035004,2.1250446
+the-monkey-padel-pelissanne,The Monkey Padel,Pélissanne,13330,FR,True,43.6438293,5.1638598
+the-padel-bordeaux-begles,The Padel Bordeaux Bègles,Bègles,33130,FR,True,44.815115,-0.5400418
+the-padel-to-b-la-roche-vineuse,The Padel To B,La Roche-Vineuse,71960,FR,True,46.3385419,4.721481000000001
+thonon-les-bains-tc,Thonon Les Bains Tc,Thonon les bains,74200,FR,True,46.362624,6.466062
+tipadel-martinique,Ti'Padel,Sainte-Luce,97228,FR,True,14.4803411,-60.9481887
+todo-padel-saint-quentin-sur-le-homme,Todo Padel,Saint-Quentin-sur-le-Homme,50220,FR,True,48.6465182,-1.3509661
+toulouse-padel-club-toulouse,Toulouse Padel Club,Toulouse,31300,FR,True,43.6015083,1.366907
+toul-padel-club-toul,TOUL PADEL CLUB,Toul,54200,FR,True,48.7025505,5.9296671
+trinquet-village-paris,Trinquet Village,Paris,75016,FR,True,48.83793540000001,2.2650464
+twins-padel-lacanau-lacanau,Twins Padel Lacanau,Lacanau,33680,FR,True,44.970121,-1.074738
+two-padel-le-thou,Two Padel,Le Thou,17290,FR,True,46.0983873,-0.9426959
+ucpa-montigny-club-le-village-montigny-le-bretonneux,UCPA Montigny Club Le Village,Montigny-le-Bretonneux,78180,FR,True,48.7667203,2.0263974
+ucpa-sport-station-de-bordeaux-bordeaux,UCPA Sport Station de Bordeaux,Bordeaux,33100,FR,True,44.85964150507197,-0.5426548454036761
+ucpa-sport-station-de-reims-reims,UCPA Sport Station de Reims,Reims,51100,FR,True,49.263123985977806,4.030409281614702
+ucpa-sport-station-meudon-meudon,UCPA Sport Station Meudon,Meudon,92360,FR,True,48.7827944,2.2266758
+ucpa-sport-station-nantes-nantes,UCPA Sport Station Nantes,Nantes,44000,FR,True,47.215884,-1.5322713
+ucpa-sport-station-a-paris-paris,UCPA Sport Station Paris,Paris,75019,FR,True,48.8960327,2.3717558
+uhl-arena-dombasle-sur-meurthe,UHL Arena,Dombasle-sur-Meurthe,54110,FR,True,48.6027946,6.3632883
+ultimate-provence-la-garde-freinet,Ultimate Provence,La Garde-Freinet,83680,FR,True,43.337108531078194,6.432551639120474
+univers-padel-fos-sur-mer,Univers Padel,Fos-sur-Mer,13270,FR,True,43.4728919,4.945125
+us-cagnes-padel-cagnes-sur-mer,Us Cagnes Padel,Cagnes-sur-Mer,06800,FR,True,43.67307725023013,7.150476689688121
+us-colomiers-tennis-colomiers,US Colomiers Tennis,Colomiers,31770,FR,True,43.5979676,1.3358408
+usy-la-queue-lez-yvelines,Usy La Queue Lez Yvelines,La-Queue-Lez-Yvelines,78940,FR,True,48.8025811,1.749054
+ventoux-indoor-padel-aubignan,Ventoux Indoor Padel,Aubignan,84810,FR,True,44.0817045,5.037484
+vercors-padel-vinay,Vercors Padel,Vinay,38470,FR,True,45.200648,5.418889
+verneuil-padel-club-verneuil-en-halatte,Verneuil Padel club,Verneuil-en-Halatte,60550,FR,True,49.26327680735632,2.5084203187713516
+tennis-verneuil-sur-avre,Verneuil Sur Avre Tc,Verneuil sur Avre,27130,FR,True,48.7429757,0.9099634999999998
+vida-padel-maxeville,Vida Padel,Maxéville,54320,FR,True,48.708145981621655,6.169871332540886
+vida-padel-chalon-sur-saone,Vida Padel Chalon,Chalon-sur-Saône,71100,FR,True,46.8156756,4.8563892
+village-vacances-la-vallicella-poggio-mezzana,Village Vacances La Vallicella,Poggio-Mezzana,20230,FR,True,42.40967225277948,9.535457317196666
+villars-tennis,Villars (Tennis Club De),Villars,42390,FR,True,45.46351506070218,4.353971949043269
+ville-de-gagny,Ville de Gagny,Gagny,93220,FR,True,48.880164,2.5534782
+ville-de-villargondran,Ville de Villargondran,Villargondran,73300,FR,True,45.261226,6.372758
+tennis-villemoisson-sur-orge,Villemoisson Tennis,Villemoisson Sur Orge,91360,FR,True,48.6585103,2.3395153
+v-indomitus-padel-nice-la-trinite-la-trinite,V Indomitus Padel Nice la Trinité,La Trinité,06340,FR,True,43.7400662,7.324401099999999
+vista-mare-padel-meria,Vista Mare Padel,Meria,20287,FR,True,42.905097,9.4682143
+vuelta-padel-thorigny-sur-marne,Vuelta Padel,Thorigny-sur-Marne,77400,FR,True,48.895090579131136,2.7162526035659917
+wapadel-tarbes,WAPADEL,Tarbes,65000,FR,True,43.2418974,0.0771949
+tennis-wasquehal,Wasquehal Tennis Club,Wasquehal,59290,FR,True,50.677901,3.126969
+west-padel-montivilliers,West Padel,Montivilliers,76290,FR,True,49.5417352,0.2041845
+winwin-padel-manosque-manosque,WinWin Padel Manosque,Manosque,04100,FR,True,43.8015722,5.810087999999999
+wrc-trappes,WRC PADEL Trappes,Trappes,78190,FR,True,48.7654991,1.9849776
+wtc-wissous,Wtc Wissous,Wissous,91320,FR,True,48.7352451,2.3232268
