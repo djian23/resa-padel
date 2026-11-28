@@ -1,46 +1,73 @@
 {% extends "base.html" %}
 {% block title %}{{ club.name }} · Resa Padel{% endblock %}
+{% block body_class %}club-page{% endblock %}
 {% block content %}
-<a class="back" href="{{ url_for('index') }}">‹ Tous les clubs</a>
-<h1 class="club-title">{{ club.name }}</h1>
-<p class="muted">{{ club.postal_code }} {{ club.city }}</p>
+<section class="club-hero">
+  <div class="wrap">
+    <a class="back" href="{{ url_for('index') }}#clubs">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg> Tous les clubs
+    </a>
+    <h1>{{ club.name }}</h1>
+    <p class="club-addr">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      {{ club.postal_code }} {{ club.city }}
+      <span class="tag-lime">-{{ discount }}&nbsp;%</span>
+    </p>
+  </div>
+</section>
 
-<div class="days" id="days">
-  {% for d in days %}
-    <button type="button" class="day" data-date="{{ d.isoformat() }}">
-      <small>{{ (d|jour).split(' ')[0] }}</small><b>{{ d.day }}</b><small>{{ (d|jour).split(' ')[2] }}</small>
+<div class="picker">
+  <div class="wrap">
+    <div class="days" id="days" role="tablist" aria-label="Jour">
+      {% for d in days %}
+        {% set parts = (d|jour).split(' ') %}
+        <button type="button" class="day" role="tab" data-date="{{ d.isoformat() }}">
+          <small>{{ "Auj." if loop.first else ("Dem." if loop.index == 2 else parts[0]) }}</small>
+          <b>{{ d.day }}</b>
+          <small>{{ parts[2] }}</small>
+        </button>
+      {% endfor %}
+    </div>
+    <div class="seg" id="filters" role="group" aria-label="Durée">
+      <button type="button" class="active" data-dur="">Toutes</button>
+      <button type="button" data-dur="60">1h</button>
+      <button type="button" data-dur="90">1h30</button>
+      <button type="button" data-dur="120">2h</button>
+    </div>
+  </div>
+</div>
+
+<section class="wrap slots-wrap">
+  <div id="slots"></div>
+  <div id="status" class="empty" hidden></div>
+</section>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <form method="post" action="{{ url_for('create_demande') }}" class="sheet">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <button type="button" class="close" aria-label="Fermer">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
-  {% endfor %}
-</div>
+    <p class="eyebrow dark">Demande de réservation</p>
+    <h2 id="dlg-title">{{ club.name }}</h2>
+    <div class="ticket" id="recap"></div>
 
-<div class="filters" id="filters">
-  <span class="muted">Durée :</span>
-  <button type="button" class="chip active" data-dur="">Toutes</button>
-  <button type="button" class="chip" data-dur="60">1h</button>
-  <button type="button" class="chip" data-dur="90">1h30</button>
-  <button type="button" class="chip" data-dur="120">2h</button>
-</div>
-
-<div id="slots" class="slots"></div>
-<p id="status" class="muted center"></p>
-
-<dialog id="dlg">
-  <form method="post" action="{{ url_for('create_demande') }}" class="card">
-    <button type="button" class="close" onclick="dlg.close()" aria-label="Fermer">×</button>
-    <h2>Demander ce créneau</h2>
-    <p id="recap" class="recap"></p>
     <input type="hidden" name="csrf" value="{{ csrf_token() }}">
     <input type="hidden" name="club_id" value="{{ club.id }}">
     <input type="hidden" name="day" id="f-day">
     <input type="hidden" name="time" id="f-time">
     <input type="hidden" name="duration" id="f-duration">
     <input type="hidden" name="service_id" id="f-service">
-    <label>Nom et prénom<input name="name" required maxlength="100" autocomplete="name"></label>
-    <label>Téléphone<input name="phone" required type="tel" pattern="[0-9+ .\(\)\-]{6,30}" autocomplete="tel"></label>
-    <label>E-mail <span class="muted">(facultatif)</span><input name="email" type="email" maxlength="200" autocomplete="email"></label>
-    <label>Message <span class="muted">(facultatif)</span><textarea name="note" rows="2" maxlength="1000"></textarea></label>
-    <button class="btn" type="submit">Envoyer la demande</button>
-    <p class="muted small">Ce n'est pas encore une réservation : on vérifie et on te confirme rapidement.</p>
+
+    <div class="field-row">
+      <label class="field"><span>Nom et prénom</span><input name="name" required maxlength="100" autocomplete="name" placeholder="Alex Martin"></label>
+      <label class="field"><span>Téléphone</span><input name="phone" required type="tel" pattern="[0-9+ .\(\)\-]{6,30}" autocomplete="tel" placeholder="06 12 34 56 78"></label>
+    </div>
+    <label class="field"><span>E-mail <em>facultatif</em></span><input name="email" type="email" maxlength="200" autocomplete="email" placeholder="alex@mail.com"></label>
+    <label class="field"><span>Message <em>facultatif</em></span><textarea name="note" rows="2" maxlength="1000" placeholder="Une précision ?"></textarea></label>
+
+    <button class="btn lime block" type="submit">Envoyer ma demande</button>
+    <p class="fine">Gratuit et sans engagement. On vérifie le créneau et on te confirme rapidement.</p>
   </form>
 </dialog>
 {% endblock %}
@@ -53,61 +80,77 @@ const daysEl = document.getElementById('days'), slotsEl = document.getElementByI
 let current = new URLSearchParams(location.search).get('date') || daysEl.querySelector('.day').dataset.date;
 let duration = '', data = [];
 
-function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function fmtDur(m) { return m % 60 ? `${Math.floor(m / 60)}h${String(m % 60).padStart(2, '0')}` : `${m / 60}h`; }
-function fmtDay(iso) { return new Date(iso + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }); }
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDur = m => m % 60 ? `${Math.floor(m / 60)}h${String(m % 60).padStart(2, '0')}` : `${m / 60}h`;
+const fmtDay = iso => new Date(iso + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+const endTime = (t, m) => { const [h, mi] = t.split(':').map(Number), x = h * 60 + mi + m; return `${String(Math.floor(x / 60) % 24).padStart(2, '0')}:${String(x % 60).padStart(2, '0')}`; };
+const PERIODS = [['Matin', '☀️', 0, 12], ['Après-midi', '🌤️', 12, 18], ['Soirée', '🌙', 18, 24]];
 
 function render() {
   const hours = data.map(h => ({ ...h, options: h.options.filter(o => !duration || o.duration == duration) }))
                     .filter(h => h.options.length);
-  statusEl.textContent = hours.length ? '' : 'Aucun créneau disponible ce jour-là.';
-  slotsEl.innerHTML = hours.map(h => `
-    <div class="slot">
-      <div class="slot-time">${h.time}</div>
-      <div class="slot-options">${h.options.map(o => `
-        <button type="button" class="opt" data-time="${h.time}" data-dur="${o.duration}"
-                data-service="${esc(o.courts[0].id)}" data-court="${esc(o.courts[0].name)}" data-price="${o.price}" data-single="${o.single ? 1 : ''}">
-          <span class="opt-dur">${fmtDur(o.duration)}</span>
-          <span class="opt-price">${o.price}&nbsp;€ <s>${o.original}&nbsp;€</s></span>
-          <span class="opt-courts">${o.single ? 'Single · 2 joueurs' : `${o.courts.length} terrain${o.courts.length > 1 ? 's' : ''}`}</span>
-        </button>`).join('')}
-      </div>
-    </div>`).join('');
+  statusEl.hidden = hours.length > 0;
+  statusEl.innerHTML = `<b>Aucun créneau ${duration ? 'de ' + fmtDur(+duration) + ' ' : ''}ce jour-là.</b><span>Essaie un autre jour ou une autre durée.</span>`;
+  slotsEl.innerHTML = PERIODS.map(([label, ico, a, b]) => {
+    const hs = hours.filter(h => { const x = +h.time.slice(0, 2); return x >= a && x < b; });
+    if (!hs.length) return '';
+    return `<div class="period">
+      <h3><span>${ico}</span>${label}<em>${hs.length} horaire${hs.length > 1 ? 's' : ''}</em></h3>
+      <div class="slot-grid">${hs.map(h => h.options.map(o => `
+        <button type="button" class="slot${o.single ? ' single' : ''}" data-time="${h.time}" data-dur="${o.duration}"
+                data-service="${esc(o.courts[0].id)}" data-price="${o.price}" data-orig="${o.original}" data-single="${o.single ? 1 : ''}">
+          <span class="slot-time">${h.time}</span>
+          <span class="slot-dur">${fmtDur(o.duration)}</span>
+          <span class="slot-price">${o.price}&nbsp;€ <s>${o.original}&nbsp;€</s></span>
+          <span class="slot-meta">${o.single ? '2 joueurs' : `${o.courts.length} terrain${o.courts.length > 1 ? 's' : ''}`}</span>
+        </button>`).join('')).join('')}
+      </div></div>`;
+  }).join('');
 }
 
 async function load(d) {
   current = d;
   history.replaceState(null, '', '?date=' + d);
-  daysEl.querySelectorAll('.day').forEach(b => b.classList.toggle('active', b.dataset.date === d));
-  slotsEl.innerHTML = '<div class="skeleton"></div>'.repeat(4);
-  statusEl.textContent = '';
+  daysEl.querySelectorAll('.day').forEach(b => {
+    const on = b.dataset.date === d; b.classList.toggle('active', on); b.setAttribute('aria-selected', on);
+  });
+  slotsEl.innerHTML = `<div class="period"><div class="sk sk-title"></div><div class="slot-grid">${'<div class="sk sk-slot"></div>'.repeat(8)}</div></div>`;
+  statusEl.hidden = true;
   try {
     const r = await fetch(`/api/club/${encodeURIComponent(CLUB)}/slots?date=${d}`);
     const j = await r.json();
     if (d !== current) return;
     if (!r.ok) throw new Error(j.error || 'Erreur');
     data = j; render();
-  } catch (e) { slotsEl.innerHTML = ''; statusEl.textContent = e.message; }
+  } catch (e) {
+    slotsEl.innerHTML = ''; statusEl.hidden = false;
+    statusEl.innerHTML = `<b>Oups.</b><span>${esc(e.message)}</span>`;
+  }
 }
 
 daysEl.addEventListener('click', e => { const b = e.target.closest('.day'); if (b) load(b.dataset.date); });
 document.getElementById('filters').addEventListener('click', e => {
-  const b = e.target.closest('.chip'); if (!b) return;
-  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === b));
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#filters button').forEach(c => c.classList.toggle('active', c === b));
   duration = b.dataset.dur; render();
 });
 slotsEl.addEventListener('click', e => {
-  const b = e.target.closest('.opt'); if (!b) return;
+  const b = e.target.closest('.slot'); if (!b) return;
+  const t = b.dataset.time, m = +b.dataset.dur;
   document.getElementById('f-day').value = current;
-  document.getElementById('f-time').value = b.dataset.time;
-  document.getElementById('f-duration').value = b.dataset.dur;
+  document.getElementById('f-time').value = t;
+  document.getElementById('f-duration').value = m;
   document.getElementById('f-service').value = b.dataset.service;
-  document.getElementById('recap').innerHTML =
-    `<b>${esc(fmtDay(current))}</b> à <b>${b.dataset.time}</b> · ${fmtDur(+b.dataset.dur)}<br>` +
-    (b.dataset.single ? 'Terrain single (2 joueurs)<br>' : '') +
-    `<span class="big">${b.dataset.price}&nbsp;€</span> le terrain`;
+  document.getElementById('recap').innerHTML = `
+    <div><small>Date</small><b>${esc(fmtDay(current))}</b></div>
+    <div><small>Horaire</small><b>${t} – ${endTime(t, m)}</b></div>
+    <div><small>Terrain</small><b>${b.dataset.single ? 'Single (2 joueurs)' : 'Double (4 joueurs)'}</b></div>
+    <div class="ticket-price"><small>Prix du terrain</small><b>${b.dataset.price}&nbsp;€</b><s>${b.dataset.orig}&nbsp;€</s></div>`;
   dlg.showModal();
+  setTimeout(() => dlg.querySelector('input[name=name]').focus(), 50);
 });
+dlg.querySelector('.close').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
 const active = daysEl.querySelector(`[data-date="${current}"]`);
 if (active) active.scrollIntoView({ inline: 'center', block: 'nearest' });

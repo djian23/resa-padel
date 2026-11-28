@@ -1,10 +1,14 @@
 {% extends "base.html" %}
 {% block title %}Admin · Resa Padel{% endblock %}
+{% block body_class %}status-page{% endblock %}
 {% block content %}
-<form method="post" class="card narrow">
-  <h1>Espace admin</h1>
-  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
-  <label>Mot de passe<input type="password" name="password" required autofocus autocomplete="current-password"></label>
-  <button class="btn">Se connecter</button>
-</form>
+<section class="wrap narrow">
+  <form method="post" class="status-card">
+    <p class="eyebrow dark">Espace admin</p>
+    <h1>Connexion</h1>
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <label class="field"><span>Mot de passe</span><input type="password" name="password" required autofocus autocomplete="current-password"></label>
+    <button class="btn lime block">Se connecter</button>
+  </form>
+</section>
 {% endblock %}

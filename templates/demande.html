@@ -1,31 +1,61 @@
 {% extends "base.html" %}
 {% block title %}Ta demande · Resa Padel{% endblock %}
+{% block body_class %}status-page{% endblock %}
 {% block content %}
-<div class="card narrow">
-  <span class="badge {{ d.status }}">{{ statuses[d.status] }}</span>
-  {% if d.status == 'en_attente' %}
-    <h1>Demande envoyée 👍</h1>
-    <p>On vérifie le créneau et on revient vers toi rapidement. Garde cette page : elle se met à jour dès qu'on a confirmé.</p>
-  {% elif d.status == 'confirmee' %}
-    <h1>C'est réservé ! 🎾</h1>
-  {% elif d.status == 'refusee' %}
-    <h1>Créneau indisponible</h1>
-    <p>Désolé, on n'a pas pu obtenir ce créneau. <a href="{{ url_for('club', club_id=d.club_id, date=d.day) }}">Choisir un autre horaire</a></p>
-  {% else %}
-    <h1>Demande annulée</h1>
-  {% endif %}
+{% set step = {'en_attente': 2, 'confirmee': 3}.get(d.status, 0) %}
+<section class="wrap narrow">
+  <div class="status-card {{ d.status }}">
+    <div class="status-icon" aria-hidden="true">
+      {% if d.status == 'confirmee' %}<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+      {% elif d.status == 'en_attente' %}<svg viewBox="0 0 24 24" class="spin"><circle cx="12" cy="12" r="8" stroke-dasharray="36 60"/></svg>
+      {% else %}<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg>{% endif %}
+    </div>
 
-  {% if d.admin_message %}<div class="message">{{ d.admin_message }}</div>{% endif %}
+    {% if d.status == 'en_attente' %}
+      <h1>Demande envoyée</h1>
+      <p class="status-lead">On vérifie le créneau et on te confirme très vite. Cette page se met à jour toute seule.</p>
+    {% elif d.status == 'confirmee' %}
+      <h1>C'est réservé&nbsp;!</h1>
+      <p class="status-lead">Ton terrain t'attend. Bon match 🎾</p>
+    {% elif d.status == 'refusee' %}
+      <h1>Créneau indisponible</h1>
+      <p class="status-lead">Désolé, on n'a pas pu obtenir ce créneau.</p>
+    {% else %}
+      <h1>Réservation annulée</h1>
+    {% endif %}
 
-  <dl class="recap-list">
-    <dt>Club</dt><dd>{{ d.club_name }}</dd>
-    <dt>Date</dt><dd>{{ d.day|jour }} à {{ d.time }}</dd>
-    <dt>Durée</dt><dd>{{ d.duration|duree }}</dd>
-    {% if d.court_name %}<dt>Terrain</dt><dd>{{ d.court_name }}</dd>{% endif %}
-    {% if d.price_client %}<dt>Prix</dt><dd><b>{{ d.price_client }} €</b> le terrain</dd>{% endif %}
-    <dt>Nom</dt><dd>{{ d.name }}</dd>
-  </dl>
-  <p class="muted small">Lien de suivi : <a href="{{ request.url }}">{{ request.url }}</a></p>
-</div>
-{% if d.status == 'en_attente' %}<script>setTimeout(() => location.reload(), 30000);</script>{% endif %}
+    {% if step %}
+    <ol class="timeline">
+      <li class="done"><span></span>Demande reçue</li>
+      <li class="{{ 'done' if step >= 3 else 'current' }}"><span></span>Vérification</li>
+      <li class="{{ 'done' if step >= 3 }}"><span></span>Confirmée</li>
+    </ol>
+    {% endif %}
+
+    {% if d.admin_message %}<div class="message"><small>Message de l'équipe</small>{{ d.admin_message }}</div>{% endif %}
+
+    <div class="ticket">
+      <div class="ticket-wide"><small>Club</small><b>{{ d.club_name }}</b></div>
+      <div><small>Date</small><b>{{ d.day|jour }}</b></div>
+      <div><small>Horaire</small><b>{{ d.time }} · {{ d.duration|duree }}</b></div>
+      {% if d.court_name %}<div><small>Terrain</small><b>{{ d.court_name }}</b></div>{% endif %}
+      <div><small>Au nom de</small><b>{{ d.name }}</b></div>
+      {% if d.price_client %}<div class="ticket-price"><small>Prix du terrain</small><b>{{ d.price_client }}&nbsp;€</b></div>{% endif %}
+    </div>
+
+    {% if d.status == 'refusee' %}
+      <a class="btn lime block" href="{{ url_for('club', club_id=d.club_id, date=d.day) }}">Choisir un autre créneau</a>
+    {% endif %}
+    <button type="button" class="btn ghost block" id="copy">Copier le lien de suivi</button>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+document.getElementById('copy').addEventListener('click', async e => {
+  try { await navigator.clipboard.writeText(location.href); e.target.textContent = 'Lien copié ✓'; }
+  catch { prompt('Lien de suivi :', location.href); }
+});
+{% if d.status == 'en_attente' %}setTimeout(() => location.reload(), 30000);{% endif %}
+</script>
 {% endblock %}

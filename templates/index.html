@@ -1,56 +1,100 @@
 {% extends "base.html" %}
-{% block main_class %}{% endblock %}
+{% block body_class %}home{% endblock %}
 {% block content %}
 <section class="hero">
-  <div class="container">
-    <h1>Ton terrain de padel<br><span class="accent">à -{{ discount }}&nbsp;%</span></h1>
-    <p class="lead">{{ club_count }} clubs en France. Choisis ton créneau, on s'occupe de la réservation.</p>
-    <div class="search">
-      <input id="q" type="search" placeholder="Nom du club, ville ou code postal…" autocomplete="off" autofocus>
-      <button id="near" class="btn ghost" type="button">📍 Autour de moi</button>
+  <div class="hero-court" aria-hidden="true">
+    <svg viewBox="0 0 200 100" preserveAspectRatio="none">
+      <rect x="1" y="1" width="198" height="98" rx="2"/>
+      <line x1="100" y1="1" x2="100" y2="99" class="net"/>
+      <line x1="31" y1="1" x2="31" y2="99"/>
+      <line x1="169" y1="1" x2="169" y2="99"/>
+      <line x1="31" y1="50" x2="169" y2="50"/>
+    </svg>
+    <span class="hero-ball"></span>
+  </div>
+  <div class="wrap hero-inner">
+    <p class="eyebrow"><span class="dot"></span> {{ club_count }} clubs partout en France</p>
+    <h1>Ton terrain de padel,<br><span class="hl">-{{ discount }}&nbsp;%</span> toute l'année.</h1>
+    <p class="lead">Mêmes clubs, mêmes terrains, moins cher. Tu choisis ton créneau, on s'occupe du reste.</p>
+
+    <div class="searchbox">
+      <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Club, ville ou code postal" autocomplete="off" aria-label="Rechercher un club">
+      <button id="near" class="btn lime" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <span>Autour de moi</span>
+      </button>
     </div>
+
+    <ul class="hero-stats">
+      <li><b>-{{ discount }}&nbsp;%</b><span>sur le prix club</span></li>
+      <li><b>{{ club_count }}</b><span>clubs partenaires</span></li>
+      <li><b>0&nbsp;€</b><span>pour faire une demande</span></li>
+    </ul>
   </div>
 </section>
 
-<section class="container">
-  <div id="results" class="club-list"></div>
-  <p id="empty" class="muted center" hidden>Aucun club trouvé.</p>
+<section class="wrap section" id="clubs">
+  <div class="section-head">
+    <h2 id="list-title">Clubs</h2>
+    <span class="muted" id="count"></span>
+  </div>
+  <div id="results" class="club-grid"></div>
+  <p id="empty" class="empty" hidden>Aucun club ne correspond à ta recherche.</p>
 </section>
 
-<section class="container steps">
-  <div><span>1</span><h3>Choisis</h3><p>Un club, un jour, une heure.</p></div>
-  <div><span>2</span><h3>Demande</h3><p>Laisse ton nom et ton numéro, c'est gratuit et sans engagement.</p></div>
-  <div><span>3</span><h3>Joue</h3><p>On te confirme la réservation rapidement, tu règles à -{{ discount }}&nbsp;%.</p></div>
+<section class="wrap section">
+  <h2 class="center">Comment ça marche</h2>
+  <ol class="steps">
+    <li><span class="step-n">1</span><h3>Choisis ton créneau</h3><p>Un club, un jour, une heure. Les dispos sont mises à jour en temps réel.</p></li>
+    <li><span class="step-n">2</span><h3>Envoie ta demande</h3><p>Ton nom et ton numéro suffisent. Gratuit et sans engagement.</p></li>
+    <li><span class="step-n">3</span><h3>Joue moins cher</h3><p>On réserve pour toi et on te confirme. Tu paies -{{ discount }}&nbsp;% du prix club.</p></li>
+  </ol>
 </section>
 {% endblock %}
 
 {% block scripts %}
 <script>
 const q = document.getElementById('q'), results = document.getElementById('results'),
-      empty = document.getElementById('empty'), near = document.getElementById('near');
-let pos = null, timer = null;
+      empty = document.getElementById('empty'), near = document.getElementById('near'),
+      count = document.getElementById('count'), title = document.getElementById('list-title');
+let pos = null, timer = null, seq = 0;
 
-function esc(s) { return (s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const initials = n => n.replace(/^(le|la|les|l')\s+/i, '').split(/[\s\-']+/).filter(w => /^[\p{L}\d]/u.test(w)).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+const hue = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
 
 async function search() {
+  const my = ++seq;
   const p = new URLSearchParams({ q: q.value });
   if (pos) { p.set('lat', pos.latitude); p.set('lon', pos.longitude); }
   const clubs = await (await fetch('/api/clubs?' + p)).json();
-  results.innerHTML = clubs.map(c => `
-    <a class="club-card" href="/club/${encodeURIComponent(c.id)}">
-      <div><strong>${esc(c.name)}</strong><span class="muted">${esc(c.postal_code)} ${esc(c.city)}</span></div>
-      ${c.km !== undefined ? `<span class="pill">${c.km} km</span>` : '<span class="arrow">›</span>'}
+  if (my !== seq) return;
+  title.textContent = pos ? 'Clubs près de toi' : q.value ? 'Résultats' : 'Clubs';
+  count.textContent = clubs.length ? `${clubs.length}${clubs.length === 50 ? '+' : ''} club${clubs.length > 1 ? 's' : ''}` : '';
+  results.innerHTML = clubs.map((c, i) => `
+    <a class="club-card" href="/club/${encodeURIComponent(c.id)}" style="--h:${hue(c.id)};--i:${Math.min(i, 12)}">
+      <span class="club-avatar">${esc(initials(c.name))}</span>
+      <span class="club-info">
+        <strong>${esc(c.name)}</strong>
+        <span>${esc(c.postal_code)} ${esc(c.city)}</span>
+      </span>
+      ${c.km !== undefined ? `<span class="club-km">${c.km < 10 ? c.km.toFixed(1) : Math.round(c.km)} km</span>` : ''}
+      <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
     </a>`).join('');
   empty.hidden = clubs.length > 0;
 }
 
-q.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(search, 200); });
+q.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(search, 180); });
+q.addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('clubs').scrollIntoView({ behavior: 'smooth' }); });
 near.addEventListener('click', () => {
-  if (!navigator.geolocation) return alert("La géolocalisation n'est pas disponible.");
-  near.textContent = '📍 Localisation…';
+  if (!navigator.geolocation) return alert("La géolocalisation n'est pas disponible sur cet appareil.");
+  near.classList.add('loading');
   navigator.geolocation.getCurrentPosition(p => {
-    pos = p.coords; near.textContent = '📍 Autour de moi ✓'; search();
-  }, () => { near.textContent = '📍 Autour de moi'; alert("Impossible d'obtenir ta position."); });
+    pos = p.coords; near.classList.remove('loading'); near.classList.add('on');
+    near.querySelector('span').textContent = 'Près de moi';
+    search().then(() => document.getElementById('clubs').scrollIntoView({ behavior: 'smooth' }));
+  }, () => { near.classList.remove('loading'); alert("Impossible d'obtenir ta position."); });
 });
 search();
 </script>

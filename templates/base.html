@@ -2,34 +2,51 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Resa Padel{% endblock %}</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎾</text></svg>">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07140f">
+  <title>{% block title %}Resa Padel · Ton terrain à -{{ discount }} %{% endblock %}</title>
+  <meta name="description" content="Réserve ton terrain de padel à -{{ discount }} % dans plus de 500 clubs en France.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%23d9ff3f'/><path d='M14 38c22 6 50 6 72-8M14 66c26-10 52-8 72 4' stroke='%2307140f' stroke-width='6' fill='none' stroke-linecap='round'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
   <header class="topbar">
-    <a class="brand" href="{{ url_for('index') }}"><span class="ball"></span>Resa<strong>Padel</strong></a>
-    {% if session.admin %}
+    <div class="topbar-inner">
+      <a class="brand" href="{{ url_for('index') }}" aria-label="Resa Padel, accueil">
+        <span class="brand-ball" aria-hidden="true"></span>
+        <span>resa<b>padel</b></span>
+      </a>
       <nav>
-        <a href="{{ url_for('admin') }}">Demandes</a>
-        <form method="post" action="{{ url_for('admin_logout') }}" class="inline">
-          <input type="hidden" name="csrf" value="{{ csrf_token() }}">
-          <button class="linklike">Déconnexion</button>
-        </form>
+        {% if session.admin %}
+          <a href="{{ url_for('admin') }}">Demandes</a>
+          <form method="post" action="{{ url_for('admin_logout') }}" class="inline">
+            <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+            <button class="linklike">Déconnexion</button>
+          </form>
+        {% else %}
+          <span class="topbar-tag">-{{ discount }}&nbsp;% sur tous les terrains</span>
+        {% endif %}
       </nav>
-    {% endif %}
+    </div>
   </header>
 
-  <main class="{% block main_class %}container{% endblock %}">
+  <main>
     {% with messages = get_flashed_messages() %}
-      {% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}
+      {% if messages %}
+        <div class="wrap">{% for m in messages %}<div class="flash" role="alert">{{ m }}</div>{% endfor %}</div>
+      {% endif %}
     {% endwith %}
     {% block content %}{% endblock %}
   </main>
 
   <footer class="footer">
-    Resa Padel · terrains de padel à -{{ discount }}&nbsp;% · Réservation confirmée par notre équipe
+    <div class="wrap footer-inner">
+      <a class="brand small" href="{{ url_for('index') }}"><span class="brand-ball" aria-hidden="true"></span><span>resa<b>padel</b></span></a>
+      <p>Terrains de padel à -{{ discount }}&nbsp;%. Chaque réservation est vérifiée et confirmée par notre équipe.</p>
+    </div>
   </footer>
   {% block scripts %}{% endblock %}
 </body>
