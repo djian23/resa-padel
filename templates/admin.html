@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Demandes · Resa Padel{% endblock %}
+{% block main_class %}container wide{% endblock %}
+{% block content %}
+<h1>Demandes</h1>
+<div class="filters">
+  {% for key, label in statuses.items() %}
+    <a class="chip {{ 'active' if status == key }}" href="?status={{ key }}">{{ label }} ({{ counts.get(key, 0) }})</a>
+  {% endfor %}
+  <a class="chip {{ 'active' if status == 'toutes' }}" href="?status=toutes">Toutes</a>
+</div>
+
+{% if not rows %}<p class="muted">Aucune demande.</p>{% endif %}
+
+<div class="admin-list">
+{% for d in rows %}
+  <article class="card admin-item">
+    <header>
+      <div>
+        <span class="badge {{ d.status }}">{{ statuses[d.status] }}</span>
+        <b>#{{ d.id }}</b> · <span class="muted">reçue le {{ d.created_at.replace('T', ' à ')[:-3] }}</span>
+      </div>
+      <a class="muted small" href="{{ url_for('demande', token=d.token) }}" target="_blank">page client ↗</a>
+    </header>
+    <div class="admin-grid">
+      <div>
+        <h3>{{ d.club_name }}</h3>
+        <p><b>{{ d.day|jour }} à {{ d.time }}</b> · {{ d.duration|duree }} · {{ d.court_name or 'terrain ?' }}</p>
+        <p>Client : <b>{{ d.price_client or '?' }} €</b>
+           <span class="muted">· Anybuddy : {{ (d.price_anybuddy / 100)|round|int if d.price_anybuddy else '?' }} €</span>
+           {% if margin(d) is not none %}<br>Ta marge : <b class="{{ 'neg' if margin(d) < 0 }}">{{ margin(d) }} €</b>{% endif %}</p>
+        <p class="small"><a href="{{ anybuddy_link(d) }}" target="_blank" rel="noopener">Voir le créneau sur Anybuddy ↗</a></p>
+        <button type="button" class="btn ghost small check" data-id="{{ d.id }}">Vérifier la dispo</button>
+        <span class="check-result small"></span>
+      </div>
+      <div>
+        <p><b>{{ d.name }}</b><br>
+          <a href="tel:{{ d.phone }}">{{ d.phone }}</a>
+          {% if d.email %}<br><a href="mailto:{{ d.email }}">{{ d.email }}</a>{% endif %}</p>
+        {% if d.note %}<p class="note">{{ d.note }}</p>{% endif %}
+      </div>
+      <form method="post" action="{{ url_for('admin_update', did=d.id) }}">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+        <textarea name="admin_message" rows="2" placeholder="Message pour le client (code d'accès, terrain…)">{{ d.admin_message or '' }}</textarea>
+        <div class="actions">
+          <button class="btn small" name="status" value="confirmee">Confirmer</button>
+          <button class="btn danger small" name="status" value="refusee">Refuser</button>
+          {% if d.status != 'en_attente' %}<button class="btn ghost small" name="status" value="en_attente">Remettre en attente</button>{% endif %}
+          {% if d.status == 'confirmee' %}<button class="btn ghost small" name="status" value="annulee">Annuler</button>{% endif %}
+        </div>
+      </form>
+    </div>
+  </article>
+{% endfor %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.querySelectorAll('.check').forEach(b => b.addEventListener('click', async () => {
+  const out = b.nextElementSibling;
+  out.textContent = '…';
+  const j = await (await fetch(`/admin/demande/${b.dataset.id}/check`)).json();
+  out.textContent = (j.ok === true ? '✅ ' : j.ok === false ? '❌ ' : '⚠️ ') + j.message;
+}));
+</script>
+{% endblock %}

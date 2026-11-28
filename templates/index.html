@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block main_class %}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <h1>Ton terrain de padel<br><span class="accent">à -{{ discount }}&nbsp;%</span></h1>
+    <p class="lead">{{ club_count }} clubs en France. Choisis ton créneau, on s'occupe de la réservation.</p>
+    <div class="search">
+      <input id="q" type="search" placeholder="Nom du club, ville ou code postal…" autocomplete="off" autofocus>
+      <button id="near" class="btn ghost" type="button">📍 Autour de moi</button>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <div id="results" class="club-list"></div>
+  <p id="empty" class="muted center" hidden>Aucun club trouvé.</p>
+</section>
+
+<section class="container steps">
+  <div><span>1</span><h3>Choisis</h3><p>Un club, un jour, une heure.</p></div>
+  <div><span>2</span><h3>Demande</h3><p>Laisse ton nom et ton numéro, c'est gratuit et sans engagement.</p></div>
+  <div><span>3</span><h3>Joue</h3><p>On te confirme la réservation rapidement, tu règles à -{{ discount }}&nbsp;%.</p></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const q = document.getElementById('q'), results = document.getElementById('results'),
+      empty = document.getElementById('empty'), near = document.getElementById('near');
+let pos = null, timer = null;
+
+function esc(s) { return (s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+async function search() {
+  const p = new URLSearchParams({ q: q.value });
+  if (pos) { p.set('lat', pos.latitude); p.set('lon', pos.longitude); }
+  const clubs = await (await fetch('/api/clubs?' + p)).json();
+  results.innerHTML = clubs.map(c => `
+    <a class="club-card" href="/club/${encodeURIComponent(c.id)}">
+      <div><strong>${esc(c.name)}</strong><span class="muted">${esc(c.postal_code)} ${esc(c.city)}</span></div>
+      ${c.km !== undefined ? `<span class="pill">${c.km} km</span>` : '<span class="arrow">›</span>'}
+    </a>`).join('');
+  empty.hidden = clubs.length > 0;
+}
+
+q.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(search, 200); });
+near.addEventListener('click', () => {
+  if (!navigator.geolocation) return alert("La géolocalisation n'est pas disponible.");
+  near.textContent = '📍 Localisation…';
+  navigator.geolocation.getCurrentPosition(p => {
+    pos = p.coords; near.textContent = '📍 Autour de moi ✓'; search();
+  }, () => { near.textContent = '📍 Autour de moi'; alert("Impossible d'obtenir ta position."); });
+});
+search();
+</script>
+{% endblock %}

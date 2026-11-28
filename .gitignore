@@ -1,2 +1,4 @@
 data/dispo_*
+data/*.db
 __pycache__/
+.venv/

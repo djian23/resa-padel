@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Ta demande · Resa Padel{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <span class="badge {{ d.status }}">{{ statuses[d.status] }}</span>
+  {% if d.status == 'en_attente' %}
+    <h1>Demande envoyée 👍</h1>
+    <p>On vérifie le créneau et on revient vers toi rapidement. Garde cette page : elle se met à jour dès qu'on a confirmé.</p>
+  {% elif d.status == 'confirmee' %}
+    <h1>C'est réservé ! 🎾</h1>
+  {% elif d.status == 'refusee' %}
+    <h1>Créneau indisponible</h1>
+    <p>Désolé, on n'a pas pu obtenir ce créneau. <a href="{{ url_for('club', club_id=d.club_id, date=d.day) }}">Choisir un autre horaire</a></p>
+  {% else %}
+    <h1>Demande annulée</h1>
+  {% endif %}
+
+  {% if d.admin_message %}<div class="message">{{ d.admin_message }}</div>{% endif %}
+
+  <dl class="recap-list">
+    <dt>Club</dt><dd>{{ d.club_name }}</dd>
+    <dt>Date</dt><dd>{{ d.day|jour }} à {{ d.time }}</dd>
+    <dt>Durée</dt><dd>{{ d.duration|duree }}</dd>
+    {% if d.court_name %}<dt>Terrain</dt><dd>{{ d.court_name }}</dd>{% endif %}
+    {% if d.price_client %}<dt>Prix</dt><dd><b>{{ d.price_client }} €</b> le terrain</dd>{% endif %}
+    <dt>Nom</dt><dd>{{ d.name }}</dd>
+  </dl>
+  <p class="muted small">Lien de suivi : <a href="{{ request.url }}">{{ request.url }}</a></p>
+</div>
+{% if d.status == 'en_attente' %}<script>setTimeout(() => location.reload(), 30000);</script>{% endif %}
+{% endblock %}
