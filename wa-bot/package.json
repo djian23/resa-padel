@@ -1,0 +1,15 @@
+{
+  "name": "resa-padel-wa-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bot WhatsApp (Baileys) de Resa Padel : envoi des codes de connexion et des notifications",
+  "type": "module",
+  "main": "index.mjs",
+  "scripts": { "start": "node index.mjs" },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "baileys": "7.0.0-rc14",
+    "pino": "^9.6.0",
+    "qrcode": "^1.5.4"
+  }
+}

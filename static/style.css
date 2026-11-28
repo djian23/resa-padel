@@ -540,3 +540,8 @@ input:user-invalid { border-color: var(--danger); }
   .topbar nav .btn.sm { padding: 8px 12px; }
 }
 #sheet-form[hidden], #sheet-auth[hidden] { display: none; }
+.qr { display: grid; place-items: center; padding: 18px; border-radius: 18px; background: #fff; width: fit-content; margin: 6px auto 18px; }
+.qr img { width: 260px; height: 260px; image-rendering: pixelated; display: block; }
+.pair-box summary { cursor: pointer; color: var(--ink-2); font-size: .9rem; }
+.pair-code { font: 800 1.6rem var(--display); letter-spacing: .12em; color: var(--lime); }
+code { font-size: .88em; background: var(--surface-2); padding: 1px 6px; border-radius: 6px; }

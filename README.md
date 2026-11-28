@@ -28,7 +28,9 @@ ADMIN_PASSWORD=monmotdepasse .venv/bin/python app.py      # http://localhost:500
 | `COST_DISCOUNT_PERCENT` | remise que tu obtiens (sert au calcul de ta marge dans l'admin) | `50` |
 | `DAYS_AHEAD` | nombre de jours réservables | `14` |
 | `DATABASE_PATH` | fichier SQLite des demandes | `data/resa_padel.db` |
-| `WHATSAPP_TOKEN` | jeton permanent de l'API WhatsApp Cloud (connexion des clients) | mode test |
+| `WA_BOT_URL` | URL du bot WhatsApp Baileys (`wa-bot/`) | mode test |
+| `WA_BOT_SECRET` | clé partagée avec le bot | — |
+| `WHATSAPP_TOKEN` | (alternative) jeton de l'API officielle WhatsApp Cloud | — |
 | `WHATSAPP_PHONE_NUMBER_ID` | id du numéro WhatsApp expéditeur | — |
 | `WHATSAPP_TEMPLATE` | nom du modèle de message « Authentication » | `code_connexion` |
 | `WHATSAPP_TEMPLATE_LANG` | langue du modèle | `fr` |
@@ -46,20 +48,30 @@ Espace client (`/mes-resas`) : compteur d'économies, prochain match (ajout à l
 onglets À venir / En attente / Historique (bouton « Re-réserver ») / Refusées-annulées, clubs favoris (étoile
 sur la page d'un club, affichés en haut de l'accueil). Le client peut annuler une demande en attente.
 
-**Configurer WhatsApp (API officielle Meta, ~0,03 € par code envoyé en France) :**
+**Envoi WhatsApp : bot Baileys (`wa-bot/`)**
 
-1. Crée un compte Meta Business (business.facebook.com) et une app sur developers.facebook.com
-   (type « Business »), ajoute le produit **WhatsApp**.
-2. Ajoute et vérifie ton numéro expéditeur (un numéro qui n'est pas déjà utilisé sur l'appli WhatsApp).
-   Note son **Phone number ID** → `WHATSAPP_PHONE_NUMBER_ID`.
-3. Dans WhatsApp Manager → Modèles de message, crée un modèle catégorie **Authentication**, nommé
-   `code_connexion`, langue **Français**, avec le bouton **Copier le code**. Attends l'approbation (souvent quelques minutes).
-4. Paramètres Business → Utilisateurs système : crée un utilisateur système admin, donne-lui l'app,
-   génère un jeton **permanent** avec les permissions `whatsapp_business_messaging` et
-   `whatsapp_business_management` → `WHATSAPP_TOKEN`.
-5. Ajoute un moyen de paiement dans le compte WhatsApp Business.
+Un petit service Node garde une session WhatsApp ouverte sur un numéro classique (comme WhatsApp Web).
+Il envoie les codes de connexion et prévient le client quand tu confirmes ou refuses sa demande.
+Il n'est pas exposé sur Internet : seul le site lui parle, avec une clé secrète.
 
-Sans ces variables, le code est écrit dans les logs du serveur (et affiché à l'écran si `DEV_SHOW_CODE=1`).
+1. Prends une **puce dédiée** (jamais ton numéro perso) et installe WhatsApp (ou WhatsApp Business) dessus.
+2. Lance le bot : `cd wa-bot && npm install && WA_BOT_SECRET=un-long-secret AUTH_DIR=./auth npm start`.
+3. Côté site : `WA_BOT_URL=http://<hôte du bot>:3001` et `WA_BOT_SECRET=<le même secret>`.
+4. Va sur `/admin/whatsapp` et scanne le QR code depuis le téléphone du bot
+   (WhatsApp → Réglages → Appareils connectés → Connecter un appareil). La session est gardée dans `AUTH_DIR`.
+
+⚠️ Baileys n'est pas une API officielle : WhatsApp peut bannir le numéro. Le bot limite les envois
+(8 messages par destinataire et par heure, 20 par minute au total, délais « humains »), mais garde une puce
+de secours et évite tout envoi en masse. Laisse le téléphone du bot allumé de temps en temps.
+
+Variables du bot : `WA_BOT_SECRET` (obligatoire), `PORT` (3001), `AUTH_DIR` (`./auth`, **à mettre sur un volume**),
+`RECIPIENT_MAX_PER_HOUR` (8), `GLOBAL_MAX_PER_MINUTE` (20).
+
+*Alternative :* l'API officielle WhatsApp Cloud de Meta reste supportée (`WHATSAPP_TOKEN`,
+`WHATSAPP_PHONE_NUMBER_ID`, modèle « Authentication » `code_connexion`), sans risque de ban mais avec
+validation Meta et ~0,03 € par code. Elle n'envoie que les codes, pas les notifications.
+
+Sans bot ni API Meta, le code est écrit dans les logs du serveur (et affiché à l'écran si `DEV_SHOW_CODE=1`).
 
 ### Choisir les clubs proposés
 
@@ -80,11 +92,13 @@ Pour rafraîchir la liste complète : `python3 anybuddy_dispo.py --list-clubs -o
   sur Anybuddy, confirmer / refuser avec un message (code d'accès, terrain…).
 - Le client garde un lien de suivi `/demande/<token>` qui se rafraîchit tout seul.
 
-### Déploiement
+### Déploiement (ex. Railway : 2 services depuis ce repo)
 
-`Procfile` fourni (`gunicorn`), compatible Railway, Render, Heroku… Sur ces plateformes le disque est
-souvent éphémère : monte un volume et pointe `DATABASE_PATH` dessus, sinon les demandes sont perdues
-à chaque redéploiement.
+- **Site** : racine du repo, `Procfile` (`gunicorn`). Volume monté sur `/data`, `DATABASE_PATH=/data/resa_padel.db`.
+- **Bot** : dossier racine `wa-bot`, commande `npm start`. Volume monté sur `/data`, `AUTH_DIR=/data/auth`.
+  Pas de domaine public : le site l'appelle par le réseau privé (`WA_BOT_URL=http://<nom-du-service>.railway.internal:3001`).
+
+Sans volume, les demandes (site) ou la liaison WhatsApp (bot) sont perdues à chaque redéploiement.
 
 ## Le scraper
 

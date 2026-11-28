@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}WhatsApp · Admin Resa Padel{% endblock %}
+{% block body_class %}admin-page{% endblock %}
+{% block content %}
+<section class="wrap section" style="max-width:640px">
+  <a class="back" href="{{ url_for('admin') }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg> Demandes</a>
+  <h1>Bot WhatsApp</h1>
+
+  {% if provider != 'baileys' %}
+    <div class="empty" style="text-align:left;align-items:flex-start">
+      <b>Bot non configuré</b>
+      <span>{% if provider == 'meta' %}Le site utilise l'API officielle Meta : rien à lier ici.
+      {% else %}Ajoute les variables <code>WA_BOT_URL</code> et <code>WA_BOT_SECRET</code> au site, puis redémarre-le.
+      En attendant, les codes de connexion sont écrits dans les logs du serveur.{% endif %}</span>
+    </div>
+  {% else %}
+    <div class="status-card" id="wa-card">
+      <p class="eyebrow dark" id="wa-state">Chargement…</p>
+      <div id="wa-body"></div>
+    </div>
+    <p class="fine" style="text-align:left;margin-top:16px">
+      ⚠️ Baileys n'est pas une API officielle de WhatsApp : utilise une puce dédiée au bot (jamais ton numéro perso),
+      laisse le téléphone allumé avec WhatsApp installé, et évite les envois en masse.
+    </p>
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+{% if provider == 'baileys' %}
+<script>
+const CSRF = document.querySelector('meta[name=csrf]').content;
+const stateEl = document.getElementById('wa-state'), body = document.getElementById('wa-body');
+let last = '';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+async function action(name, data = {}) {
+  const r = await fetch('/admin/whatsapp/' + name, { method: 'POST', headers: { 'X-CSRF': CSRF }, body: new URLSearchParams(data) });
+  return { ok: r.ok, ...(await r.json().catch(() => ({}))) };
+}
+
+function bindForms() {
+  body.querySelector('#pair')?.addEventListener('submit', async e => {
+    e.preventDefault();
+    const out = body.querySelector('#pair-out'); out.textContent = '…';
+    const r = await action('pair', { phone: e.target.phone.value });
+    out.innerHTML = r.ok ? `Code à saisir sur le téléphone du bot : <b class="pair-code">${esc(r.code)}</b>` : '❌ ' + esc(r.error);
+  });
+  body.querySelector('#test')?.addEventListener('submit', async e => {
+    e.preventDefault();
+    const out = body.querySelector('#test-out'); out.textContent = 'Envoi…';
+    const r = await action('test', { phone: e.target.phone.value });
+    out.textContent = r.ok ? '✅ Message envoyé' : '❌ ' + r.error;
+  });
+  body.querySelector('#logout')?.addEventListener('click', async () => {
+    if (confirm('Délier ce numéro ? Il faudra rescanner un QR code.')) { await action('logout'); last = ''; refresh(); }
+  });
+}
+
+async function refresh() {
+  let s;
+  try { s = await (await fetch('/admin/whatsapp/status')).json(); } catch { s = { error: 'Site injoignable' }; }
+  const key = JSON.stringify([s.connected, s.me, s.qr, s.error]);
+  if (key === last) return;
+  last = key;
+  if (s.error) {
+    stateEl.textContent = '🔴 Problème';
+    body.innerHTML = `<h2>Bot injoignable</h2><p class="status-lead">${esc(s.error)}</p>`;
+  } else if (s.connected) {
+    stateEl.textContent = '🟢 Connecté';
+    body.innerHTML = `
+      <h2>+${esc(s.me)}</h2>
+      <p class="status-lead">Les codes de connexion et les confirmations partent de ce numéro.</p>
+      <form id="test" class="field-row" style="align-items:end">
+        <label class="field"><span>Envoyer un message de test à</span><input name="phone" type="tel" placeholder="06 12 34 56 78" required></label>
+        <button class="btn lime" style="margin-bottom:12px">Tester</button>
+      </form>
+      <p id="test-out" class="muted"></p>
+      <button type="button" id="logout" class="linkbtn danger-link">Délier ce numéro</button>`;
+  } else if (s.qr) {
+    stateEl.textContent = '🟡 À lier';
+    body.innerHTML = `
+      <h2>Scanne ce QR code</h2>
+      <p class="status-lead">Sur le téléphone du bot : WhatsApp → Réglages → <b>Appareils connectés</b> → Connecter un appareil.</p>
+      <div class="qr"><img src="${s.qr}" alt="QR code WhatsApp"></div>
+      <details class="pair-box"><summary>Pas d'écran pour scanner ? Lier avec un code</summary>
+        <form id="pair" class="field-row" style="align-items:end;margin-top:12px">
+          <label class="field"><span>Numéro du bot</span><input name="phone" type="tel" placeholder="06 12 34 56 78" required></label>
+          <button class="btn ghost" style="margin-bottom:12px">Obtenir un code</button>
+        </form>
+        <p id="pair-out" class="muted"></p>
+      </details>`;
+  } else {
+    stateEl.textContent = '⏳ Démarrage';
+    body.innerHTML = '<h2>Connexion à WhatsApp…</h2><p class="status-lead">Le QR code va apparaître dans quelques secondes.</p>';
+  }
+  bindForms();
+}
+refresh();
+setInterval(refresh, 3000);
+</script>
+{% endif %}
+{% endblock %}

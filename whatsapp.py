@@ -1,12 +1,18 @@
-"""Envoi des codes de connexion par WhatsApp (API officielle WhatsApp Cloud de Meta).
+"""Envoi de messages WhatsApp : codes de connexion et notifications aux clients.
 
-Configuration (variables d'environnement) :
+Deux moyens d'envoi, au choix :
+
+1. Bot Baileys (dossier wa-bot/, numéro WhatsApp classique lié par QR code) :
+    WA_BOT_URL                URL interne du bot, ex. http://wa-bot.railway.internal:3001
+    WA_BOT_SECRET             même secret que celui du bot
+
+2. API officielle WhatsApp Cloud (Meta) :
     WHATSAPP_TOKEN            jeton d'accès permanent (utilisateur système Meta Business)
     WHATSAPP_PHONE_NUMBER_ID  id du numéro expéditeur (WhatsApp Manager → API Setup)
     WHATSAPP_TEMPLATE         nom du modèle "Authentication" approuvé (défaut : code_connexion)
     WHATSAPP_TEMPLATE_LANG    langue du modèle (défaut : fr)
 
-Sans WHATSAPP_TOKEN, on est en mode développement : le code est écrit dans les logs du serveur.
+Sans aucun des deux, on est en mode développement : le code est écrit dans les logs du serveur.
 """
 
 import json
@@ -21,8 +27,34 @@ log = logging.getLogger("resa_padel.whatsapp")
 API_VERSION = "v21.0"
 
 
+def provider():
+    if os.environ.get("WA_BOT_URL") and os.environ.get("WA_BOT_SECRET"):
+        return "baileys"
+    if os.environ.get("WHATSAPP_TOKEN") and os.environ.get("WHATSAPP_PHONE_NUMBER_ID"):
+        return "meta"
+    return None
+
+
 def configured():
-    return bool(os.environ.get("WHATSAPP_TOKEN") and os.environ.get("WHATSAPP_PHONE_NUMBER_ID"))
+    return provider() is not None
+
+
+def bot_request(method, path, body=None, timeout=20):
+    """Appel au bot Baileys. Renvoie (status, json)."""
+    req = urllib.request.Request(
+        os.environ["WA_BOT_URL"].rstrip("/") + path,
+        data=json.dumps(body).encode() if body is not None else None,
+        method=method,
+        headers={"Authorization": f"Bearer {os.environ['WA_BOT_SECRET']}", "Content-Type": "application/json"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, json.load(r)
+    except urllib.error.HTTPError as e:
+        try:
+            return e.code, json.load(e)
+        except Exception:
+            return e.code, {"error": f"HTTP {e.code}"}
 
 
 def normalize_phone(raw):
@@ -59,10 +91,35 @@ class SendError(Exception):
     pass
 
 
+def send_text(phone, text):
+    """Message libre (bot Baileys uniquement). Lève SendError en cas d'échec."""
+    if provider() != "baileys":
+        log.info("[WhatsApp non configuré] message pour +%s : %s", phone, text)
+        return False
+    try:
+        status, body = bot_request("POST", "/send", {"to": phone, "text": text})
+    except Exception as e:
+        log.error("Bot WhatsApp injoignable : %s", e)
+        raise SendError("L'envoi WhatsApp a échoué, réessaie dans un instant.") from e
+    if status == 404:
+        raise SendError("Ce numéro ne semble pas avoir WhatsApp.")
+    if status == 429:
+        raise SendError("Trop de messages envoyés, réessaie dans quelques minutes.")
+    if status != 200:
+        log.error("Bot WhatsApp HTTP %s : %s", status, body)
+        raise SendError("L'envoi WhatsApp a échoué, réessaie dans un instant.")
+    return True
+
+
 def send_code(phone, code):
-    """Envoie le code via un modèle WhatsApp de type Authentication (avec bouton « Copier le code »)."""
-    if not configured():
+    """Envoie le code de connexion."""
+    p = provider()
+    if p is None:
         log.warning("[MODE DEV] WhatsApp non configuré. Code pour +%s : %s", phone, code)
+        return
+    if p == "baileys":
+        send_text(phone, f"🎾 *Resa Padel*\n\nTon code de connexion : *{code}*\n\n"
+                         "Il expire dans 10 minutes. Ne le partage avec personne.")
         return
     token = os.environ["WHATSAPP_TOKEN"]
     number_id = os.environ["WHATSAPP_PHONE_NUMBER_ID"]

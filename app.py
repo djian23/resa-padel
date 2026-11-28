@@ -257,6 +257,36 @@ def notify_discord(content):
     threading.Thread(target=send, daemon=True).start()
 
 
+def notify_client(d):
+    """Prévient le client sur WhatsApp quand sa demande est confirmée ou refusée (en arrière-plan)."""
+    phone = d["phone_norm"] or wa.normalize_phone(d["phone"])
+    if not phone or wa.provider() != "baileys":
+        return False
+    link = (SITE_URL or request.url_root.rstrip("/")) + url_for("demande", token=d["token"])
+    when = f"{fmt_jour(d['day'])} à {d['time']} ({fmt_duree(d['duration'])})"
+    first = (d["name"] or "").split(" ")[0]
+    if d["status"] == "confirmee":
+        text = (f"✅ *C'est réservé{', ' + first if first else ''} !*\n\n🎾 {d['club_name']}\n📅 {when}"
+                + (f"\n🏟️ {d['court_name']}" if d["court_name"] else "")
+                + (f"\n💶 {d['price_client']} €" if d["price_client"] else "")
+                + (f"\n\n📝 {d['admin_message']}" if d["admin_message"] else "")
+                + f"\n\nTous les détails : {link}\nBon match !")
+    else:
+        text = (f"😕 Désolé{' ' + first if first else ''}, on n'a pas pu obtenir ton créneau du {when} "
+                f"au {d['club_name']}."
+                + (f"\n\n📝 {d['admin_message']}" if d["admin_message"] else "")
+                + f"\n\nChoisis un autre horaire : {link}")
+
+    def send():
+        try:
+            wa.send_text(phone, text)
+        except Exception as e:
+            app.logger.warning("Notif WhatsApp client #%s : %s", d["id"], e)
+
+    threading.Thread(target=send, daemon=True).start()
+    return True
+
+
 # --------------------------------------------------------------------------- helpers
 
 
@@ -768,8 +798,58 @@ def admin_update(did):
          datetime.now().isoformat(timespec="seconds"), did),
     )
     db().commit()
-    flash(f"Demande #{did} : {STATUSES[status].lower()}.")
+    msg = f"Demande #{did} : {STATUSES[status].lower()}."
+    if status in ("confirmee", "refusee") and request.form.get("notify", "1") == "1":
+        d = db().execute("SELECT * FROM demandes WHERE id = ?", (did,)).fetchone()
+        if notify_client(d):
+            msg += " Client prévenu sur WhatsApp."
+    flash(msg)
     return redirect(request.referrer or url_for("admin"))
+
+
+@app.route("/admin/whatsapp")
+@admin_required
+def admin_whatsapp():
+    return render_template("admin_whatsapp.html", provider=wa.provider())
+
+
+@app.route("/admin/whatsapp/status")
+@admin_required
+def admin_whatsapp_status():
+    if wa.provider() != "baileys":
+        return jsonify({"provider": wa.provider()})
+    try:
+        status, body = wa.bot_request("GET", "/status", timeout=8)
+    except Exception as e:
+        return jsonify({"provider": "baileys", "error": f"Bot injoignable : {e}"})
+    return jsonify({"provider": "baileys", **body}) if status == 200 else jsonify({"provider": "baileys", "error": body.get("error")})
+
+
+@app.route("/admin/whatsapp/<action>", methods=["POST"])
+@admin_required
+def admin_whatsapp_action(action):
+    check_csrf()
+    if wa.provider() != "baileys" or action not in ("pair", "logout", "test"):
+        abort(400)
+    try:
+        if action == "pair":
+            phone = wa.normalize_phone(request.form.get("phone"))
+            if not phone:
+                return jsonify({"error": "Numéro invalide."}), 400
+            status, body = wa.bot_request("POST", "/pair", {"phone": phone})
+        elif action == "logout":
+            status, body = wa.bot_request("POST", "/logout", {})
+        else:
+            phone = wa.normalize_phone(request.form.get("phone"))
+            if not phone:
+                return jsonify({"error": "Numéro invalide."}), 400
+            wa.send_text(phone, "🎾 Message de test Resa Padel : le bot WhatsApp fonctionne !")
+            status, body = 200, {"ok": True}
+    except wa.SendError as e:
+        return jsonify({"error": str(e)}), 502
+    except Exception as e:
+        return jsonify({"error": f"Bot injoignable : {e}"}), 502
+    return jsonify(body), status
 
 
 @app.route("/admin/demande/<int:did>/check")
