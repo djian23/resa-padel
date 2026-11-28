@@ -34,6 +34,21 @@
   </div>
 </section>
 
+{% if fav_clubs %}
+<section class="wrap section favs">
+  <div class="section-head"><h2>⭐ Tes clubs</h2>{% if user %}<a href="{{ url_for('mes_resas') }}" class="muted">Mes résas ›</a>{% endif %}</div>
+  <div class="club-grid">
+    {% for c in fav_clubs %}
+      <a class="club-card" href="{{ url_for('club', club_id=c.id) }}" style="--i:{{ loop.index0 }}" data-hue="{{ c.id }}">
+        <span class="club-avatar"></span>
+        <span class="club-info"><strong>{{ c.name }}</strong><span>{{ c.postal_code }} {{ c.city }}</span></span>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
 <section class="wrap section" id="clubs">
   <div class="section-head">
     <h2 id="list-title">Clubs</h2>
@@ -54,15 +69,16 @@
 {% endblock %}
 
 {% block scripts %}
+<script src="{{ url_for('static', filename='clubs.js') }}"></script>
 <script>
+decorateClubCards(document);
 const q = document.getElementById('q'), results = document.getElementById('results'),
       empty = document.getElementById('empty'), near = document.getElementById('near'),
       count = document.getElementById('count'), title = document.getElementById('list-title');
 let pos = null, timer = null, seq = 0;
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const initials = n => n.replace(/^(le|la|les|l')\s+/i, '').split(/[\s\-']+/).filter(w => /^[\p{L}\d]/u.test(w)).slice(0, 2).map(w => w[0]).join('').toUpperCase();
-const hue = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
+const initials = clubInitials, hue = clubHue;
 
 async function search() {
   const my = ++seq;
@@ -76,7 +92,7 @@ async function search() {
     <a class="club-card" href="/club/${encodeURIComponent(c.id)}" style="--h:${hue(c.id)};--i:${Math.min(i, 12)}">
       <span class="club-avatar">${esc(initials(c.name))}</span>
       <span class="club-info">
-        <strong>${esc(c.name)}</strong>
+        <strong>${c.fav ? '<span class="fav-dot" title="Favori">★</span> ' : ''}${esc(c.name)}</strong>
         <span>${esc(c.postal_code)} ${esc(c.city)}</span>
       </span>
       ${c.km !== undefined ? `<span class="club-km">${c.km < 10 ? c.km.toFixed(1) : Math.round(c.km)} km</span>` : ''}

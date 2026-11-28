@@ -4,7 +4,13 @@
 {% block content %}
 <section class="wrap wide section">
   <div class="admin-head">
-    <h1>Demandes</h1>
+    <div>
+      <h1>Demandes</h1>
+      <form method="post" action="{{ url_for('admin_logout') }}" class="inline">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+        <button class="linkbtn">Déconnexion admin</button>
+      </form>
+    </div>
     <div class="seg">
       {% for key, label in statuses.items() %}
         <a class="{{ 'active' if status == key }}" href="?status={{ key }}">{{ label }} <em>{{ counts.get(key, 0) }}</em></a>

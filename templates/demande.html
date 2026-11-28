@@ -43,16 +43,31 @@
       {% if d.price_client %}<div class="ticket-price"><small>Prix du terrain</small><b>{{ d.price_client }}&nbsp;€</b></div>{% endif %}
     </div>
 
-    {% if d.status == 'refusee' %}
+    {% if bucket == 'a_venir' %}
+      <div class="btn-row">
+        <a class="btn lime" href="{{ url_for('demande_ics', token=d.token) }}">📅 Ajouter à l'agenda</a>
+        <a class="btn ghost" href="{{ maps_link(d.club_id) }}" target="_blank" rel="noopener">🧭 Itinéraire</a>
+      </div>
+    {% elif d.status == 'refusee' %}
       <a class="btn lime block" href="{{ url_for('club', club_id=d.club_id, date=d.day) }}">Choisir un autre créneau</a>
     {% endif %}
-    <button type="button" class="btn ghost block" id="copy">Copier le lien de suivi</button>
+    {% if user %}
+      <a class="btn ghost block" href="{{ url_for('mes_resas') }}">Voir toutes mes résas</a>
+    {% else %}
+      <button type="button" class="btn ghost block" id="copy">Copier le lien de suivi</button>
+    {% endif %}
+    {% if d.status == 'en_attente' %}
+      <form method="post" action="{{ url_for('annuler_demande', token=d.token) }}" class="center cancel-form" onsubmit="return confirm('Annuler cette demande ?')">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+        <button class="linkbtn danger-link">Annuler ma demande</button>
+      </form>
+    {% endif %}
   </div>
 </section>
 {% endblock %}
 {% block scripts %}
 <script>
-document.getElementById('copy').addEventListener('click', async e => {
+document.getElementById('copy')?.addEventListener('click', async e => {
   try { await navigator.clipboard.writeText(location.href); e.target.textContent = 'Lien copié ✓'; }
   catch { prompt('Lien de suivi :', location.href); }
 });

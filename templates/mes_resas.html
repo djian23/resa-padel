@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Mes résas · Resa Padel{% endblock %}
+{% block body_class %}account-page{% endblock %}
+
+{% macro resa_card(d, kind) %}
+  <article class="resa {{ kind }}">
+    <div class="resa-date">
+      <small>{{ (d.day|jour).split(' ')[0] }}</small>
+      <b>{{ d.day[8:10]|int }}</b>
+      <small>{{ (d.day|jour).split(' ')[2] }}</small>
+    </div>
+    <div class="resa-body">
+      <div class="resa-top">
+        <h3><a href="{{ url_for('club', club_id=d.club_id) }}">{{ d.club_name }}</a></h3>
+        <span class="badge {{ d.status }}">{{ 'Expirée' if kind == 'annulees' and d.status == 'en_attente' else statuses[d.status] }}</span>
+      </div>
+      <p class="resa-when">{{ d.time }} · {{ d.duration|duree }}{% if d.court_name %} · {{ d.court_name }}{% endif %}
+        {% if d.price_client %}<span class="resa-price">{{ d.price_client }}&nbsp;€{% if d.price_anybuddy %} <s>{{ (d.price_anybuddy / 100)|round|int }}&nbsp;€</s>{% endif %}</span>{% endif %}</p>
+      {% if d.admin_message and kind in ('a_venir', 'historique') %}<p class="resa-msg">{{ d.admin_message }}</p>{% endif %}
+      <div class="resa-actions">
+        {% if kind == 'a_venir' %}
+          <a class="btn ghost sm" href="{{ url_for('demande_ics', token=d.token) }}">📅 Agenda</a>
+          <a class="btn ghost sm" href="{{ maps_link(d.club_id) }}" target="_blank" rel="noopener">🧭 Itinéraire</a>
+        {% elif kind == 'attente' %}
+          <a class="btn ghost sm" href="{{ url_for('demande', token=d.token) }}">Suivre</a>
+          <form method="post" action="{{ url_for('annuler_demande', token=d.token) }}" class="inline" onsubmit="return confirm('Annuler cette demande ?')">
+            <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+            <input type="hidden" name="next" value="{{ url_for('mes_resas', onglet='attente') }}">
+            <button class="btn danger sm">Annuler</button>
+          </form>
+        {% elif kind == 'historique' %}
+          <a class="btn lime sm" href="{{ rebook_link(d) }}">↻ Re-réserver</a>
+        {% else %}
+          <a class="btn ghost sm" href="{{ url_for('club', club_id=d.club_id) }}">Trouver un autre créneau</a>
+        {% endif %}
+      </div>
+    </div>
+  </article>
+{% endmacro %}
+
+{% block content %}
+<section class="wrap section">
+  <div class="account-head">
+    <div>
+      <p class="eyebrow dark">Salut {{ (user.name or '').split(' ')[0] }} 👋</p>
+      <h1>Mes résas</h1>
+    </div>
+    <form method="post" action="{{ url_for('deconnexion') }}">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <button class="linkbtn">Se déconnecter</button>
+    </form>
+  </div>
+
+  <div class="stats">
+    <div class="stat stat-hero">
+      <small>Économisé avec Resa Padel</small>
+      <b>{{ saved }}&nbsp;€</b>
+    </div>
+    <div class="stat"><small>Matchs joués</small><b>{{ played }}</b></div>
+    <div class="stat"><small>Heures sur le terrain</small><b>{{ ('%g'|format(hours)).replace('.', ',') }}</b></div>
+  </div>
+
+  {% set next_resa = tabs.a_venir[0] if tabs.a_venir else None %}
+  {% if next_resa %}
+  <div class="next-match">
+    <div>
+      <p class="eyebrow">Prochain match</p>
+      <h2>{{ next_resa.day|jour }} · {{ next_resa.time }}</h2>
+      <p>{{ next_resa.club_name }}{% if next_resa.court_name %} · {{ next_resa.court_name }}{% endif %}</p>
+      {% if next_resa.admin_message %}<p class="next-msg">{{ next_resa.admin_message }}</p>{% endif %}
+    </div>
+    <div class="next-actions">
+      <a class="btn lime sm" href="{{ url_for('demande_ics', token=next_resa.token) }}">📅 Ajouter à l'agenda</a>
+      <a class="btn ghost sm" href="{{ maps_link(next_resa.club_id) }}" target="_blank" rel="noopener">🧭 Itinéraire</a>
+    </div>
+  </div>
+  {% endif %}
+
+  {% set labels = {'a_venir': 'À venir', 'attente': 'En attente', 'historique': 'Historique', 'annulees': 'Refusées / annulées'} %}
+  <div class="tabs" role="tablist">
+    {% for key, label in labels.items() %}
+      <button type="button" role="tab" class="tab {{ 'active' if tab == key }}" data-tab="{{ key }}" aria-selected="{{ 'true' if tab == key else 'false' }}">
+        {{ label }}{% if tabs[key] %}<em>{{ tabs[key]|length }}</em>{% endif %}
+      </button>
+    {% endfor %}
+  </div>
+
+  {% set empties = {
+    'a_venir': ("Aucun match prévu", "Trouve un créneau et envoie ta demande."),
+    'attente': ("Aucune demande en attente", "Tes demandes apparaissent ici le temps qu'on les confirme."),
+    'historique': ("Pas encore de match joué", "Ton historique se remplira après tes premiers matchs."),
+    'annulees': ("Rien à signaler", "Aucune demande refusée ou annulée.")} %}
+  {% for key in labels %}
+    <div class="tab-panel" data-panel="{{ key }}" {{ 'hidden' if tab != key }}>
+      {% for d in tabs[key] %}{{ resa_card(d, key) }}{% endfor %}
+      {% if not tabs[key] %}
+        <div class="empty"><b>{{ empties[key][0] }}</b><span>{{ empties[key][1] }}</span>
+          <a class="btn lime sm" href="{{ url_for('index') }}#clubs" style="margin-top:12px">Réserver un terrain</a></div>
+      {% endif %}
+    </div>
+  {% endfor %}
+
+  <h2 class="fav-title">⭐ Mes clubs favoris</h2>
+  {% if fav_clubs %}
+    <div class="club-grid">
+      {% for c in fav_clubs %}
+        <a class="club-card" href="{{ url_for('club', club_id=c.id) }}" style="--i:{{ loop.index0 }}" data-hue="{{ c.id }}">
+          <span class="club-avatar"></span>
+          <span class="club-info"><strong>{{ c.name }}</strong><span>{{ c.postal_code }} {{ c.city }}</span></span>
+          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="muted">Appuie sur l'étoile ☆ d'un club pour le retrouver ici et en haut de l'accueil.</p>
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='clubs.js') }}"></script>
+<script>
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(x => { x.classList.toggle('active', x === t); x.setAttribute('aria-selected', x === t); });
+  document.querySelectorAll('.tab-panel').forEach(p => { p.hidden = p.dataset.panel !== t.dataset.tab; });
+  history.replaceState(null, '', '?onglet=' + t.dataset.tab);
+}));
+decorateClubCards(document);
+</script>
+{% endblock %}

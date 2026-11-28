@@ -6,6 +6,8 @@ que l'admin confirme ou refuse depuis /admin.
 """
 
 import csv
+import hashlib
+import hmac
 import json
 import math
 import os
@@ -15,6 +17,7 @@ import sqlite3
 import threading
 import time
 import unicodedata
+import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta
 from functools import wraps
@@ -23,6 +26,7 @@ from pathlib import Path
 from flask import Flask, abort, flash, g, jsonify, redirect, render_template, request, session, url_for
 
 import anybuddy_dispo as ab
+import whatsapp as wa
 
 BASE = Path(__file__).parent
 DATA = BASE / "data"
@@ -38,7 +42,13 @@ CACHE_TTL = 300  # 5 min, comme demandé par la doc Anybuddy
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
-app.config.update(SESSION_COOKIE_SAMESITE="Lax", SESSION_COOKIE_HTTPONLY=True)
+app.config.update(
+    SESSION_COOKIE_SAMESITE="Lax",
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SECURE=os.environ.get("SESSION_COOKIE_SECURE", "1" if SITE_URL.startswith("https") else "0") == "1",
+    PERMANENT_SESSION_LIFETIME=timedelta(days=90),
+)
+DEV_SHOW_CODE = os.environ.get("DEV_SHOW_CODE") == "1" and not wa.configured()  # tests uniquement
 
 STATUSES = {"en_attente": "En attente", "confirmee": "Confirmée", "refusee": "Refusée", "annulee": "Annulée"}
 
@@ -188,6 +198,39 @@ def init_db():
                 updated_at TEXT
             )"""
         )
+        conn.executescript(
+            """
+            CREATE TABLE IF NOT EXISTS users (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                phone TEXT UNIQUE NOT NULL,
+                name TEXT,
+                email TEXT,
+                created_at TEXT NOT NULL,
+                last_login TEXT
+            );
+            CREATE TABLE IF NOT EXISTS otps (
+                phone TEXT PRIMARY KEY,
+                code_hash TEXT NOT NULL,
+                expires_at REAL NOT NULL,
+                attempts INTEGER NOT NULL DEFAULT 0,
+                sent_at REAL NOT NULL,
+                sent_count INTEGER NOT NULL DEFAULT 1,
+                window_start REAL NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS favorites (
+                user_id INTEGER NOT NULL,
+                club_id TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                PRIMARY KEY (user_id, club_id)
+            );
+            """
+        )
+        cols = {r[1] for r in conn.execute("PRAGMA table_info(demandes)")}
+        if "user_id" not in cols:
+            conn.execute("ALTER TABLE demandes ADD COLUMN user_id INTEGER")
+        if "phone_norm" not in cols:
+            conn.execute("ALTER TABLE demandes ADD COLUMN phone_norm TEXT")
+        conn.execute("CREATE INDEX IF NOT EXISTS demandes_user ON demandes(user_id)")
 
 
 init_db()
@@ -254,7 +297,8 @@ def anybuddy_link(d):
 
 @app.context_processor
 def inject():
-    return {"discount": int(DISCOUNT) if DISCOUNT.is_integer() else DISCOUNT, "statuses": STATUSES}
+    return {"discount": int(DISCOUNT) if DISCOUNT.is_integer() else DISCOUNT, "statuses": STATUSES,
+            "user": g.get("user"), "pretty_phone": wa.pretty_phone}
 
 
 def parse_day(value):
@@ -285,8 +329,279 @@ app.jinja_env.globals["csrf_token"] = csrf_token
 
 
 def check_csrf():
-    if not secrets.compare_digest(request.form.get("csrf", ""), session.get("csrf", "")):
+    sent = request.form.get("csrf") or request.headers.get("X-CSRF", "")
+    if not secrets.compare_digest(sent, session.get("csrf", "")):
         abort(400, "Jeton de sécurité invalide, recharge la page.")
+
+
+# --------------------------------------------------------------------------- comptes clients
+
+OTP_TTL = 10 * 60  # validité du code
+OTP_MAX_ATTEMPTS = 5
+OTP_RESEND_DELAY = 45  # secondes entre deux envois
+OTP_MAX_PER_HOUR = 5
+_ip_hits, _ip_lock = {}, threading.Lock()
+
+
+def _code_hash(phone, code):
+    return hmac.new(app.secret_key.encode(), f"{phone}:{code}".encode(), hashlib.sha256).hexdigest()
+
+
+def _ip_allowed(limit=20, window=3600):
+    ip = request.headers.get("X-Forwarded-For", request.remote_addr or "").split(",")[0].strip()
+    now = time.time()
+    with _ip_lock:
+        hits = [t for t in _ip_hits.get(ip, []) if now - t < window]
+        if len(hits) >= limit:
+            _ip_hits[ip] = hits
+            return False
+        hits.append(now)
+        _ip_hits[ip] = hits
+    return True
+
+
+@app.before_request
+def load_user():
+    g.user = None
+    uid = session.get("uid")
+    if uid:
+        g.user = db().execute("SELECT * FROM users WHERE id = ?", (uid,)).fetchone()
+        if not g.user:
+            session.pop("uid", None)
+
+
+def login_required(fn):
+    @wraps(fn)
+    def wrapper(*a, **kw):
+        if not g.user:
+            return redirect(url_for("connexion", next=request.full_path.rstrip("?")))
+        return fn(*a, **kw)
+
+    return wrapper
+
+
+def user_favorites():
+    if not g.user:
+        return set()
+    return {r[0] for r in db().execute("SELECT club_id FROM favorites WHERE user_id = ?", (g.user["id"],))}
+
+
+def safe_next(value, default="/"):
+    return value if value and value.startswith("/") and not value.startswith("//") else default
+
+
+@app.route("/api/auth/send", methods=["POST"])
+def auth_send():
+    check_csrf()
+    phone = wa.normalize_phone((request.get_json(silent=True) or {}).get("phone"))
+    if not phone:
+        return jsonify({"error": "Numéro invalide. Exemple : 06 12 34 56 78"}), 400
+    if not _ip_allowed():
+        return jsonify({"error": "Trop de tentatives. Réessaie dans une heure."}), 429
+    now = time.time()
+    row = db().execute("SELECT * FROM otps WHERE phone = ?", (phone,)).fetchone()
+    count, window = 1, now
+    if row:
+        if now - row["sent_at"] < OTP_RESEND_DELAY:
+            wait = int(OTP_RESEND_DELAY - (now - row["sent_at"])) + 1
+            return jsonify({"error": f"Attends {wait} s avant de redemander un code."}), 429
+        if now - row["window_start"] < 3600:
+            count, window = row["sent_count"] + 1, row["window_start"]
+            if count > OTP_MAX_PER_HOUR:
+                return jsonify({"error": "Trop de codes demandés. Réessaie dans une heure."}), 429
+    code = f"{secrets.randbelow(10**6):06d}"
+    try:
+        wa.send_code(phone, code)
+    except wa.SendError as e:
+        return jsonify({"error": str(e)}), 502
+    db().execute(
+        """INSERT INTO otps (phone, code_hash, expires_at, attempts, sent_at, sent_count, window_start)
+           VALUES (?,?,?,0,?,?,?)
+           ON CONFLICT(phone) DO UPDATE SET code_hash=excluded.code_hash, expires_at=excluded.expires_at,
+             attempts=0, sent_at=excluded.sent_at, sent_count=excluded.sent_count, window_start=excluded.window_start""",
+        (phone, _code_hash(phone, code), now + OTP_TTL, now, count, window),
+    )
+    db().commit()
+    known = db().execute("SELECT name FROM users WHERE phone = ?", (phone,)).fetchone()
+    res = {"ok": True, "phone": wa.pretty_phone(phone), "new_user": not (known and known["name"])}
+    if DEV_SHOW_CODE:
+        res["dev_code"] = code
+    return jsonify(res)
+
+
+@app.route("/api/auth/verify", methods=["POST"])
+def auth_verify():
+    check_csrf()
+    body = request.get_json(silent=True) or {}
+    phone = wa.normalize_phone(body.get("phone"))
+    code = re.sub(r"\D", "", str(body.get("code", "")))
+    name = str(body.get("name", "")).strip()[:100]
+    row = phone and db().execute("SELECT * FROM otps WHERE phone = ?", (phone,)).fetchone()
+    if not row or row["expires_at"] < time.time():
+        return jsonify({"error": "Code expiré. Demande un nouveau code."}), 400
+    if row["attempts"] >= OTP_MAX_ATTEMPTS:
+        return jsonify({"error": "Trop d'essais. Demande un nouveau code."}), 429
+    if not hmac.compare_digest(row["code_hash"], _code_hash(phone, code)):
+        db().execute("UPDATE otps SET attempts = attempts + 1 WHERE phone = ?", (phone,))
+        db().commit()
+        left = OTP_MAX_ATTEMPTS - row["attempts"] - 1
+        return jsonify({"error": f"Code incorrect. {left} essai{'s' if left > 1 else ''} restant{'s' if left > 1 else ''}."}), 400
+
+    now = datetime.now().isoformat(timespec="seconds")
+    user = db().execute("SELECT * FROM users WHERE phone = ?", (phone,)).fetchone()
+    if not user:
+        if not name:
+            return jsonify({"error": "Indique ton prénom et ton nom.", "need_name": True}), 400
+        db().execute("INSERT INTO users (phone, name, created_at, last_login) VALUES (?,?,?,?)", (phone, name, now, now))
+    else:
+        db().execute("UPDATE users SET last_login = ?, name = COALESCE(NULLIF(name, ''), ?) WHERE id = ?",
+                     (now, name or None, user["id"]))
+    user = db().execute("SELECT * FROM users WHERE phone = ?", (phone,)).fetchone()
+    db().execute("DELETE FROM otps WHERE phone = ?", (phone,))
+    # rattache les demandes faites avec ce numéro avant la création du compte
+    db().execute("UPDATE demandes SET user_id = ? WHERE user_id IS NULL AND phone_norm = ?", (user["id"], phone))
+    db().commit()
+    session.clear()
+    session.permanent = True
+    session["uid"] = user["id"]
+    return jsonify({"ok": True, "name": user["name"], "csrf": csrf_token()})
+
+
+@app.route("/connexion")
+def connexion():
+    nxt = safe_next(request.args.get("next"), url_for("mes_resas"))
+    if g.user:
+        return redirect(nxt)
+    return render_template("connexion.html", next=nxt)
+
+
+@app.route("/deconnexion", methods=["POST"])
+def deconnexion():
+    check_csrf()
+    session.pop("uid", None)
+    return redirect(url_for("index"))
+
+
+@app.route("/api/favoris/<club_id>", methods=["POST"])
+def toggle_favori(club_id):
+    check_csrf()
+    if not g.user:
+        return jsonify({"error": "login"}), 401
+    if club_id not in CLUBS:
+        abort(404)
+    uid = g.user["id"]
+    if db().execute("DELETE FROM favorites WHERE user_id = ? AND club_id = ?", (uid, club_id)).rowcount:
+        fav = False
+    else:
+        db().execute("INSERT INTO favorites (user_id, club_id, created_at) VALUES (?,?,?)",
+                     (uid, club_id, datetime.now().isoformat(timespec="seconds")))
+        fav = True
+    db().commit()
+    return jsonify({"favorite": fav})
+
+
+def demande_bucket(d, now=None):
+    """Classe une demande dans un onglet de « Mes résas »."""
+    now = now or datetime.now()
+    start = datetime.fromisoformat(f"{d['day']}T{d['time']}")
+    end = start + timedelta(minutes=d["duration"])
+    if d["status"] in ("refusee", "annulee"):
+        return "annulees"
+    if d["status"] == "en_attente":
+        return "attente" if start > now else "annulees"  # demande jamais traitée = expirée
+    return "a_venir" if end > now else "historique"
+
+
+@app.route("/mes-resas")
+@login_required
+def mes_resas():
+    rows = db().execute("SELECT * FROM demandes WHERE user_id = ? ORDER BY day, time", (g.user["id"],)).fetchall()
+    now = datetime.now()
+    tabs = {"a_venir": [], "attente": [], "historique": [], "annulees": []}
+    for d in rows:
+        tabs[demande_bucket(d, now)].append(d)
+    tabs["historique"].reverse()
+    tabs["annulees"].reverse()
+    played = tabs["historique"]
+    saved = sum(round(d["price_anybuddy"] / 100) - d["price_client"]
+                for d in tabs["historique"] + tabs["a_venir"] if d["price_anybuddy"])
+    hours = sum(d["duration"] for d in played) / 60
+    tab = request.args.get("onglet") or next((k for k in ("a_venir", "attente") if tabs[k]), "a_venir")
+    fav_clubs = [CLUBS[c] for c in user_favorites() if c in CLUBS]
+    return render_template("mes_resas.html", tabs=tabs, tab=tab, saved=saved, played=len(played),
+                           hours=hours, fav_clubs=sorted(fav_clubs, key=lambda c: c["name"]))
+
+
+def own_demande(token):
+    d = db().execute("SELECT * FROM demandes WHERE token = ?", (token,)).fetchone() or abort(404)
+    return d
+
+
+@app.route("/demande/<token>/annuler", methods=["POST"])
+def annuler_demande(token):
+    check_csrf()
+    d = own_demande(token)
+    if d["status"] != "en_attente":
+        flash("Cette demande ne peut plus être annulée en ligne. Contacte-nous.")
+    else:
+        db().execute("UPDATE demandes SET status = 'annulee', admin_message = COALESCE(admin_message, ?), updated_at = ? "
+                     "WHERE id = ?", ("Annulée par le client.", datetime.now().isoformat(timespec="seconds"), d["id"]))
+        db().commit()
+        notify_discord(f"↩️ Demande #{d['id']} annulée par le client ({d['name']}) — {d['club_name']}, "
+                       f"{fmt_jour(d['day'])} à {d['time']}")
+        flash("Demande annulée.")
+    return redirect(safe_next(request.form.get("next"), url_for("demande", token=token)))
+
+
+@app.route("/demande/<token>/agenda.ics")
+def demande_ics(token):
+    d = own_demande(token)
+    start = datetime.fromisoformat(f"{d['day']}T{d['time']}")
+    end = start + timedelta(minutes=d["duration"])
+    c = CLUBS.get(d["club_id"], {})
+    fmt = "%Y%m%dT%H%M%S"
+
+    def esc(v):
+        return str(v or "").replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+
+    desc = f"Réservation Resa Padel · {fmt_duree(d['duration'])}"
+    if d["court_name"]:
+        desc += f" · {d['court_name']}"
+    if d["admin_message"]:
+        desc += f"\n{d['admin_message']}"
+    ics = "\r\n".join([
+        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Resa Padel//FR", "CALSCALE:GREGORIAN", "BEGIN:VEVENT",
+        f"UID:{d['token']}@resapadel", f"DTSTAMP:{datetime.utcnow().strftime(fmt)}Z",
+        f"DTSTART;TZID=Europe/Paris:{start.strftime(fmt)}", f"DTEND;TZID=Europe/Paris:{end.strftime(fmt)}",
+        f"SUMMARY:{esc('Padel · ' + d['club_name'])}",
+        f"LOCATION:{esc(' '.join(x for x in (d['club_name'], c.get('postal_code'), c.get('city')) if x))}",
+        f"DESCRIPTION:{esc(desc)}",
+        "BEGIN:VALARM", "TRIGGER:-PT2H", "ACTION:DISPLAY", "DESCRIPTION:Match de padel dans 2h", "END:VALARM",
+        "END:VEVENT", "END:VCALENDAR", "",
+    ])
+    return app.response_class(ics, mimetype="text/calendar",
+                              headers={"Content-Disposition": f'attachment; filename="padel-{d["day"]}.ics"'})
+
+
+@app.template_global()
+def maps_link(club_id):
+    c = CLUBS.get(club_id)
+    if c and c.get("lat") is not None:
+        return f"https://www.google.com/maps/dir/?api=1&destination={c['lat']},{c['lon']}"
+    q = urllib.parse.quote(" ".join(x for x in ((c or {}).get("name"), (c or {}).get("city")) if x))
+    return f"https://www.google.com/maps/search/?api=1&query={q}"
+
+
+@app.template_global()
+def rebook_link(d):
+    """Même club, même heure, même jour de la semaine prochain disponible."""
+    day = date.fromisoformat(d["day"])
+    today = date.today()
+    while day <= today:
+        day += timedelta(days=7)
+    if day >= today + timedelta(days=DAYS_AHEAD):
+        day = today + timedelta(days=(day.weekday() - today.weekday()) % 7 or 7)
+    return url_for("club", club_id=d["club_id"], date=day.isoformat(), time=d["time"], duree=d["duration"])
 
 
 # --------------------------------------------------------------------------- pages client
@@ -294,7 +609,8 @@ def check_csrf():
 
 @app.route("/")
 def index():
-    return render_template("index.html", club_count=len(CLUBS))
+    favs = [CLUBS[c] for c in user_favorites() if c in CLUBS]
+    return render_template("index.html", club_count=len(CLUBS), fav_clubs=sorted(favs, key=lambda c: c["name"]))
 
 
 @app.route("/api/clubs")
@@ -304,25 +620,27 @@ def api_clubs():
         lat, lon = float(request.args["lat"]), float(request.args["lon"])
     except (KeyError, ValueError):
         lat = lon = None
-    res = []
+    res, favs = [], user_favorites()
     for c in CLUBS.values():
         if q and not all(w in c["search"] for w in q.split()):
             continue
         item = {k: c[k] for k in ("id", "name", "city", "postal_code")}
+        if c["id"] in favs:
+            item["fav"] = True
         if lat is not None and c["lat"] is not None:
             # distance approximative (équirectangulaire), suffisante pour trier
             x = math.radians(c["lon"] - lon) * math.cos(math.radians((c["lat"] + lat) / 2))
             y = math.radians(c["lat"] - lat)
             item["km"] = round(6371 * math.hypot(x, y), 1)
         res.append(item)
-    res.sort(key=lambda c: (c.get("km", 0), c["name"]))
+    res.sort(key=lambda c: (not c.get("fav") if not q and lat is None else False, c.get("km", 0), c["name"]))
     return jsonify(res[:50])
 
 
 @app.route("/club/<club_id>")
 def club(club_id):
     c = CLUBS.get(club_id) or abort(404)
-    return render_template("club.html", club=c, days=available_days())
+    return render_template("club.html", club=c, days=available_days(), is_fav=c["id"] in user_favorites())
 
 
 @app.route("/api/club/<club_id>/slots")
@@ -351,11 +669,18 @@ def create_demande():
     except ValueError:
         abort(400)
     service_id = f.get("service_id", "")
-    name, phone = f.get("name", "").strip()[:100], f.get("phone", "").strip()[:30]
-    email, note = f.get("email", "").strip()[:200], f.get("note", "").strip()[:1000]
-    if not name or not re.fullmatch(r"[0-9+ .()-]{6,30}", phone):
-        flash("Indique ton nom et un numéro de téléphone valide.")
+    if not g.user:  # le numéro doit être vérifié par WhatsApp
+        flash("Connecte-toi pour envoyer ta demande.")
+        return redirect(url_for("connexion", next=url_for("club", club_id=c["id"], date=day.isoformat())))
+    name = (f.get("name", "").strip() or g.user["name"] or "")[:100]
+    phone = wa.pretty_phone(g.user["phone"])
+    email, note = (f.get("email", "").strip() or g.user["email"] or "")[:200], f.get("note", "").strip()[:1000]
+    if not name:
+        flash("Indique ton nom.")
         return redirect(url_for("club", club_id=c["id"], date=day.isoformat()))
+    if name != g.user["name"] or (email and email != g.user["email"]):
+        db().execute("UPDATE users SET name = ?, email = COALESCE(NULLIF(?, ''), email) WHERE id = ?",
+                     (name, email, g.user["id"]))
 
     try:
         price = slot_is_available(c["id"], day, hhmm, duration, service_id)
@@ -371,11 +696,11 @@ def create_demande():
     now = datetime.now().isoformat(timespec="seconds")
     db().execute(
         """INSERT INTO demandes (token, created_at, club_id, club_name, day, time, duration, service_id,
-           court_name, price_anybuddy, price_client, name, phone, email, note)
-           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+           court_name, price_anybuddy, price_client, name, phone, email, note, user_id, phone_norm)
+           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
         (token, now, c["id"], c["name"], day.isoformat(), hhmm, duration, service_id,
          courts.get(service_id), price if price and price > 0 else None,
-         client_price(price) if price and price > 0 else 0, name, phone, email, note),
+         client_price(price) if price and price > 0 else 0, name, phone, email, note, g.user["id"], g.user["phone"]),
     )
     db().commit()
 
@@ -385,7 +710,7 @@ def create_demande():
         f"📅 {fmt_jour(day)} à {hhmm} · {fmt_duree(duration)} · {courts.get(service_id) or 'terrain ?'}\n"
         f"💶 Client : {client_price(price) if price and price > 0 else '?'} € "
         f"(Anybuddy : {round(price / 100) if price and price > 0 else '?'} €)\n"
-        f"👤 {name} · {phone}{' · ' + email if email else ''}\n"
+        f"👤 {name} · {phone} (vérifié WhatsApp){' · ' + email if email else ''}\n"
         f"{('📝 ' + note + chr(10)) if note else ''}➡️ {admin_link}"
     )
     return redirect(url_for("demande", token=token))
@@ -394,7 +719,7 @@ def create_demande():
 @app.route("/demande/<token>")
 def demande(token):
     d = db().execute("SELECT * FROM demandes WHERE token = ?", (token,)).fetchone() or abort(404)
-    return render_template("demande.html", d=d)
+    return render_template("demande.html", d=d, bucket=demande_bucket(d))
 
 
 # --------------------------------------------------------------------------- admin

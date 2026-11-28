@@ -28,8 +28,38 @@ ADMIN_PASSWORD=monmotdepasse .venv/bin/python app.py      # http://localhost:500
 | `COST_DISCOUNT_PERCENT` | remise que tu obtiens (sert au calcul de ta marge dans l'admin) | `50` |
 | `DAYS_AHEAD` | nombre de jours réservables | `14` |
 | `DATABASE_PATH` | fichier SQLite des demandes | `data/resa_padel.db` |
+| `WHATSAPP_TOKEN` | jeton permanent de l'API WhatsApp Cloud (connexion des clients) | mode test |
+| `WHATSAPP_PHONE_NUMBER_ID` | id du numéro WhatsApp expéditeur | — |
+| `WHATSAPP_TEMPLATE` | nom du modèle de message « Authentication » | `code_connexion` |
+| `WHATSAPP_TEMPLATE_LANG` | langue du modèle | `fr` |
+| `DEV_SHOW_CODE` | `1` = affiche le code à l'écran tant que WhatsApp n'est pas configuré (tests uniquement) | désactivé |
 
 Webhook Discord : sur ton serveur, *Paramètres du salon → Intégrations → Webhooks → Nouveau webhook → Copier l'URL*.
+
+### Comptes clients et connexion WhatsApp
+
+Les clients se connectent avec leur numéro : ils reçoivent un code à 6 chiffres sur WhatsApp (valable 10 min,
+5 essais, 1 envoi toutes les 45 s, 5 par heure). Pas de mot de passe. La session dure 90 jours.
+Il faut être connecté pour envoyer une demande : chaque numéro est donc vérifié.
+
+Espace client (`/mes-resas`) : compteur d'économies, prochain match (ajout à l'agenda, itinéraire),
+onglets À venir / En attente / Historique (bouton « Re-réserver ») / Refusées-annulées, clubs favoris (étoile
+sur la page d'un club, affichés en haut de l'accueil). Le client peut annuler une demande en attente.
+
+**Configurer WhatsApp (API officielle Meta, ~0,03 € par code envoyé en France) :**
+
+1. Crée un compte Meta Business (business.facebook.com) et une app sur developers.facebook.com
+   (type « Business »), ajoute le produit **WhatsApp**.
+2. Ajoute et vérifie ton numéro expéditeur (un numéro qui n'est pas déjà utilisé sur l'appli WhatsApp).
+   Note son **Phone number ID** → `WHATSAPP_PHONE_NUMBER_ID`.
+3. Dans WhatsApp Manager → Modèles de message, crée un modèle catégorie **Authentication**, nommé
+   `code_connexion`, langue **Français**, avec le bouton **Copier le code**. Attends l'approbation (souvent quelques minutes).
+4. Paramètres Business → Utilisateurs système : crée un utilisateur système admin, donne-lui l'app,
+   génère un jeton **permanent** avec les permissions `whatsapp_business_messaging` et
+   `whatsapp_business_management` → `WHATSAPP_TOKEN`.
+5. Ajoute un moyen de paiement dans le compte WhatsApp Business.
+
+Sans ces variables, le code est écrit dans les logs du serveur (et affiché à l'écran si `DEV_SHOW_CODE=1`).
 
 ### Choisir les clubs proposés
 
