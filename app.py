@@ -239,15 +239,20 @@ init_db()
 # --------------------------------------------------------------------------- notifications
 
 
-def notify_discord(content):
+def notify_discord(content=None, embeds=None):
     if not DISCORD_WEBHOOK_URL:
         return
+    payload = {"allowed_mentions": {"parse": []}}
+    if content:
+        payload["content"] = content[:1900]
+    if embeds:
+        payload["embeds"] = embeds
 
     def send():
         try:
             req = urllib.request.Request(
                 DISCORD_WEBHOOK_URL,
-                data=json.dumps({"content": content[:1900]}).encode(),
+                data=json.dumps(payload).encode(),
                 headers={"Content-Type": "application/json", "User-Agent": "ResaPadel/1.0"},
             )
             urllib.request.urlopen(req, timeout=10).close()
@@ -255,6 +260,48 @@ def notify_discord(content):
             app.logger.warning("Webhook Discord en échec : %s", e)
 
     threading.Thread(target=send, daemon=True).start()
+
+
+def fmt_heure(hhmm):
+    """'21:00' → '21h', '21:30' → '21h30'"""
+    h, m = hhmm.split(":")
+    return f"{int(h)}h" + (m if m != "00" else "")
+
+
+def resa_embed(d, club_city=""):
+    """Notification Discord au format du formulaire de réservation (une case par champ, prête à copier)."""
+    start = datetime.fromisoformat(f"{d['day']}T{d['time']}")
+    end = start + timedelta(minutes=d["duration"])
+
+    def box(v):  # valeur dans une case grise, comme le formulaire
+        v = str(v or "—").replace("`", "'")
+        return f"```{v[:1000]}```"
+
+    simple = "single" in (d["court_name"] or "").lower()
+    fields = [
+        ("Terrain (Simple ou Double)", "Simple" if simple else "Double"),
+        ("Date", start.strftime("%d/%m/%Y")),
+        ("Horaire et durée", f"{fmt_heure(d['time'])}-{fmt_heure(end.strftime('%H:%M'))}"),
+        ("Nom de l'enseigne Padel", d["club_name"]),
+        ("Prénom pour la réservation", d["name"]),
+    ]
+    infos = [f"#{d['id']}", d["phone"]]
+    if d["price_client"]:
+        infos.append(f"client {d['price_client']} €")
+    if d["price_anybuddy"]:
+        infos.append(f"Anybuddy {round(d['price_anybuddy'] / 100)} €")
+    if d["court_name"]:
+        infos.append(d["court_name"])
+    if d["note"]:
+        infos.append(f"« {d['note'][:200]} »")
+    return {
+        "title": f"🎾 Nouvelle réservation — {d['club_name']}" + (f" ({club_city})" if club_city else ""),
+        "url": (SITE_URL or request.url_root.rstrip("/")) + url_for("admin"),
+        "color": 0xF0B232,
+        "fields": [{"name": n, "value": box(v), "inline": False} for n, v in fields],
+        "footer": {"text": " · ".join(infos)[:2000]},
+        "timestamp": datetime.utcnow().isoformat(timespec="seconds") + "Z",
+    }
 
 
 def notify_client(d):
@@ -734,15 +781,8 @@ def create_demande():
     )
     db().commit()
 
-    admin_link = (SITE_URL or request.url_root.rstrip("/")) + url_for("admin")
-    notify_discord(
-        f"🎾 **Nouvelle demande** — {c['name']} ({c['city']})\n"
-        f"📅 {fmt_jour(day)} à {hhmm} · {fmt_duree(duration)} · {courts.get(service_id) or 'terrain ?'}\n"
-        f"💶 Client : {client_price(price) if price and price > 0 else '?'} € "
-        f"(Anybuddy : {round(price / 100) if price and price > 0 else '?'} €)\n"
-        f"👤 {name} · {phone} (vérifié WhatsApp){' · ' + email if email else ''}\n"
-        f"{('📝 ' + note + chr(10)) if note else ''}➡️ {admin_link}"
-    )
+    d = db().execute("SELECT * FROM demandes WHERE token = ?", (token,)).fetchone()
+    notify_discord(embeds=[resa_embed(d, c["city"])])
     return redirect(url_for("demande", token=token))
 
 
