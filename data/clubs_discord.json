@@ -1,0 +1,2122 @@
+[
+  {
+    "nom": "Padel Tennis Club Faramans",
+    "ville": "Faramans",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "01",
+    "lien": "https://www.anybuddyapp.com/fr/club/padel-tennis-club-faramans-faramans?date=2026-10-05"
+  },
+  {
+    "nom": "Grinta Padel",
+    "ville": "Jasseron",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "01",
+    "lien": "https://www.anybuddyapp.com/fr/club/grinta-padel-jasseron?date=2026-10-05"
+  },
+  {
+    "nom": "Esprit Padel La Boisse",
+    "ville": "La Boisse",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "01",
+    "lien": "https://www.anybuddyapp.com/fr/club/esprit-padel-la-boisse-la-boisse?date=2026-10-05"
+  },
+  {
+    "nom": "Padel Côtière",
+    "ville": "Neyron",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "01",
+    "lien": "https://www.anybuddyapp.com/fr/club/padel-cotiere-neyron?date=2026-10-05"
+  },
+  {
+    "nom": "Saint Andre De Corcy (Tcm)",
+    "ville": "Saint-André-de-Corcy",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "01",
+    "lien": "https://www.anybuddyapp.com/fr/club/saint-andre-de-corcy-tcm?date=2026-10-05"
+  },
+  {
+    "nom": "Saint-Maurice-de-Beynost Tennis & Padel",
+    "ville": "Saint-Maurice-de-Beynost",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "01",
+    "lien": "https://www.anybuddyapp.com/fr/club/saint-maurice-beynost-tennis?date=2026-10-05"
+  },
+  {
+    "nom": "Centre Sportif de Sergy",
+    "ville": "Sergy",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "01",
+    "lien": ""
+  },
+  {
+    "nom": "Mezzavia Tennis Club",
+    "ville": "Ajaccio",
+    "region": "Corse",
+    "departement": "2A",
+    "lien": "https://www.anybuddyapp.com/fr/club/mezzavia-tennis?date=2026-10-05"
+  },
+  {
+    "nom": "Guignicourt Union Sportive",
+    "ville": "Guignicourt",
+    "region": "Hauts-de-France",
+    "departement": "02",
+    "lien": "https://www.anybuddyapp.com/fr/club/guignicourt-union-sportive?date=2026-10-05"
+  },
+  {
+    "nom": "Factory5 Soissons",
+    "ville": "Soissons",
+    "region": "Hauts-de-France",
+    "departement": "02",
+    "lien": "https://www.anybuddyapp.com/fr/club/factory5-soissons?date=2026-10-05"
+  },
+  {
+    "nom": "Padelistes Soissons",
+    "ville": "Soissons",
+    "region": "Hauts-de-France",
+    "departement": "02",
+    "lien": "https://www.anybuddyapp.com/fr/club/padeliste-soissons-belleu/padel?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis club de folelli",
+    "ville": "Folelli",
+    "region": "Corse",
+    "departement": "2B",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-de-folelli?date=2026-10-05"
+  },
+  {
+    "nom": "Padel Des Ancises",
+    "ville": "Creuzier-le-Neuf",
+    "region": "Auvergne-Rhône-Alpes",
+    "alias": [
+      "Vichy"
+    ],
+    "departement": "03",
+    "lien": "https://www.anybuddyapp.com/fr/club/padel-des-ancises-creuzier-le-neuf?date=2026-10-05"
+  },
+  {
+    "nom": "Latribu Padel Domérat",
+    "ville": "Domérat",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "03",
+    "lien": "https://www.anybuddyapp.com/fr/club/latribu-padel-domerat-domerat?date=2026-10-05"
+  },
+  {
+    "nom": "Padel Evolution Digne-Les-Bains",
+    "ville": "Digne-les-Bains",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "departement": "04",
+    "lien": "https://www.anybuddyapp.com/fr/club/padel-evolution-digne-les-bains-digne-les-bains?date=2026-10-05"
+  },
+  {
+    "nom": "WinWin Padel Manosque",
+    "ville": "Manosque",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "departement": "04",
+    "lien": "https://www.anybuddyapp.com/fr/club/winwin-padel-manosque-manosque?date=2026-10-05"
+  },
+  {
+    "nom": "Mairie de Montgenèvre",
+    "ville": "Montgenèvre",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "departement": "05",
+    "lien": ""
+  },
+  {
+    "nom": "Stadium Antibes",
+    "ville": "Antibes",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "departement": "06",
+    "lien": "https://www.anybuddyapp.com/fr/club/stadium-antibes-antibes?date=2026-10-05"
+  },
+  {
+    "nom": "Club Beausoleil",
+    "ville": "Beausoleil",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "departement": "06",
+    "lien": "https://www.anybuddyapp.com/fr/club/beausoleil?date=2026-10-05"
+  },
+  {
+    "nom": "Centre Polygone Riviera",
+    "ville": "Cagnes-sur-Mer",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "departement": "06",
+    "lien": "https://www.anybuddyapp.com/fr/club/centre-polygone-riviera-cagnes-sur-mer?date=2026-10-05"
+  },
+  {
+    "nom": "US Cagnes Tennis",
+    "ville": "Cagnes-sur-Mer",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "departement": "06",
+    "lien": "https://www.anybuddyapp.com/fr/club/us-cagnes-tennis-cagnes-sur-mer/padel"
+  },
+  {
+    "nom": "Tennis Altitude 500 Grasse",
+    "ville": "Grasse",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "departement": "06",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-altitude-500-grasse?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Loisirs Levens",
+    "ville": "Levens",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "departement": "06",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-loisirs-levens?date=2026-10-05"
+  },
+  {
+    "nom": "ASPTT Nice Côte d'Azur",
+    "ville": "Nice",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "departement": "06",
+    "lien": ""
+  },
+  {
+    "nom": "Gsem Nice",
+    "ville": "Nice",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "departement": "06",
+    "lien": "https://www.anybuddyapp.com/fr/club/gsem-nice?date=2026-10-05"
+  },
+  {
+    "nom": "Nice Lawn Tennis Club",
+    "ville": "Nice",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "departement": "06",
+    "lien": "https://www.anybuddyapp.com/fr/club/nice-lawn-tennis?date=2026-10-05"
+  },
+  {
+    "nom": "Padel Ultra Fabron Nice",
+    "ville": "Nice",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "departement": "06",
+    "lien": ""
+  },
+  {
+    "nom": "Davezieux Tennis Club",
+    "ville": "Davézieux",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "07",
+    "lien": "https://www.anybuddyapp.com/fr/club/davezieux-tennis?date=2026-10-05"
+  },
+  {
+    "nom": "Le Rouret P&V Padel",
+    "ville": "Grospierres",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "07",
+    "lien": "https://www.anybuddyapp.com/fr/club/le-rouret-pv-padel-grospierres/padel"
+  },
+  {
+    "nom": "Team Padel",
+    "ville": "Saint-Péray",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "07",
+    "lien": "https://www.anybuddyapp.com/fr/club/team-padel-mondragon?date=2026-10-05"
+  },
+  {
+    "nom": "RC Padel",
+    "ville": "Vallon-Pont-d'Arc",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "07",
+    "lien": "https://www.anybuddyapp.com/fr/club/rc-cannetois?date=2026-10-05"
+  },
+  {
+    "nom": "Ax-les-Termes Tennis Club",
+    "ville": "Ax-les-Thermes",
+    "region": "Occitanie",
+    "departement": "09",
+    "lien": "https://www.anybuddyapp.com/fr/club/ax-les-termes-tennis-club-ax-les-thermes?date=2026-10-05"
+  },
+  {
+    "nom": "Mairie Ignaux",
+    "ville": "Ignaux",
+    "region": "Occitanie",
+    "departement": "09",
+    "lien": "https://www.anybuddyapp.com/fr/club/mairie-ignaux-ignaux?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Club Padel Baraqueville",
+    "ville": "Baraqueville",
+    "region": "Occitanie",
+    "departement": "12",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-club-padel-baraqueville?date=2026-10-05"
+  },
+  {
+    "nom": "Padel Tolosa Rodez",
+    "ville": "Rodez",
+    "region": "Occitanie",
+    "departement": "12",
+    "lien": "https://www.anybuddyapp.com/fr/club/padel-tolosa-rodez-luc-la-primaube?date=2026-10-05"
+  },
+  {
+    "nom": "AUC Padel Aix-en-Provence",
+    "ville": "Aix-en-Provence",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "departement": "13",
+    "lien": "https://www.anybuddyapp.com/fr/club/auc-tennis-padel-aix-provence?date=2026-10-05"
+  },
+  {
+    "nom": "Avenue Padel Fuveau",
+    "ville": "Fuveau",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "departement": "13",
+    "lien": "https://www.anybuddyapp.com/fr/club/avenue-padel-fuveau-fuveau?date=2026-10-05"
+  },
+  {
+    "nom": "Area padel Caen",
+    "ville": "Caen",
+    "region": "Normandie",
+    "departement": "14",
+    "lien": "https://www.anybuddyapp.com/fr/club/area-padel-caen-verson?date=2026-10-05"
+  },
+  {
+    "nom": "Stadium Caen",
+    "ville": "Caen",
+    "region": "Normandie",
+    "departement": "14",
+    "lien": "https://www.anybuddyapp.com/fr/club/stadium-caen-epron?date=2026-10-05"
+  },
+  {
+    "nom": "Jonzac Atc",
+    "ville": "Jonzac",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "17",
+    "lien": "https://www.anybuddyapp.com/fr/club/jonzac/padel"
+  },
+  {
+    "nom": "Sportfield La Rochelle",
+    "ville": "La Rochelle",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "17",
+    "lien": "https://www.anybuddyapp.com/fr/club/sportfield-padel-rochelle?date=2026-10-05"
+  },
+  {
+    "nom": "Lagord Tennis Squash",
+    "ville": "Lagord",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "17",
+    "lien": "https://www.anybuddyapp.com/fr/club/lagord-tennis-squash?date=2026-10-05"
+  },
+  {
+    "nom": "IO Padel",
+    "ville": "Le Château-d'Oléron",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "17",
+    "lien": "https://www.anybuddyapp.com/fr/club/io-padel-le-chateau-doleron?date=2026-10-05"
+  },
+  {
+    "nom": "Rochefort S.A",
+    "ville": "Rochefort",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "17",
+    "lien": "https://www.anybuddyapp.com/fr/club/rochefort/padel"
+  },
+  {
+    "nom": "Tennis Club Saintes",
+    "ville": "Saintes",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "17",
+    "lien": "https://www.anybuddyapp.com/fr/club/saintes?date=2026-10-05"
+  },
+  {
+    "nom": "Chiquita Padel Malemort",
+    "ville": "Malemort",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "19",
+    "lien": "https://www.anybuddyapp.com/fr/club/chiquita-padel-malemort-malemort?date=2026-10-05"
+  },
+  {
+    "nom": "Padel by Self",
+    "ville": "Tulle",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "19",
+    "lien": "https://www.anybuddyapp.com/fr/club/padel-by-self-tulle?date=2026-10-05"
+  },
+  {
+    "nom": "Smash Club Lannion",
+    "ville": "Lannion",
+    "region": "Bretagne",
+    "departement": "22",
+    "lien": "https://www.anybuddyapp.com/fr/club/smash-club-lannion-lannion?date=2026-10-05"
+  },
+  {
+    "nom": "Armoric Sports Plérin",
+    "ville": "Plérin",
+    "region": "Bretagne",
+    "departement": "22",
+    "lien": "https://www.anybuddyapp.com/fr/club/armoric-sports-plerin?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Club Taden-Dinan",
+    "ville": "Taden",
+    "region": "Bretagne",
+    "departement": "22",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-taden-dinan?date=2026-10-05"
+  },
+  {
+    "nom": "Bergerac Tennis Club",
+    "ville": "Bergerac",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "24",
+    "lien": "https://www.anybuddyapp.com/fr/club/bergerac-tennis-club-bergerac?date=2026-10-05"
+  },
+  {
+    "nom": "Bourg de peage tc",
+    "ville": "Bourg-de-Péage",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "26",
+    "lien": "https://www.anybuddyapp.com/fr/club/bourg-de-peage-tc?date=2026-10-05"
+  },
+  {
+    "nom": "Chatuzange Le Goubet Tc",
+    "ville": "Chatuzange-le-Goubet",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "26",
+    "lien": "https://www.anybuddyapp.com/fr/club/chatuzange-le-goubet-tc?date=2026-10-05"
+  },
+  {
+    "nom": "Banana Padel",
+    "ville": "Crest",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "26",
+    "lien": "https://www.anybuddyapp.com/fr/club/banana-padel-crest?date=2026-10-05"
+  },
+  {
+    "nom": "Padel St Do'",
+    "ville": "Saint-Donat-sur-l'Herbasse",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "26",
+    "lien": "https://www.anybuddyapp.com/fr/club/padel-st-do-saint-donat-sur-lherbasse?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Club Romans",
+    "ville": "Saint-Paul-lès-Romans",
+    "region": "Auvergne-Rhône-Alpes",
+    "alias": [
+      "Romans"
+    ],
+    "departement": "26",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-saint-paul-romans?date=2026-10-05"
+  },
+  {
+    "nom": "TC Saint-Rambert-d'Albon",
+    "ville": "Saint-Rambert-d'Albon",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "26",
+    "lien": "https://www.anybuddyapp.com/fr/club/saint-rambert-dalbon-saint-rambert-dalbon/padel"
+  },
+  {
+    "nom": "Montelo Padel",
+    "ville": "Savasse",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "26",
+    "lien": "https://www.anybuddyapp.com/fr/club/montelo-padel-savasse?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Club Beaumont-le-Roger",
+    "ville": "Beaumont-le-Roger",
+    "region": "Normandie",
+    "departement": "27",
+    "lien": "https://www.anybuddyapp.com/fr/club/beaumont-le-roger-tc?date=2026-10-05"
+  },
+  {
+    "nom": "Padel Arena Gaillon",
+    "ville": "Gaillon",
+    "region": "Normandie",
+    "departement": "27",
+    "lien": "https://www.anybuddyapp.com/fr/club/padel-arena-gaillon-saint-aubin-sur-gaillon?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Verneuil sur Avre",
+    "ville": "Verneuil-sur-Avre",
+    "region": "Normandie",
+    "departement": "27",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-verneuil-sur-avre?date=2026-10-05"
+  },
+  {
+    "nom": "Padel Sporting Club - Evreux",
+    "ville": "Évreux",
+    "region": "Normandie",
+    "departement": "27",
+    "lien": "https://www.anybuddyapp.com/fr/club/padel-sporting-club-evreux-evreux?date=2026-10-05"
+  },
+  {
+    "nom": "C'Chartres Tennis",
+    "ville": "Chartres",
+    "region": "Centre-Val de Loire",
+    "departement": "28",
+    "lien": "https://www.anybuddyapp.com/fr/club/c-chartres-tennis?date=2026-10-05"
+  },
+  {
+    "nom": "Padel Dunois",
+    "ville": "Saint-Denis-Lanneray",
+    "region": "Centre-Val de Loire",
+    "alias": [
+      "Châteaudun"
+    ],
+    "departement": "28",
+    "lien": "https://www.anybuddyapp.com/fr/club/padel-dunois-saint-denis-lanneray/padel"
+  },
+  {
+    "nom": "Padel Klub Morlaix",
+    "ville": "Morlaix",
+    "region": "Bretagne",
+    "departement": "29",
+    "lien": "https://www.anybuddyapp.com/fr/club/padel-klub-morlaix-saint-martin-des-champs?date=2026-10-05"
+  },
+  {
+    "nom": "Padelistes Quimper",
+    "ville": "Quimper",
+    "region": "Bretagne",
+    "departement": "29",
+    "lien": "https://www.anybuddyapp.com/fr/club/padelistes-quimper?date=2026-10-05"
+  },
+  {
+    "nom": "Tc Roquettes",
+    "ville": "Bagnols-sur-Cèze",
+    "region": "Occitanie",
+    "departement": "30",
+    "lien": "https://www.anybuddyapp.com/fr/club/roquettes-tennis-club-roquettes?date=2026-10-05"
+  },
+  {
+    "nom": "Parc Praden",
+    "ville": "Marguerittes",
+    "region": "Occitanie",
+    "departement": "30",
+    "lien": "https://www.anybuddyapp.com/fr/club/parc-praden-marguerittes?date=2026-10-05"
+  },
+  {
+    "nom": "PadelMouv",
+    "ville": "Saint-Dionisy",
+    "region": "Occitanie",
+    "departement": "30",
+    "lien": "https://www.anybuddyapp.com/fr/club/padelmouv-saint-dionisy?date=2026-10-05"
+  },
+  {
+    "nom": "Le QG Padel",
+    "ville": "Saint-Laurent-des-Arbres",
+    "region": "Occitanie",
+    "departement": "30",
+    "lien": "https://www.anybuddyapp.com/fr/club/le-qg-padel-saint-laurent-des-arbres?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Club De Vauvert",
+    "ville": "Vauvert",
+    "region": "Occitanie",
+    "departement": "30",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-club-de-vauvert-vauvert?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Club de Balma",
+    "ville": "Balma",
+    "region": "Occitanie",
+    "departement": "31",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-club-de-balma-balma?date=2026-10-05"
+  },
+  {
+    "nom": "US Colomiers Tennis",
+    "ville": "Colomiers",
+    "region": "Occitanie",
+    "departement": "31",
+    "lien": "https://www.anybuddyapp.com/fr/club/us-colomiers-tennis-colomiers?date=2026-10-05"
+  },
+  {
+    "nom": "The Country Club",
+    "ville": "Cornebarrieu",
+    "region": "Occitanie",
+    "alias": [
+      "Toulouse"
+    ],
+    "departement": "31",
+    "lien": "https://www.anybuddyapp.com/fr/club/the-country-club-cornebarrieu?date=2026-10-05"
+  },
+  {
+    "nom": "Padel Eaunes",
+    "ville": "Eaunes",
+    "region": "Occitanie",
+    "departement": "31",
+    "lien": "https://www.anybuddyapp.com/fr/club/padel-eaunes-eaunes?date=2026-10-05"
+  },
+  {
+    "nom": "TC Fonsorbes",
+    "ville": "Fonsorbes",
+    "region": "Occitanie",
+    "departement": "31",
+    "lien": "https://www.anybuddyapp.com/fr/club/tc-fonsorbes-fonsorbes?date=2026-10-05"
+  },
+  {
+    "nom": "Arcachon Tennis Club",
+    "ville": "Arcachon",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "33",
+    "lien": ""
+  },
+  {
+    "nom": "Girondins De Bordeaux",
+    "ville": "Bordeaux",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "33",
+    "lien": "https://www.anybuddyapp.com/fr/club/girondins-bordeaux?date=2026-10-05"
+  },
+  {
+    "nom": "Padel33 Bordeaux",
+    "ville": "Bordeaux",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "33",
+    "lien": ""
+  },
+  {
+    "nom": "Padel33 Bruges",
+    "ville": "Bruges",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "33",
+    "lien": "https://www.anybuddyapp.com/fr/club/padel33-bruges?date=2026-10-05"
+  },
+  {
+    "nom": "The Padel Bordeaux Bègles",
+    "ville": "Bègles",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "33",
+    "lien": "https://www.anybuddyapp.com/fr/club/the-padel-bordeaux-begles?date=2026-10-05"
+  },
+  {
+    "nom": "Buenavista Padel club",
+    "ville": "Camblanes-et-Meynac",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "33",
+    "lien": "https://www.anybuddyapp.com/fr/club/buenavista-padel-club-camblanes-et-meynac?date=2026-10-05"
+  },
+  {
+    "nom": "Forever Padel",
+    "ville": "Canéjan",
+    "region": "Nouvelle-Aquitaine",
+    "alias": [
+      "Bordeaux"
+    ],
+    "departement": "33",
+    "lien": "https://www.anybuddyapp.com/fr/club/forever-padel-canejan?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Club Cazaux",
+    "ville": "Cazaux",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "33",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-cazaux?date=2026-10-05"
+  },
+  {
+    "nom": "PADEL HOUSE",
+    "ville": "Cenon",
+    "region": "Nouvelle-Aquitaine",
+    "alias": [
+      "Bordeaux"
+    ],
+    "departement": "33",
+    "lien": "https://www.anybuddyapp.com/fr/club/padel-house-cenon?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Club Du Pinsan",
+    "ville": "Eysines",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "33",
+    "lien": "https://www.anybuddyapp.com/fr/club/tc-du-pinsan-eysines?date=2026-10-05"
+  },
+  {
+    "nom": "Padel33 Gradignan",
+    "ville": "Gradignan",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "33",
+    "lien": "https://www.anybuddyapp.com/fr/club/padel33-gradignan?date=2026-10-05"
+  },
+  {
+    "nom": "Mairie de Guillac",
+    "ville": "Guillac",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "33",
+    "lien": "https://www.anybuddyapp.com/fr/club/mairie-de-guillac-guillac?date=2026-10-05"
+  },
+  {
+    "nom": "Frenchy Padel",
+    "ville": "La Réole",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "33",
+    "lien": "https://www.anybuddyapp.com/fr/club/frenchy-padel-la-reole?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Club La Teste Bassin D'Arcachon",
+    "ville": "La Teste-de-Buch",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "33",
+    "lien": ""
+  },
+  {
+    "nom": "Tennis Club Latresne",
+    "ville": "Latresne",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "33",
+    "lien": ""
+  },
+  {
+    "nom": "ASPM Tennis et Padel",
+    "ville": "Le Pian-Médoc",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "33",
+    "lien": ""
+  },
+  {
+    "nom": "Tennis Club Delta Teich",
+    "ville": "Le Teich",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "33",
+    "lien": "https://www.anybuddyapp.com/fr/club/teich-delta-tennis?date=2026-10-05"
+  },
+  {
+    "nom": "Château De Lussac",
+    "ville": "Lussac",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "33",
+    "lien": "https://www.anybuddyapp.com/fr/club/chateau-de-luzac-lussac?date=2026-10-05"
+  },
+  {
+    "nom": "Big Padel",
+    "ville": "Mérignac",
+    "region": "Nouvelle-Aquitaine",
+    "alias": [
+      "Bordeaux"
+    ],
+    "departement": "33",
+    "lien": "https://www.anybuddyapp.com/fr/club/big-padel-merignac?date=2026-10-05"
+  },
+  {
+    "nom": "Ginga Stadium",
+    "ville": "Mérignac",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "33",
+    "lien": "https://www.anybuddyapp.com/fr/club/ginga-stadium-merignac?date=2026-10-05"
+  },
+  {
+    "nom": "Padel33 Mérignac",
+    "ville": "Mérignac",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "33",
+    "lien": "https://www.anybuddyapp.com/fr/club/padel33-merignac?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Club Loubesien",
+    "ville": "Saint-Loubès",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "33",
+    "lien": "https://www.anybuddyapp.com/fr/club/tc-loubesien?date=2026-10-05"
+  },
+  {
+    "nom": "Hola Padel",
+    "ville": "Saint-Médard-en-Jalles",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "33",
+    "lien": "https://www.anybuddyapp.com/fr/club/hola-padel-saint-medard-en-jalles?date=2026-10-05"
+  },
+  {
+    "nom": "Mb Padel",
+    "ville": "Sainte-Eulalie",
+    "region": "Nouvelle-Aquitaine",
+    "alias": [
+      "Bordeaux"
+    ],
+    "departement": "33",
+    "lien": "https://www.anybuddyapp.com/fr/club/mb-horizon-padel-chateau-arnoux-saint-auban?date=2026-10-05"
+  },
+  {
+    "nom": "C'Padel Club",
+    "ville": "Virsac",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "33",
+    "lien": "https://www.anybuddyapp.com/fr/club/c-chartres-tennis?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Club Biterrois",
+    "ville": "Béziers",
+    "region": "Occitanie",
+    "departement": "34",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-biterrois-beziers?date=2026-10-05"
+  },
+  {
+    "nom": "TC Frontignan",
+    "ville": "Frontignan",
+    "region": "Occitanie",
+    "departement": "34",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-frontignan?date=2026-10-05"
+  },
+  {
+    "nom": "Commune de Galargues",
+    "ville": "Galargues",
+    "region": "Occitanie",
+    "departement": "34",
+    "lien": "https://www.anybuddyapp.com/fr/club/ville-de-galargues-galargues?date=2026-10-05"
+  },
+  {
+    "nom": "Padel club Mèze",
+    "ville": "Mèze",
+    "region": "Occitanie",
+    "departement": "34",
+    "lien": ""
+  },
+  {
+    "nom": "La Centrale Sport & Co",
+    "ville": "Saint-Bauzille-de-Putois",
+    "region": "Occitanie",
+    "departement": "34",
+    "lien": "https://www.anybuddyapp.com/fr/club/la-centrale-sport-co-saint-bauzille-de-putois?date=2026-10-05"
+  },
+  {
+    "nom": "Commune Saint-Drézéry",
+    "ville": "Saint-Drézéry",
+    "region": "Occitanie",
+    "departement": "34",
+    "lien": "https://www.anybuddyapp.com/fr/club/mairie-saint-drezery-saint-drezery?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Club De La Viere",
+    "ville": "Saint-Thibéry",
+    "region": "Occitanie",
+    "departement": "34",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-de-la-viere-saint-thibery?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Club Monplaisir",
+    "ville": "Thézan-lès-Béziers",
+    "region": "Occitanie",
+    "departement": "34",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-club-monplaisir?date=2026-10-05"
+  },
+  {
+    "nom": "Rennes Padel Shot",
+    "ville": "Rennes",
+    "region": "Bretagne",
+    "departement": "35",
+    "lien": ""
+  },
+  {
+    "nom": "BOOMSY Saint-Malo",
+    "ville": "Saint-Malo",
+    "region": "Bretagne",
+    "departement": "35",
+    "lien": "https://www.anybuddyapp.com/fr/club/boomsy-saint-malo-saint-malo?date=2026-10-05"
+  },
+  {
+    "nom": "La Bulle Padel Club",
+    "ville": "Charentilly",
+    "region": "Centre-Val de Loire",
+    "departement": "37",
+    "lien": "https://www.anybuddyapp.com/fr/club/la-bulle-padel-club-charentilly?date=2026-10-05"
+  },
+  {
+    "nom": "Association Tennis Grand Tours",
+    "ville": "Tours",
+    "region": "Centre-Val de Loire",
+    "departement": "37",
+    "lien": "https://www.anybuddyapp.com/fr/club/at-grand-tours?date=2026-10-05"
+  },
+  {
+    "nom": "PadelShot Tours",
+    "ville": "Tours",
+    "region": "Centre-Val de Loire",
+    "departement": "37",
+    "lien": "https://www.anybuddyapp.com/fr/club/padelshot-tours-saint-pierre-des-corps?date=2026-10-05"
+  },
+  {
+    "nom": "Marie de Cheyssieu",
+    "ville": "Cheyssieu",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "38",
+    "lien": "https://www.anybuddyapp.com/fr/club/marie-de-cheyssieu-cheyssieu?date=2026-10-05"
+  },
+  {
+    "nom": "Le Petit Gazon",
+    "ville": "Le Touvet",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "38",
+    "lien": "https://www.anybuddyapp.com/fr/club/le-petit-gazon-le-touvet?date=2026-10-05"
+  },
+  {
+    "nom": "Mooving Arena",
+    "ville": "Le Versoud",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "38",
+    "lien": "https://www.anybuddyapp.com/fr/club/mooving-arena-le-versoud?date=2026-10-05"
+  },
+  {
+    "nom": "Camping Del Padel",
+    "ville": "Les Avenières Veyrins-Thuellin",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "38",
+    "lien": "https://www.anybuddyapp.com/fr/club/camping-del-padel-les-avenieres-veyrins-thuellin?date=2026-10-05"
+  },
+  {
+    "nom": "Maison Padel",
+    "ville": "Saint-Jean-de-Bournay",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "38",
+    "lien": "https://www.anybuddyapp.com/fr/club/maison-padel-saint-jean-bournay/padel"
+  },
+  {
+    "nom": "Tennis Padel Samauritain",
+    "ville": "Saint-Maurice-l'Exil",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "38",
+    "lien": ""
+  },
+  {
+    "nom": "Vercors Padel",
+    "ville": "Vinay",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "38",
+    "lien": "https://www.anybuddyapp.com/fr/club/vercors-padel-vinay?date=2026-10-05"
+  },
+  {
+    "nom": "Biscarrosse Olympique TC",
+    "ville": "Biscarrosse",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "40",
+    "lien": "https://www.anybuddyapp.com/fr/club/biscarrosse-olympique-tc?date=2026-10-05"
+  },
+  {
+    "nom": "US Dax Tennis",
+    "ville": "Dax",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "40",
+    "lien": "https://www.anybuddyapp.com/fr/club/dax-us?date=2026-10-05"
+  },
+  {
+    "nom": "Hossegor Tennis club",
+    "ville": "Hossegor",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "40",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-soorts-hossegor-odyssey?date=2026-10-05"
+  },
+  {
+    "nom": "Stade Montois Tennis Padel",
+    "ville": "Mont-de-Marsan",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "40",
+    "lien": "https://www.anybuddyapp.com/fr/club/stade-montois-tennis-padel?date=2026-10-05"
+  },
+  {
+    "nom": "Padel de Saint-Sever",
+    "ville": "Saint-Sever",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "40",
+    "lien": "https://www.anybuddyapp.com/fr/club/padel-de-saint-sever-saint-sever?date=2026-10-05"
+  },
+  {
+    "nom": "Padel Family Contres",
+    "ville": "Contres",
+    "region": "Centre-Val de Loire",
+    "departement": "41",
+    "lien": "https://www.anybuddyapp.com/fr/club/padel-family-le-controis-en-sologne/padel"
+  },
+  {
+    "nom": "Tennis Club de Villars",
+    "ville": "Villars",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "42",
+    "lien": "https://www.anybuddyapp.com/fr/club/villars-tennis?date=2026-10-05"
+  },
+  {
+    "nom": "Padel TC Castelbriantais",
+    "ville": "Châteaubriant",
+    "region": "Pays de la Loire",
+    "departement": "44",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-castelbriantais-chateaubriant?date=2026-10-05"
+  },
+  {
+    "nom": "Ros Padel Crossac",
+    "ville": "Crossac",
+    "region": "Pays de la Loire",
+    "departement": "44",
+    "lien": "https://www.anybuddyapp.com/fr/club/ros-padel-crossac-crossac?date=2026-10-05"
+  },
+  {
+    "nom": "Le Set Nantes",
+    "ville": "Nantes",
+    "region": "Pays de la Loire",
+    "departement": "44",
+    "lien": ""
+  },
+  {
+    "nom": "Latribu Padel Sautron",
+    "ville": "Sautron",
+    "region": "Pays de la Loire",
+    "departement": "44",
+    "lien": "https://www.anybuddyapp.com/fr/club/latribu-padel-sautron-sautron?date=2026-10-05"
+  },
+  {
+    "nom": "Gien Tennis Club",
+    "ville": "Gien",
+    "region": "Centre-Val de Loire",
+    "departement": "45",
+    "lien": "https://www.anybuddyapp.com/fr/club/gien-tennis?date=2026-10-05"
+  },
+  {
+    "nom": "Make It Padel Olivet",
+    "ville": "Olivet",
+    "region": "Centre-Val de Loire",
+    "departement": "45",
+    "lien": "https://www.anybuddyapp.com/fr/club/make-it-padel-olivet?date=2026-10-05"
+  },
+  {
+    "nom": "Nokort Padel Indoor",
+    "ville": "Villeneuve-sur-Lot",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "47",
+    "lien": "https://www.anybuddyapp.com/fr/club/nokort-padel-indoor-villeneuve-sur-lot?date=2026-10-05"
+  },
+  {
+    "nom": "Mairie de St Alban sur Limagnole",
+    "ville": "Saint-Alban-sur-Limagnole",
+    "region": "Occitanie",
+    "departement": "48",
+    "lien": "https://www.anybuddyapp.com/fr/club/mairie-de-st-alban-sur-limagnole-saint-alban-sur-limagnole?date=2026-10-05"
+  },
+  {
+    "nom": "Commune de Beine-Nauroy",
+    "ville": "Beine-Nauroy",
+    "region": "Grand Est",
+    "departement": "51",
+    "lien": "https://www.anybuddyapp.com/fr/club/commune-de-beine-nauroy-beine-nauroy?date=2026-10-05"
+  },
+  {
+    "nom": "Inside Sport",
+    "ville": "Reims",
+    "region": "Grand Est",
+    "departement": "51",
+    "lien": "https://www.anybuddyapp.com/fr/club/inside-sport-reims?date=2026-10-05"
+  },
+  {
+    "nom": "Padelshot Reims",
+    "ville": "Reims",
+    "region": "Grand Est",
+    "departement": "51",
+    "lien": "https://www.anybuddyapp.com/fr/club/padelshot-reims-reims?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Squash Badminton Jarville (TSB)",
+    "ville": "Jarville-la-Malgrange",
+    "region": "Grand Est",
+    "departement": "54",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-squash-badminton-jarville-tsb-heillecourt?date=2026-10-05"
+  },
+  {
+    "nom": "TOUL PADEL CLUB",
+    "ville": "Toul",
+    "region": "Grand Est",
+    "departement": "54",
+    "lien": "https://www.anybuddyapp.com/fr/club/toul-padel-club-toul?date=2026-10-05"
+  },
+  {
+    "nom": "Farebersviller Tennis Club",
+    "ville": "Farébersviller",
+    "region": "Grand Est",
+    "departement": "57",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-farebersviller?date=2026-10-05"
+  },
+  {
+    "nom": "Hombourg Haut Tc",
+    "ville": "Hombourg-Haut",
+    "region": "Grand Est",
+    "departement": "57",
+    "lien": "https://www.anybuddyapp.com/fr/club/hombourg-haut-tc?date=2026-10-05"
+  },
+  {
+    "nom": "PadelShot Metz",
+    "ville": "Metz",
+    "region": "Grand Est",
+    "departement": "57",
+    "lien": "https://www.anybuddyapp.com/fr/club/padelshot-metz-woippy?date=2026-10-05"
+  },
+  {
+    "nom": "Moulins Les Metz Tc",
+    "ville": "Moulins-lès-Metz",
+    "region": "Grand Est",
+    "departement": "57",
+    "lien": "https://www.anybuddyapp.com/fr/club/moulins-les-metz-tc?date=2026-10-05"
+  },
+  {
+    "nom": "Saint avold tc",
+    "ville": "Saint-Avold",
+    "region": "Grand Est",
+    "departement": "57",
+    "lien": "https://www.anybuddyapp.com/fr/club/saint-avold-tc?date=2026-10-05"
+  },
+  {
+    "nom": "Padel Garden Cambrai",
+    "ville": "Cambrai",
+    "region": "Hauts-de-France",
+    "departement": "59",
+    "lien": "https://www.anybuddyapp.com/fr/club/padel-garden-cambrai-cambrai?date=2026-10-05"
+  },
+  {
+    "nom": "Cysoing Padel Club",
+    "ville": "Cysoing",
+    "region": "Hauts-de-France",
+    "departement": "59",
+    "lien": "https://www.anybuddyapp.com/fr/club/cysoing-padel-club-cysoing?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Club Denain",
+    "ville": "Denain",
+    "region": "Hauts-de-France",
+    "departement": "59",
+    "lien": "https://www.anybuddyapp.com/fr/club/tc-denain?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Club Hem",
+    "ville": "Hem",
+    "region": "Hauts-de-France",
+    "departement": "59",
+    "lien": "https://www.anybuddyapp.com/fr/club/hem-tennis-club?date=2026-10-05"
+  },
+  {
+    "nom": "ESCAPAD Lille",
+    "ville": "Lille",
+    "region": "Hauts-de-France",
+    "departement": "59",
+    "lien": "https://www.anybuddyapp.com/fr/club/escapad-lille-lille?date=2026-10-05"
+  },
+  {
+    "nom": "PadelShot Lille",
+    "ville": "Lille",
+    "region": "Hauts-de-France",
+    "departement": "59",
+    "lien": "https://www.anybuddyapp.com/fr/club/padelshot-lille-lille?date=2026-10-05"
+  },
+  {
+    "nom": "Padel Horizon Lomme",
+    "ville": "Lomme",
+    "region": "Hauts-de-France",
+    "departement": "59",
+    "lien": "https://www.anybuddyapp.com/fr/club/padel-horizon-lomme-lille?date=2026-10-05"
+  },
+  {
+    "nom": "Padel Football club",
+    "ville": "Noyelles-sur-Selle",
+    "region": "Hauts-de-France",
+    "departement": "59",
+    "lien": "https://www.anybuddyapp.com/fr/club/padel-football-club-beauchamp?date=2026-10-05"
+  },
+  {
+    "nom": "PadelBreak Saint Saulve",
+    "ville": "Saint-Saulve",
+    "region": "Hauts-de-France",
+    "departement": "59",
+    "lien": "https://www.anybuddyapp.com/fr/club/padel-break-saint-saulve-bruay-sur-lescaut/padel"
+  },
+  {
+    "nom": "Tennis Squash Badminton Valenciennes",
+    "ville": "Valenciennes",
+    "region": "Hauts-de-France",
+    "departement": "59",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-squash-badminton-valenciennes?date=2026-10-05"
+  },
+  {
+    "nom": "Cs Brigode-Villeneuve D'Ascq",
+    "ville": "Villeneuve-d'Ascq",
+    "region": "Hauts-de-France",
+    "departement": "59",
+    "lien": "https://www.anybuddyapp.com/fr/club/brigode-villeneuve-ascq/padel"
+  },
+  {
+    "nom": "Mairie de Wallers",
+    "ville": "Wallers",
+    "region": "Hauts-de-France",
+    "departement": "59",
+    "lien": "https://www.anybuddyapp.com/fr/club/marie-de-wallers-wallers?date=2026-10-05"
+  },
+  {
+    "nom": "Padel Le Wam Wambrechies",
+    "ville": "Wambrechies",
+    "region": "Hauts-de-France",
+    "departement": "59",
+    "lien": "https://www.anybuddyapp.com/fr/club/le-wam-wambrechies?date=2026-10-05"
+  },
+  {
+    "nom": "Wasquehal Tennis Club",
+    "ville": "Wasquehal",
+    "region": "Hauts-de-France",
+    "departement": "59",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-wasquehal/padel"
+  },
+  {
+    "nom": "Chantilly Tennis Club",
+    "ville": "Chantilly",
+    "region": "Hauts-de-France",
+    "departement": "60",
+    "lien": "https://www.anybuddyapp.com/fr/club/chantilly-tennis?date=2026-10-05"
+  },
+  {
+    "nom": "Le Stadium",
+    "ville": "Compiègne",
+    "region": "Hauts-de-France",
+    "departement": "60",
+    "lien": "https://www.anybuddyapp.com/fr/club/le-stadium-compiegne/padel"
+  },
+  {
+    "nom": "Le Rebond Noyon",
+    "ville": "Noyon",
+    "region": "Hauts-de-France",
+    "departement": "60",
+    "lien": "https://www.anybuddyapp.com/fr/club/le-rebond-noyon-noyon?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Club Senlis",
+    "ville": "Senlis",
+    "region": "Hauts-de-France",
+    "departement": "60",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-club-senlis?date=2026-10-05"
+  },
+  {
+    "nom": "Mortagne Au Perche Tc",
+    "ville": "Mortagne-au-Perche",
+    "region": "Normandie",
+    "departement": "61",
+    "lien": "https://www.anybuddyapp.com/fr/club/mortagne-au-perche-tc?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Club Boulogne-Sur-Mer",
+    "ville": "Boulogne-sur-Mer",
+    "region": "Hauts-de-France",
+    "departement": "62",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-club-boulogne-sur-mer?date=2026-10-05"
+  },
+  {
+    "nom": "Padel Family Club",
+    "ville": "Brebières",
+    "region": "Hauts-de-France",
+    "departement": "62",
+    "lien": "https://www.anybuddyapp.com/fr/club/padel-family-club-brebieres?date=2026-10-05"
+  },
+  {
+    "nom": "Mairie de Cambrin",
+    "ville": "Cambrin",
+    "region": "Hauts-de-France",
+    "departement": "62",
+    "lien": "https://www.anybuddyapp.com/fr/club/mairie-de-cambrin-cambrin?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Club Saint Omer",
+    "ville": "Saint-Omer",
+    "region": "Hauts-de-France",
+    "departement": "62",
+    "lien": "https://www.anybuddyapp.com/fr/club/aa-golf-de-saint-omer-lumbres?date=2026-10-05"
+  },
+  {
+    "nom": "Ambert-livradois tc",
+    "ville": "Ambert",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "63",
+    "lien": "https://www.anybuddyapp.com/fr/club/ambert-livradois-tc?date=2026-10-05"
+  },
+  {
+    "nom": "Padelshot Clermont-Ferrand",
+    "ville": "Clermont-Ferrand",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "63",
+    "lien": "https://www.anybuddyapp.com/fr/club/padelshot-clermont-ferrand-clermont-ferrand?date=2026-10-05"
+  },
+  {
+    "nom": "SPORT SET",
+    "ville": "Issoire",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "63",
+    "lien": "https://www.anybuddyapp.com/fr/club/sport-set-issoire?date=2026-10-05"
+  },
+  {
+    "nom": "Lempdes Padel",
+    "ville": "Lempdes",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "63",
+    "lien": "https://www.anybuddyapp.com/fr/club/lempdes-padel-lempdes?date=2026-10-05"
+  },
+  {
+    "nom": "Player63",
+    "ville": "Pont-du-Château",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "63",
+    "lien": "https://www.anybuddyapp.com/fr/club/player63-pont-du-chateau?date=2026-10-05"
+  },
+  {
+    "nom": "Stadium Riom",
+    "ville": "Riom",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "63",
+    "lien": "https://www.anybuddyapp.com/fr/club/stadium-riom-riom?date=2026-10-05"
+  },
+  {
+    "nom": "La Tribu Padel",
+    "ville": "Saint-Rémy-sur-Durolle",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "63",
+    "lien": "https://www.anybuddyapp.com/fr/club/la-tribu-padel-saint-remy-sur-durolle?date=2026-10-05"
+  },
+  {
+    "nom": "COMMUNE DE SAINT-SAUVES D’AUVERGNE",
+    "ville": "Saint-Sauves-d'Auvergne",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "63",
+    "lien": ""
+  },
+  {
+    "nom": "Biarritz olympique",
+    "ville": "Biarritz",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "64",
+    "lien": "https://www.anybuddyapp.com/fr/club/biarritz-olympique?date=2026-10-05"
+  },
+  {
+    "nom": "Padel Ground Lescar",
+    "ville": "Lescar",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "64",
+    "lien": "https://www.anybuddyapp.com/fr/club/padel-ground-lescar-lescar?date=2026-10-05"
+  },
+  {
+    "nom": "Les Bruyères Pau",
+    "ville": "Pau",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "64",
+    "lien": "https://www.anybuddyapp.com/fr/club/centre-sportif-les-bruyeres-pau?date=2026-10-05"
+  },
+  {
+    "nom": "Le Rebond Maubourguet",
+    "ville": "Maubourguet",
+    "region": "Occitanie",
+    "departement": "65",
+    "lien": "https://www.anybuddyapp.com/fr/club/le-rebond-maubourguet-maubourguet?date=2026-10-05"
+  },
+  {
+    "nom": "Mairie Arles sur tech",
+    "ville": "Arles-sur-Tech",
+    "region": "Occitanie",
+    "departement": "66",
+    "lien": "https://www.anybuddyapp.com/fr/club/maire-arles-sur-tech-arles-sur-tech/padel"
+  },
+  {
+    "nom": "Tennis Padel Club Barcarès",
+    "ville": "Le Barcarès",
+    "region": "Occitanie",
+    "departement": "66",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-padel-barcares?date=2026-10-05"
+  },
+  {
+    "nom": "Via Padel Rivesaltes",
+    "ville": "Rivesaltes",
+    "region": "Occitanie",
+    "departement": "66",
+    "lien": ""
+  },
+  {
+    "nom": "Haguenau Tennis Club",
+    "ville": "Haguenau",
+    "region": "Grand Est",
+    "departement": "67",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-haguenau?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Padel Club Soufflenheim",
+    "ville": "Soufflenheim",
+    "region": "Grand Est",
+    "departement": "67",
+    "lien": ""
+  },
+  {
+    "nom": "Padel and Foot Strasbourg",
+    "ville": "Strasbourg",
+    "region": "Grand Est",
+    "departement": "67",
+    "lien": "https://www.anybuddyapp.com/fr/club/padel-and-foot-strasbourg-bischheim?date=2026-10-05"
+  },
+  {
+    "nom": "Padel au Tennis Club de Strasbourg",
+    "ville": "Strasbourg",
+    "region": "Grand Est",
+    "departement": "67",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-strasbourg?date=2026-10-05"
+  },
+  {
+    "nom": "Tc De Surbourg",
+    "ville": "Surbourg",
+    "region": "Grand Est",
+    "departement": "67",
+    "lien": "https://www.anybuddyapp.com/fr/club/tc-de-surbourg?date=2026-10-05"
+  },
+  {
+    "nom": "As Entremont Rixheim",
+    "ville": "Rixheim",
+    "region": "Grand Est",
+    "departement": "68",
+    "lien": "https://www.anybuddyapp.com/fr/club/as-entremont-rixheim?date=2026-10-05"
+  },
+  {
+    "nom": "Pole Padel",
+    "ville": "Belleville-en-Beaujolais",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "69",
+    "lien": "https://www.anybuddyapp.com/fr/club/rennes-pole-association?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Club Caluire",
+    "ville": "Caluire-et-Cuire",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "69",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-caluire-cuire?date=2026-10-05"
+  },
+  {
+    "nom": "Chassieu Tennis Club",
+    "ville": "Chassieu",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "69",
+    "lien": "https://www.anybuddyapp.com/fr/club/chassieu-tennis?date=2026-10-05"
+  },
+  {
+    "nom": "Dardilly champagne (tennis club)",
+    "ville": "Dardilly",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "69",
+    "lien": "https://www.anybuddyapp.com/fr/club/dardilly-champagne-tennis?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Club Jonage",
+    "ville": "Jonage",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "69",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-jonage?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis et Padel Club du bois d'ars Limonest",
+    "ville": "Limonest",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "69",
+    "lien": "https://www.anybuddyapp.com/fr/club/bois-d-ars-limonest-tennis?date=2026-10-05"
+  },
+  {
+    "nom": "ASPTT Grand Lyon",
+    "ville": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "69",
+    "lien": "https://www.anybuddyapp.com/fr/club/asptt-grand-lyon-saint-priest?date=2026-10-05"
+  },
+  {
+    "nom": "Lyon 7",
+    "ville": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "69",
+    "lien": "https://www.anybuddyapp.com/fr/club/lyon-7-lyon?date=2026-10-05"
+  },
+  {
+    "nom": "Lyon V&V Padel",
+    "ville": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "69",
+    "lien": "https://www.anybuddyapp.com/fr/club/lyon-padel-vv-vaulx-en-velin/padel"
+  },
+  {
+    "nom": "Padelshot Lyon",
+    "ville": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "69",
+    "lien": "https://www.anybuddyapp.com/fr/club/padelshot-lyon-craponne?date=2026-10-05"
+  },
+  {
+    "nom": "Sportfield Lyon",
+    "ville": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "69",
+    "lien": "https://www.anybuddyapp.com/fr/club/sportfield-lyon?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Club Municipal du 5ème Lyon",
+    "ville": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "69",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-club-municipal-du-5eme-lyon?date=2026-10-05"
+  },
+  {
+    "nom": "Oullins (Tennis Club)",
+    "ville": "Oullins",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "69",
+    "lien": "https://www.anybuddyapp.com/fr/club/oullins-tennis?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Club La Pape",
+    "ville": "Rillieux-la-Pape",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "69",
+    "lien": "https://www.anybuddyapp.com/fr/club/st-laurent-du-pape-tennis/padel"
+  },
+  {
+    "nom": "PadelShot Saint-Genis-Laval",
+    "ville": "Saint-Genis-Laval",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "69",
+    "lien": "https://www.anybuddyapp.com/fr/club/padelshot-saint-genis-laval-saint-genis-laval?date=2026-10-05"
+  },
+  {
+    "nom": "Esprit Padel À Saint-Priest",
+    "ville": "Saint-Priest",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "69",
+    "lien": "https://www.anybuddyapp.com/fr/club/esprit-padel-saint-priest-saint-priest?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Club Saint Priest",
+    "ville": "Saint-Priest",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "69",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-club-saint-priest?date=2026-10-05"
+  },
+  {
+    "nom": "2B Sports",
+    "ville": "Villeurbanne",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "69",
+    "lien": ""
+  },
+  {
+    "nom": "The Padel To B",
+    "ville": "La Roche-Vineuse",
+    "region": "Bourgogne-Franche-Comté",
+    "departement": "71",
+    "lien": "https://www.anybuddyapp.com/fr/club/the-padel-to-b-la-roche-vineuse?date=2026-10-05"
+  },
+  {
+    "nom": "Esprit Padel Mâcon",
+    "ville": "Mâcon",
+    "region": "Bourgogne-Franche-Comté",
+    "departement": "71",
+    "lien": "https://www.anybuddyapp.com/fr/club/esprit-padel-macon-saint-andre-de-bage?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Club De Paray-Le-Monial",
+    "ville": "Paray-le-Monial",
+    "region": "Bourgogne-Franche-Comté",
+    "departement": "71",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-club-de-paray-le-monial?date=2026-10-05"
+  },
+  {
+    "nom": "Les Jeunesse Sportive De Coulaines",
+    "ville": "Coulaines",
+    "region": "Pays de la Loire",
+    "departement": "72",
+    "lien": "https://www.anybuddyapp.com/fr/club/la-jeunesse-sportive-de-coulaines-coulaines?date=2026-10-05"
+  },
+  {
+    "nom": "Latribu Padel La FLeche",
+    "ville": "La Flèche",
+    "region": "Pays de la Loire",
+    "departement": "72",
+    "lien": "https://www.anybuddyapp.com/fr/club/latribu-padel-la-fleche-la-fleche?date=2026-10-05"
+  },
+  {
+    "nom": "PadelShot Le Mans",
+    "ville": "Le Mans",
+    "region": "Pays de la Loire",
+    "departement": "72",
+    "lien": "https://www.anybuddyapp.com/fr/club/padelshot-le-mans-saint-pavace?date=2026-10-05"
+  },
+  {
+    "nom": "Brison St Innocent T Plus",
+    "ville": "Brison-Saint-Innocent",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "73",
+    "lien": "https://www.anybuddyapp.com/fr/club/brison-st-innocent-t-plus?date=2026-10-05"
+  },
+  {
+    "nom": "Padel Au Tennis Club Seynod",
+    "ville": "Seynod",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "74",
+    "lien": ""
+  },
+  {
+    "nom": "Thonon Les Bains Tc",
+    "ville": "Thonon-les-Bains",
+    "region": "Auvergne-Rhône-Alpes",
+    "departement": "74",
+    "lien": "https://www.anybuddyapp.com/fr/club/thonon-les-bains-tc?date=2026-10-05"
+  },
+  {
+    "nom": "ESCAPAD Paris Est",
+    "ville": "Paris",
+    "region": "Île-de-France",
+    "departement": "75",
+    "lien": ""
+  },
+  {
+    "nom": "Forest Hill Aquaboulevard (Paris 15e)",
+    "ville": "Paris",
+    "region": "Île-de-France",
+    "departement": "75",
+    "lien": "https://www.anybuddyapp.com/fr/club/aquaboulevard-de-paris/padel"
+  },
+  {
+    "nom": "Padel 15 (Paris 15e)",
+    "ville": "Paris",
+    "region": "Île-de-France",
+    "departement": "75",
+    "lien": "https://www.anybuddyapp.com/fr/club/padel-15-paris/padel"
+  },
+  {
+    "nom": "Padelistes Bercy - Paris 12 (Paris 12e)",
+    "ville": "Paris",
+    "region": "Île-de-France",
+    "departement": "75",
+    "lien": "https://www.anybuddyapp.com/fr/club/les-padelistes-bercy-paris/padel"
+  },
+  {
+    "nom": "Sportfield Bercy (Paris 12e)",
+    "ville": "Paris",
+    "region": "Île-de-France",
+    "departement": "75",
+    "lien": "https://www.anybuddyapp.com/fr/club/sportfield-bercy-paris/padel"
+  },
+  {
+    "nom": "Sportfield Paris",
+    "ville": "Paris",
+    "region": "Île-de-France",
+    "departement": "75",
+    "lien": "https://www.anybuddyapp.com/fr/club/sportfield-paris?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Club Malaunay",
+    "ville": "Malaunay",
+    "region": "Normandie",
+    "departement": "76",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-malaunay?date=2026-10-05"
+  },
+  {
+    "nom": "Rouen PadelShot",
+    "ville": "Rouen",
+    "region": "Normandie",
+    "departement": "76",
+    "lien": "https://www.anybuddyapp.com/fr/club/padelshot-rouen-barentin?date=2026-10-05"
+  },
+  {
+    "nom": "Mairie de Croissy-Beaubourg",
+    "ville": "Croissy-Beaubourg",
+    "region": "Île-de-France",
+    "departement": "77",
+    "lien": "https://www.anybuddyapp.com/fr/club/mairie-croissy-beaubourg-croissy-beaubourg?date=2026-10-05"
+  },
+  {
+    "nom": "La ferte sous jouarre asm",
+    "ville": "La Ferté-sous-Jouarre",
+    "region": "Île-de-France",
+    "departement": "77",
+    "lien": "https://www.anybuddyapp.com/fr/club/la-ferte-sous-jouarre-asm?date=2026-10-05"
+  },
+  {
+    "nom": "Lesigny Usc",
+    "ville": "Lésigny",
+    "region": "Île-de-France",
+    "departement": "77",
+    "lien": "https://www.anybuddyapp.com/fr/club/lesigny-usc-lesigny?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Club Melun",
+    "ville": "Melun",
+    "region": "Île-de-France",
+    "departement": "77",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-melun?date=2026-10-05"
+  },
+  {
+    "nom": "Moncourt Padel",
+    "ville": "Moncourt-Fromonville",
+    "region": "Île-de-France",
+    "departement": "77",
+    "lien": "https://www.anybuddyapp.com/fr/club/moncourt-padel-moncourt-fromonville?date=2026-10-05"
+  },
+  {
+    "nom": "Montereau CS Padel",
+    "ville": "Montereau",
+    "region": "Île-de-France",
+    "departement": "77",
+    "lien": "https://www.anybuddyapp.com/fr/club/montereau-cs?date=2026-10-05"
+  },
+  {
+    "nom": "Moret Padel",
+    "ville": "Moret-Loing-et-Orvanne",
+    "region": "Île-de-France",
+    "departement": "77",
+    "lien": "https://www.anybuddyapp.com/fr/club/moret-padel-moret-loing-et-orvanne/padel"
+  },
+  {
+    "nom": "Noisiel Tennis Club",
+    "ville": "Noisiel",
+    "region": "Île-de-France",
+    "departement": "77",
+    "lien": "https://www.anybuddyapp.com/fr/club/noisiel-tc?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Padel Club Roissy En Brie AST",
+    "ville": "Roissy-en-Brie",
+    "region": "Île-de-France",
+    "departement": "77",
+    "lien": ""
+  },
+  {
+    "nom": "LePark Servon",
+    "ville": "Servon",
+    "region": "Île-de-France",
+    "departement": "77",
+    "lien": "https://www.anybuddyapp.com/fr/club/lepark-servon-servon?date=2026-10-05"
+  },
+  {
+    "nom": "T.C. LA CELLE SAINT-CLOUD",
+    "ville": "La Celle-Saint-Cloud",
+    "region": "Île-de-France",
+    "departement": "78",
+    "lien": "https://www.anybuddyapp.com/fr/club/tc-la-celle-saint-cloud-la-celle-saint-cloud/padel"
+  },
+  {
+    "nom": "USY La Queue Lez Yvelines",
+    "ville": "La Queue-lez-Yvelines",
+    "region": "Île-de-France",
+    "departement": "78",
+    "lien": "https://www.anybuddyapp.com/fr/club/usy-la-queue-lez-yvelines?date=2026-10-05"
+  },
+  {
+    "nom": "AS Mantaise Tennis Padel",
+    "ville": "Mantes-la-Jolie",
+    "region": "Île-de-France",
+    "departement": "78",
+    "lien": "https://www.anybuddyapp.com/fr/club/as-mantaise-mantes-la-jolie?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Club Mareil Sur Mauldre",
+    "ville": "Mareil-sur-Mauldre",
+    "region": "Île-de-France",
+    "departement": "78",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-mareil-sur-mauldre?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis club bailly noisy le roi",
+    "ville": "Noisy-le-Roi",
+    "region": "Île-de-France",
+    "departement": "78",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-bailly-noisy-le-roi?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Club Saint Marc Orgeval",
+    "ville": "Orgeval",
+    "region": "Île-de-France",
+    "departement": "78",
+    "lien": ""
+  },
+  {
+    "nom": "Tennis Padel Club Rambouillet",
+    "ville": "Rambouillet",
+    "region": "Île-de-France",
+    "departement": "78",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-rambouillet?date=2026-10-05"
+  },
+  {
+    "nom": "Sartrouville Tennis Club",
+    "ville": "Sartrouville",
+    "region": "Île-de-France",
+    "departement": "78",
+    "lien": "https://www.anybuddyapp.com/fr/club/sartrouville-tc?date=2026-10-05"
+  },
+  {
+    "nom": "WRC PADEL Trappes",
+    "ville": "Trappes",
+    "region": "Île-de-France",
+    "departement": "78",
+    "lien": ""
+  },
+  {
+    "nom": "Forest Hill Versailles",
+    "ville": "Versailles",
+    "region": "Île-de-France",
+    "departement": "78",
+    "lien": "https://www.anybuddyapp.com/fr/club/forest-hill-versailles?date=2026-10-05"
+  },
+  {
+    "nom": "Racing Club de La Boulie",
+    "ville": "Versailles",
+    "region": "Île-de-France",
+    "departement": "78",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-du-golf-de-la-boulie-versailles/padel"
+  },
+  {
+    "nom": "Royal Padel Club : Trianon Palace Versailles",
+    "ville": "Versailles",
+    "region": "Île-de-France",
+    "departement": "78",
+    "lien": ""
+  },
+  {
+    "nom": "Albert tennis stade",
+    "ville": "Albert",
+    "region": "Hauts-de-France",
+    "departement": "80",
+    "lien": "https://www.anybuddyapp.com/fr/club/albert-tennis-stade?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Club Amiens Métropole",
+    "ville": "Amiens",
+    "region": "Hauts-de-France",
+    "departement": "80",
+    "lien": ""
+  },
+  {
+    "nom": "Flixecourt Tennis Club",
+    "ville": "Flixecourt",
+    "region": "Hauts-de-France",
+    "departement": "80",
+    "lien": "https://www.anybuddyapp.com/fr/club/flixecourt-tc-flixecourt?date=2026-10-05"
+  },
+  {
+    "nom": "Rue Le Crotoy Tennis Club",
+    "ville": "Le Crotoy",
+    "region": "Hauts-de-France",
+    "departement": "80",
+    "lien": "https://www.anybuddyapp.com/fr/club/rue-le-crotoy-tennis?date=2026-10-05"
+  },
+  {
+    "nom": "Domaine Padel Gaillac",
+    "ville": "Gaillac",
+    "region": "Occitanie",
+    "departement": "81",
+    "lien": "https://www.anybuddyapp.com/fr/club/domaine-padel-gaillac-gaillac?date=2026-10-05"
+  },
+  {
+    "nom": "Padel in Graulhet",
+    "ville": "Graulhet",
+    "region": "Occitanie",
+    "departement": "81",
+    "lien": "https://www.anybuddyapp.com/fr/club/padel-in-graulhet-graulhet?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Club Beaumontois",
+    "ville": "Beaumont-de-Lomagne",
+    "region": "Occitanie",
+    "departement": "82",
+    "lien": "https://www.anybuddyapp.com/fr/club/beaumontois-tc?date=2026-10-05"
+  },
+  {
+    "nom": "Padel 82",
+    "ville": "Saint-Étienne-de-Tulmont",
+    "region": "Occitanie",
+    "alias": [
+      "Montauban"
+    ],
+    "departement": "82",
+    "lien": "https://www.anybuddyapp.com/fr/club/padel-82-saint-etienne-de-tulmont?date=2026-10-05"
+  },
+  {
+    "nom": "Le Court Padel Hyeres",
+    "ville": "Hyères",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "departement": "83",
+    "lien": "https://www.anybuddyapp.com/fr/club/court-padel-hyere/padel"
+  },
+  {
+    "nom": "Smash Padel Castellet",
+    "ville": "Le Castellet",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "departement": "83",
+    "lien": "https://www.anybuddyapp.com/fr/club/smash-padel-castellet-signes?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Padel Club Nans-Les-Pins",
+    "ville": "Nans-les-Pins",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "departement": "83",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-nans-les-pins?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Club Toulonnais (TCT)",
+    "ville": "Toulon",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "departement": "83",
+    "lien": "https://www.anybuddyapp.com/fr/club/tc-toulonnais-valette-du-var/padel"
+  },
+  {
+    "nom": "Tennis club carpentras",
+    "ville": "Carpentras",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "departement": "84",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-carpentras?date=2026-10-05"
+  },
+  {
+    "nom": "Rasteau Padel Club",
+    "ville": "Rasteau",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "departement": "84",
+    "lien": "https://www.anybuddyapp.com/fr/club/padel-rasteau?date=2026-10-05"
+  },
+  {
+    "nom": "Moods Padel",
+    "ville": "Sorgues",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "departement": "84",
+    "lien": "https://www.anybuddyapp.com/fr/club/moods-padel-sorgues?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Club Sorguais",
+    "ville": "Sorgues",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "departement": "84",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-sorguais?date=2026-10-05"
+  },
+  {
+    "nom": "TC challandais",
+    "ville": "Challans",
+    "region": "Pays de la Loire",
+    "departement": "85",
+    "lien": "https://www.anybuddyapp.com/fr/club/tc-challandais-challans?date=2026-10-05"
+  },
+  {
+    "nom": "Bourgenay Padel Club",
+    "ville": "Talmont-Saint-Hilaire",
+    "region": "Pays de la Loire",
+    "departement": "85",
+    "lien": "https://www.anybuddyapp.com/fr/club/bourgenay-padel-club-talmont-saint-hilaire?date=2026-10-05"
+  },
+  {
+    "nom": "Full Padel",
+    "ville": "Limoges",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "87",
+    "lien": "https://www.anybuddyapp.com/fr/club/full-padel-limoges?date=2026-10-05"
+  },
+  {
+    "nom": "Limoges bas fargeas tennis",
+    "ville": "Limoges",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "87",
+    "lien": "https://www.anybuddyapp.com/fr/club/limoges-bas-fargeas-tennis?date=2026-10-05"
+  },
+  {
+    "nom": "Commune de Saint-Gence",
+    "ville": "Saint-Gence",
+    "region": "Nouvelle-Aquitaine",
+    "departement": "87",
+    "lien": "https://www.anybuddyapp.com/fr/club/commune-de-saint-gence-saint-gence?date=2026-10-05"
+  },
+  {
+    "nom": "Pearl Padel Gérardmer",
+    "ville": "Gérardmer",
+    "region": "Grand Est",
+    "departement": "88",
+    "lien": ""
+  },
+  {
+    "nom": "Senones TC",
+    "ville": "Senones",
+    "region": "Grand Est",
+    "departement": "88",
+    "lien": ""
+  },
+  {
+    "nom": "Saint Florentin ES",
+    "ville": "Saint-Florentin",
+    "region": "Bourgogne-Franche-Comté",
+    "departement": "89",
+    "lien": "https://www.anybuddyapp.com/fr/club/saint-florentin-es?date=2026-10-05"
+  },
+  {
+    "nom": "B14",
+    "ville": "Bondoufle",
+    "region": "Île-de-France",
+    "departement": "91",
+    "lien": "https://www.anybuddyapp.com/fr/club/b14-bondoufle?date=2026-10-05"
+  },
+  {
+    "nom": "Es Massy Padel",
+    "ville": "Massy",
+    "region": "Île-de-France",
+    "departement": "91",
+    "lien": "https://www.anybuddyapp.com/fr/club/es-massy?date=2026-10-05"
+  },
+  {
+    "nom": "BAD PAD",
+    "ville": "Morangis",
+    "region": "Île-de-France",
+    "departement": "91",
+    "lien": "https://www.anybuddyapp.com/fr/club/bad-pad-morangis?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Club Palaiseau",
+    "ville": "Palaiseau",
+    "region": "Île-de-France",
+    "departement": "91",
+    "lien": ""
+  },
+  {
+    "nom": "Aldea Padel",
+    "ville": "Villabé",
+    "region": "Île-de-France",
+    "departement": "91",
+    "lien": "https://www.anybuddyapp.com/fr/club/aldea-padel-villabe?date=2026-10-05"
+  },
+  {
+    "nom": "Villemoisson Tennis",
+    "ville": "Villemoisson-sur-Orge",
+    "region": "Île-de-France",
+    "departement": "91",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-villemoisson-sur-orge?date=2026-10-05"
+  },
+  {
+    "nom": "WTC Wissous Padel",
+    "ville": "Wissous",
+    "region": "Île-de-France",
+    "departement": "91",
+    "lien": ""
+  },
+  {
+    "nom": "Ace Padel",
+    "ville": "Évry-Courcouronnes",
+    "region": "Île-de-France",
+    "departement": "91",
+    "lien": "https://www.anybuddyapp.com/fr/club/ace-tennis?date=2026-10-05"
+  },
+  {
+    "nom": "Tennis Padel Bois-Colombes",
+    "ville": "Bois-Colombes",
+    "region": "Île-de-France",
+    "departement": "92",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennis-padel-bois-colombes-bois-colombes?date=2026-10-05"
+  },
+  {
+    "nom": "Sportfield La Défense",
+    "ville": "La Défense",
+    "region": "Île-de-France",
+    "departement": "92",
+    "lien": "https://www.anybuddyapp.com/fr/club/sportfield-courbevoie-la-defense?date=2026-10-05"
+  },
+  {
+    "nom": "Padel Forest Hill Marnes-la-Coquette",
+    "ville": "Marnes-la-Coquette",
+    "region": "Île-de-France",
+    "departement": "92",
+    "lien": "https://www.anybuddyapp.com/fr/club/forest-hill-marnes-la-coquette?date=2026-10-05"
+  },
+  {
+    "nom": "Forest Hill Nanterre-La Défense",
+    "ville": "Nanterre",
+    "region": "Île-de-France",
+    "departement": "92",
+    "lien": "https://www.anybuddyapp.com/fr/club/forest-hill-nanterre-la-defense?date=2026-10-05"
+  },
+  {
+    "nom": "Ville-de-Gagny",
+    "ville": "Gagny",
+    "region": "Île-de-France",
+    "departement": "93",
+    "lien": "https://www.anybuddyapp.com/fr/club/ville-de-gagny?date=2026-10-05"
+  },
+  {
+    "nom": "Padel AC Roissy",
+    "ville": "Tremblay-en-France",
+    "region": "Île-de-France",
+    "departement": "93",
+    "lien": ""
+  },
+  {
+    "nom": "Tennis Club Auversois",
+    "ville": "Auvers-sur-Oise",
+    "region": "Île-de-France",
+    "departement": "95",
+    "lien": "https://www.anybuddyapp.com/fr/club/tc-auversois?date=2026-10-05"
+  },
+  {
+    "nom": "ACT Ermont",
+    "ville": "Ermont",
+    "region": "Île-de-France",
+    "departement": "95",
+    "lien": "https://www.anybuddyapp.com/fr/club/ermont-act?date=2026-10-05"
+  },
+  {
+    "nom": "Pontoise Tennis Club",
+    "ville": "Pontoise",
+    "region": "Île-de-France",
+    "departement": "95",
+    "lien": "https://www.anybuddyapp.com/fr/club/pontoise-tc?date=2026-10-05"
+  },
+  {
+    "nom": "Sannois Oss",
+    "ville": "Sannois",
+    "region": "Île-de-France",
+    "departement": "95",
+    "lien": "https://www.anybuddyapp.com/fr/club/sannois-oss?date=2026-10-05"
+  },
+  {
+    "nom": "ASS Tennis Padel Sarcellois",
+    "ville": "Sarcelles",
+    "region": "Île-de-France",
+    "departement": "95",
+    "lien": "https://www.anybuddyapp.com/fr/club/sarcellois-tc-ass?date=2026-10-05"
+  },
+  {
+    "nom": "Andenne Arena",
+    "ville": "Andenne",
+    "region": "Belgique",
+    "departement": "BE",
+    "lien": "https://www.anybuddyapp.com/fr/club/andenne-arena-andenne?date=2026-10-05"
+  },
+  {
+    "nom": "Anderlecht Tennis et Padel Club",
+    "ville": "Anderlecht",
+    "region": "Belgique",
+    "departement": "BE",
+    "lien": "https://www.anybuddyapp.com/fr/club/anderlecht-tennis-et-padel-club-anderlecht?date=2026-10-05"
+  },
+  {
+    "nom": "Planet Padel Ans",
+    "ville": "Ans",
+    "region": "Belgique",
+    "departement": "BE",
+    "lien": "https://www.anybuddyapp.com/fr/club/planet-padel-ans-ans?date=2026-10-05"
+  },
+  {
+    "nom": "Padel Flémalle",
+    "ville": "Flémalle",
+    "region": "Belgique",
+    "departement": "BE",
+    "lien": "https://www.anybuddyapp.com/fr/club/padel-flemalle-flemalle?date=2026-10-05"
+  },
+  {
+    "nom": "Padel Fléron - Centre de Loisirs Retinne",
+    "ville": "Fléron",
+    "region": "Belgique",
+    "departement": "BE",
+    "lien": "https://www.anybuddyapp.com/fr/club/padel-fleron-centre-de-loisirs-retinne-fleron?date=2026-10-05"
+  },
+  {
+    "nom": "Laeken Tennis Club",
+    "ville": "Laeken",
+    "region": "Belgique",
+    "departement": "BE",
+    "lien": "https://www.anybuddyapp.com/fr/club/royal-primerose-laeken-bruxelles?date=2026-10-05"
+  },
+  {
+    "nom": "Royal Primerose Laeken",
+    "ville": "Laeken",
+    "region": "Belgique",
+    "departement": "BE",
+    "lien": "https://www.anybuddyapp.com/fr/club/royal-primerose-laeken-bruxelles?date=2026-10-05"
+  },
+  {
+    "nom": "Tennisland Rebecq",
+    "ville": "Rebecq",
+    "region": "Belgique",
+    "departement": "BE",
+    "lien": "https://www.anybuddyapp.com/fr/club/tennisland-rebecq?date=2026-10-05"
+  },
+  {
+    "nom": "Planet Padel Saint-Georges",
+    "ville": "Saint-Georges",
+    "region": "Belgique",
+    "departement": "BE",
+    "lien": "https://www.anybuddyapp.com/fr/club/planet-padel-saint-georges-saint-georges-sur-meuse?date=2026-10-05"
+  }
+]

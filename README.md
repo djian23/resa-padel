@@ -75,14 +75,19 @@ Sans bot ni API Meta, le code est écrit dans les logs du serveur (et affiché �
 
 ### Choisir les clubs proposés
 
-Par défaut, tous les clubs padel partenaires Anybuddy en France (`data/clubs_padel_france.csv`).
-Pour n'en proposer que certains, crée `data/clubs_resa.json` avec la liste de leurs ids Anybuddy :
+Le site propose les clubs de `data/clubs_resa.json`, généré à partir de la liste du Discord
+(`data/clubs_discord.json` : nom, ville, région, département, lien Anybuddy) :
 
-```json
-["coquelicot-padel-boissy-saint-leger", "4padel-paris-20"]
+```bash
+python3 scripts/import_clubs.py                  # ou : python3 scripts/import_clubs.py nouvelle_liste.json
 ```
 
-Pour rafraîchir la liste complète : `python3 anybuddy_dispo.py --list-clubs -o data/clubs_padel_france.csv`.
+Le script récupère l'id Anybuddy depuis chaque lien (ou depuis la table `MANUEL` du script pour les clubs sans lien),
+vérifie sur l'API que le club existe, est partenaire et propose du padel, puis affiche les clubs écartés et pourquoi.
+Redémarre le site après l'import. Sans `data/clubs_resa.json`, le site propose tous les clubs padel partenaires
+de France (`data/clubs_padel_france.csv`).
+
+Recherche sur l'accueil : nom du club, ville, code postal, région ou numéro de département (`75`, `2A`, `BE`).
 
 ### Fonctionnement
 

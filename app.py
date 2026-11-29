@@ -64,28 +64,29 @@ def _norm(s):
 def load_clubs():
     """Clubs proposés sur le site.
 
-    data/clubs_padel_france.csv : tous les clubs padel partenaires Anybuddy en France
-    (généré par `python3 anybuddy_dispo.py --list-clubs -o data/clubs_padel_france.csv`).
-    data/clubs_resa.json (optionnel) : liste d'ids Anybuddy à proposer. S'il existe,
-    seuls ces clubs sont affichés.
+    data/clubs_resa.json (prioritaire) : les clubs de la liste du Discord, générés par
+    `python3 scripts/import_clubs.py`. Sinon, data/clubs_padel_france.csv : tous les clubs padel
+    partenaires Anybuddy en France (`python3 anybuddy_dispo.py --list-clubs -o data/clubs_padel_france.csv`).
     """
     clubs = {}
-    with open(DATA / "clubs_padel_france.csv", encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            clubs[r["club_id"]] = {
-                "id": r["club_id"],
-                "name": (r["club"] or r["club_id"]).strip(),
-                "city": r["ville"] or "",
-                "postal_code": r["code_postal"] or "",
-                "lat": float(r["lat"]) if r["lat"] else None,
-                "lon": float(r["lon"]) if r["lon"] else None,
+    resa = DATA / "clubs_resa.json"
+    if resa.exists():
+        for r in json.loads(resa.read_text(encoding="utf-8")):
+            clubs[r["id"]] = {
+                "id": r["id"], "name": r["name"], "city": r.get("city") or "", "postal_code": r.get("postal_code") or "",
+                "departement": r.get("departement") or "", "region": r.get("region") or "",
+                "lat": r.get("lat"), "lon": r.get("lon"),
             }
-    allow = DATA / "clubs_resa.json"
-    if allow.exists():
-        ids = json.loads(allow.read_text(encoding="utf-8"))
-        clubs = {i: clubs[i] for i in ids if i in clubs}
+    else:
+        with open(DATA / "clubs_padel_france.csv", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                clubs[r["club_id"]] = {
+                    "id": r["club_id"], "name": (r["club"] or r["club_id"]).strip(), "city": r["ville"] or "",
+                    "postal_code": r["code_postal"] or "", "departement": (r["code_postal"] or "")[:2], "region": "",
+                    "lat": float(r["lat"]) if r["lat"] else None, "lon": float(r["lon"]) if r["lon"] else None,
+                }
     for c in clubs.values():
-        c["search"] = _norm(f"{c['name']} {c['city']} {c['postal_code']}")
+        c["search"] = _norm(f"{c['name']} {c['city']} {c['postal_code']} {c['departement']} {c['region']}")
     return clubs
 
 
@@ -687,8 +688,12 @@ def api_clubs():
     except (KeyError, ValueError):
         lat = lon = None
     res, favs = [], user_favorites()
+    dept = q.upper() if re.fullmatch(r"\d{2,3}|2[ab]|be", q) else None  # « 75 », « 2A », « BE »
     for c in CLUBS.values():
-        if q and not all(w in c["search"] for w in q.split()):
+        if dept:
+            if c["departement"].upper() != dept and not (len(q) > 2 and c["postal_code"].startswith(q)):
+                continue
+        elif q and not all(w in c["search"] for w in q.split()):
             continue
         item = {k: c[k] for k in ("id", "name", "city", "postal_code")}
         if c["id"] in favs:
