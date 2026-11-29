@@ -285,22 +285,11 @@ def resa_embed(d, club_city=""):
         ("Nom de l'enseigne Padel", d["club_name"]),
         ("Prénom pour la réservation", d["name"]),
     ]
-    infos = [f"#{d['id']}", d["phone"]]
-    if d["price_client"]:
-        infos.append(f"client {d['price_client']} €")
-    if d["price_anybuddy"]:
-        infos.append(f"Anybuddy {round(d['price_anybuddy'] / 100)} €")
-    if d["court_name"]:
-        infos.append(d["court_name"])
-    if d["note"]:
-        infos.append(f"« {d['note'][:200]} »")
     return {
         "title": f"🎾 Nouvelle réservation — {d['club_name']}" + (f" ({club_city})" if club_city else ""),
         "url": (SITE_URL or request.url_root.rstrip("/")) + url_for("admin"),
         "color": 0xF0B232,
         "fields": [{"name": n, "value": box(v), "inline": False} for n, v in fields],
-        "footer": {"text": " · ".join(infos)[:2000]},
-        "timestamp": datetime.utcnow().isoformat(timespec="seconds") + "Z",
     }
 
 
