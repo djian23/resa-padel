@@ -23,6 +23,7 @@ from datetime import date, datetime, timedelta
 from functools import wraps
 from pathlib import Path
 
+from werkzeug.security import check_password_hash, generate_password_hash
 from flask import Flask, abort, flash, g, jsonify, redirect, render_template, request, session, url_for
 
 import anybuddy_dispo as ab
@@ -203,9 +204,10 @@ def init_db():
             """
             CREATE TABLE IF NOT EXISTS users (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
-                phone TEXT UNIQUE NOT NULL,
+                phone TEXT UNIQUE,
                 name TEXT,
                 email TEXT,
+                password_hash TEXT,
                 created_at TEXT NOT NULL,
                 last_login TEXT
             );
@@ -226,6 +228,20 @@ def init_db():
             );
             """
         )
+        ucols = {r[1]: r for r in conn.execute("PRAGMA table_info(users)")}
+        if ucols["phone"][3] or "password_hash" not in ucols:  # ancienne table : téléphone obligatoire
+            conn.executescript(
+                """
+                CREATE TABLE users_new (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT, phone TEXT UNIQUE, name TEXT, email TEXT,
+                    password_hash TEXT, created_at TEXT NOT NULL, last_login TEXT);
+                INSERT INTO users_new (id, phone, name, email, created_at, last_login)
+                    SELECT id, phone, name, NULLIF(lower(email), ''), created_at, last_login FROM users;
+                DROP TABLE users;
+                ALTER TABLE users_new RENAME TO users;
+                """
+            )
+        conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS users_email ON users(email) WHERE email IS NOT NULL")
         cols = {r[1] for r in conn.execute("PRAGMA table_info(demandes)")}
         if "user_id" not in cols:
             conn.execute("ALTER TABLE demandes ADD COLUMN user_id INTEGER")
@@ -463,6 +479,10 @@ def auth_send():
     phone = wa.normalize_phone((request.get_json(silent=True) or {}).get("phone"))
     if not phone:
         return jsonify({"error": "Numéro invalide. Exemple : 06 12 34 56 78"}), 400
+    return _send_otp(phone)
+
+
+def _send_otp(phone, masked=False):
     if not _ip_allowed():
         return jsonify({"error": "Trop de tentatives. Réessaie dans une heure."}), 429
     now = time.time()
@@ -490,19 +510,17 @@ def auth_send():
     )
     db().commit()
     known = db().execute("SELECT name FROM users WHERE phone = ?", (phone,)).fetchone()
-    res = {"ok": True, "phone": wa.pretty_phone(phone), "new_user": not (known and known["name"])}
+    pretty = wa.pretty_phone(phone)
+    if masked:  # ne pas révéler le numéro complet d'un compte à partir de son e-mail
+        pretty = pretty[:-5] + "•• ••"
+    res = {"ok": True, "phone": pretty, "new_user": not (known and known["name"])}
     if DEV_SHOW_CODE:
         res["dev_code"] = code
     return jsonify(res)
 
 
-@app.route("/api/auth/verify", methods=["POST"])
-def auth_verify():
-    check_csrf()
-    body = request.get_json(silent=True) or {}
-    phone = wa.normalize_phone(body.get("phone"))
-    code = re.sub(r"\D", "", str(body.get("code", "")))
-    name = str(body.get("name", "")).strip()[:100]
+def _check_otp(phone, code):
+    """Vérifie un code reçu par WhatsApp. Renvoie None si OK, sinon une réponse d'erreur."""
     row = phone and db().execute("SELECT * FROM otps WHERE phone = ?", (phone,)).fetchone()
     if not row or row["expires_at"] < time.time():
         return jsonify({"error": "Code expiré. Demande un nouveau code."}), 400
@@ -513,25 +531,211 @@ def auth_verify():
         db().commit()
         left = OTP_MAX_ATTEMPTS - row["attempts"] - 1
         return jsonify({"error": f"Code incorrect. {left} essai{'s' if left > 1 else ''} restant{'s' if left > 1 else ''}."}), 400
-
-    now = datetime.now().isoformat(timespec="seconds")
-    user = db().execute("SELECT * FROM users WHERE phone = ?", (phone,)).fetchone()
-    if not user:
-        if not name:
-            return jsonify({"error": "Indique ton prénom et ton nom.", "need_name": True}), 400
-        db().execute("INSERT INTO users (phone, name, created_at, last_login) VALUES (?,?,?,?)", (phone, name, now, now))
-    else:
-        db().execute("UPDATE users SET last_login = ?, name = COALESCE(NULLIF(name, ''), ?) WHERE id = ?",
-                     (now, name or None, user["id"]))
-    user = db().execute("SELECT * FROM users WHERE phone = ?", (phone,)).fetchone()
     db().execute("DELETE FROM otps WHERE phone = ?", (phone,))
-    # rattache les demandes faites avec ce numéro avant la création du compte
-    db().execute("UPDATE demandes SET user_id = ? WHERE user_id IS NULL AND phone_norm = ?", (user["id"], phone))
+    return None
+
+
+def _login(user_id):
+    db().execute("UPDATE users SET last_login = ? WHERE id = ?", (datetime.now().isoformat(timespec="seconds"), user_id))
     db().commit()
     session.clear()
     session.permanent = True
-    session["uid"] = user["id"]
-    return jsonify({"ok": True, "name": user["name"], "csrf": csrf_token()})
+    session["uid"] = user_id
+    u = db().execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
+    return jsonify({"ok": True, "name": u["name"], "has_phone": bool(u["phone"]),
+                    "phone": wa.pretty_phone(u["phone"]) if u["phone"] else None, "csrf": csrf_token()})
+
+
+def _attach_phone(user_id, phone):
+    """Rattache un numéro vérifié à un compte. Fusionne un compte « téléphone seul » existant."""
+    other = db().execute("SELECT * FROM users WHERE phone = ? AND id != ?", (phone, user_id)).fetchone()
+    if other:
+        if other["email"]:
+            return "Ce numéro est déjà utilisé par un autre compte."
+        for table in ("demandes",):
+            db().execute(f"UPDATE {table} SET user_id = ? WHERE user_id = ?", (user_id, other["id"]))
+        db().execute("INSERT OR IGNORE INTO favorites (user_id, club_id, created_at) "
+                     "SELECT ?, club_id, created_at FROM favorites WHERE user_id = ?", (user_id, other["id"]))
+        db().execute("DELETE FROM favorites WHERE user_id = ?", (other["id"],))
+        db().execute("DELETE FROM users WHERE id = ?", (other["id"],))
+    db().execute("UPDATE users SET phone = ? WHERE id = ?", (phone, user_id))
+    db().execute("UPDATE demandes SET user_id = ? WHERE user_id IS NULL AND phone_norm = ?", (user_id, phone))
+    return None
+
+
+@app.route("/api/auth/verify", methods=["POST"])
+def auth_verify():
+    """Connexion par téléphone, ou (link=true) ajout d'un numéro au compte connecté."""
+    check_csrf()
+    body = request.get_json(silent=True) or {}
+    phone = wa.normalize_phone(body.get("phone"))
+    name = str(body.get("name", "")).strip()[:100]
+    link = bool(body.get("link")) and g.user is not None
+    existing = phone and db().execute("SELECT * FROM users WHERE phone = ?", (phone,)).fetchone()
+    if not link and not existing and not name:
+        # on vérifie le nom avant de consommer le code
+        if phone and db().execute("SELECT 1 FROM otps WHERE phone = ?", (phone,)).fetchone():
+            return jsonify({"error": "Indique ton prénom et ton nom.", "need_name": True}), 400
+    err = _check_otp(phone, re.sub(r"\D", "", str(body.get("code", ""))))
+    if err:
+        return err
+
+    if link:
+        problem = _attach_phone(g.user["id"], phone)
+        if problem:
+            db().commit()
+            return jsonify({"error": problem}), 409
+        db().commit()
+        return _login(g.user["id"])
+
+    now = datetime.now().isoformat(timespec="seconds")
+    if not existing:
+        cur = db().execute("INSERT INTO users (phone, name, created_at) VALUES (?,?,?)", (phone, name, now))
+        uid = cur.lastrowid
+    else:
+        uid = existing["id"]
+        if name and not existing["name"]:
+            db().execute("UPDATE users SET name = ? WHERE id = ?", (name, uid))
+    # rattache les demandes faites avec ce numéro avant la création du compte
+    db().execute("UPDATE demandes SET user_id = ? WHERE user_id IS NULL AND phone_norm = ?", (uid, phone))
+    db().commit()
+    return _login(uid)
+
+
+# --- e-mail + mot de passe
+
+EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+_fail, _fail_lock = {}, threading.Lock()
+
+
+def _too_many_failures(key, limit=8, window=900):
+    now = time.time()
+    with _fail_lock:
+        hits = [t for t in _fail.get(key, []) if now - t < window]
+        _fail[key] = hits
+        return len(hits) >= limit
+
+
+def _record_failure(key):
+    with _fail_lock:
+        _fail.setdefault(key, []).append(time.time())
+
+
+def _password_problem(pw):
+    if len(pw) < 8:
+        return "Le mot de passe doit faire au moins 8 caractères."
+    if len(pw) > 200:
+        return "Mot de passe trop long."
+    return None
+
+
+@app.route("/api/auth/register", methods=["POST"])
+def auth_register():
+    check_csrf()
+    b = request.get_json(silent=True) or {}
+    email = str(b.get("email", "")).strip().lower()[:200]
+    pw, name = str(b.get("password", "")), str(b.get("name", "")).strip()[:100]
+    if not name:
+        return jsonify({"error": "Indique ton prénom et ton nom."}), 400
+    if not EMAIL_RE.match(email):
+        return jsonify({"error": "Adresse e-mail invalide."}), 400
+    if (p := _password_problem(pw)):
+        return jsonify({"error": p}), 400
+    if not _ip_allowed(limit=10):
+        return jsonify({"error": "Trop de comptes créés. Réessaie plus tard."}), 429
+    if db().execute("SELECT 1 FROM users WHERE email = ?", (email,)).fetchone():
+        return jsonify({"error": "Un compte existe déjà avec cet e-mail. Connecte-toi."}), 409
+    cur = db().execute("INSERT INTO users (email, password_hash, name, created_at) VALUES (?,?,?,?)",
+                       (email, generate_password_hash(pw), name, datetime.now().isoformat(timespec="seconds")))
+    db().commit()
+    return _login(cur.lastrowid)
+
+
+@app.route("/api/auth/login", methods=["POST"])
+def auth_login():
+    check_csrf()
+    b = request.get_json(silent=True) or {}
+    email, pw = str(b.get("email", "")).strip().lower()[:200], str(b.get("password", ""))
+    ip = request.headers.get("X-Forwarded-For", request.remote_addr or "").split(",")[0].strip()
+    if _too_many_failures("e:" + email) or _too_many_failures("ip:" + ip, limit=30):
+        return jsonify({"error": "Trop de tentatives. Réessaie dans 15 minutes."}), 429
+    u = db().execute("SELECT * FROM users WHERE email = ?", (email,)).fetchone()
+    if not u or not u["password_hash"] or not check_password_hash(u["password_hash"], pw):
+        _record_failure("e:" + email)
+        _record_failure("ip:" + ip)
+        time.sleep(0.5)
+        if u and not u["password_hash"]:
+            return jsonify({"error": "Ce compte n'a pas de mot de passe : connecte-toi par téléphone."}), 400
+        return jsonify({"error": "E-mail ou mot de passe incorrect."}), 400
+    return _login(u["id"])
+
+
+@app.route("/api/auth/reset/send", methods=["POST"])
+def auth_reset_send():
+    """Mot de passe oublié : code envoyé par WhatsApp au numéro du compte."""
+    check_csrf()
+    email = str((request.get_json(silent=True) or {}).get("email", "")).strip().lower()
+    u = db().execute("SELECT * FROM users WHERE email = ?", (email,)).fetchone()
+    if not u or not u["phone"]:
+        return jsonify({"error": "Aucun numéro n'est associé à ce compte : écris-nous pour récupérer ton accès."}), 400
+    return _send_otp(u["phone"], masked=True)
+
+
+@app.route("/api/auth/reset/verify", methods=["POST"])
+def auth_reset_verify():
+    check_csrf()
+    b = request.get_json(silent=True) or {}
+    email, pw = str(b.get("email", "")).strip().lower(), str(b.get("password", ""))
+    u = db().execute("SELECT * FROM users WHERE email = ?", (email,)).fetchone()
+    if not u or not u["phone"]:
+        return jsonify({"error": "Compte introuvable."}), 400
+    if (p := _password_problem(pw)):
+        return jsonify({"error": p}), 400
+    err = _check_otp(u["phone"], re.sub(r"\D", "", str(b.get("code", ""))))
+    if err:
+        return err
+    db().execute("UPDATE users SET password_hash = ? WHERE id = ?", (generate_password_hash(pw), u["id"]))
+    db().commit()
+    return _login(u["id"])
+
+
+@app.route("/compte", methods=["GET", "POST"])
+@login_required
+def compte():
+    u = g.user
+    if request.method == "POST":
+        check_csrf()
+        f = request.form
+        action = f.get("action")
+        if action == "profil":
+            name = f.get("name", "").strip()[:100]
+            email = f.get("email", "").strip().lower()[:200] or None
+            if not name:
+                flash("Le nom ne peut pas être vide.")
+            elif email and not EMAIL_RE.match(email):
+                flash("Adresse e-mail invalide.")
+            elif email and db().execute("SELECT 1 FROM users WHERE email = ? AND id != ?", (email, u["id"])).fetchone():
+                flash("Cet e-mail est déjà utilisé par un autre compte.")
+            elif not email and not u["phone"]:
+                flash("Garde au moins un e-mail ou un numéro pour pouvoir te reconnecter.")
+            else:
+                db().execute("UPDATE users SET name = ?, email = ? WHERE id = ?", (name, email, u["id"]))
+                db().commit()
+                flash("Profil mis à jour.")
+        elif action == "password":
+            pw, old = f.get("password", ""), f.get("old_password", "")
+            if u["password_hash"] and not check_password_hash(u["password_hash"], old):
+                flash("Mot de passe actuel incorrect.")
+            elif not (u["email"] or f.get("email")):
+                flash("Ajoute d'abord un e-mail pour pouvoir te connecter avec un mot de passe.")
+            elif (p := _password_problem(pw)):
+                flash(p)
+            else:
+                db().execute("UPDATE users SET password_hash = ? WHERE id = ?", (generate_password_hash(pw), u["id"]))
+                db().commit()
+                flash("Mot de passe enregistré.")
+        return redirect(url_for("compte"))
+    return render_template("compte.html")
 
 
 @app.route("/connexion")
@@ -740,9 +944,10 @@ def create_demande():
     except ValueError:
         abort(400)
     service_id = f.get("service_id", "")
-    if not g.user:  # le numéro doit être vérifié par WhatsApp
-        flash("Connecte-toi pour envoyer ta demande.")
-        return redirect(url_for("connexion", next=url_for("club", club_id=c["id"], date=day.isoformat())))
+    if not g.user or not g.user["phone"]:  # un numéro vérifié est obligatoire pour réserver
+        flash("Connecte-toi et ajoute ton numéro pour envoyer ta demande.")
+        return redirect(url_for("compte") if g.user else
+                        url_for("connexion", next=url_for("club", club_id=c["id"], date=day.isoformat())))
     name = (f.get("name", "").strip() or g.user["name"] or "")[:100]
     phone = wa.pretty_phone(g.user["phone"])
     email, note = (f.get("email", "").strip() or g.user["email"] or "")[:200], f.get("note", "").strip()[:1000]

@@ -26,7 +26,7 @@
         {% endif %}
         {% if user %}
           <a href="{{ url_for('mes_resas') }}" class="nav-link {{ 'active' if request.endpoint == 'mes_resas' }}">Mes résas</a>
-          <a href="{{ url_for('mes_resas') }}" class="avatar" title="{{ user.name }}">{{ (user.name or '?')[:1]|upper }}</a>
+          <a href="{{ url_for('compte') }}" class="avatar" title="Mon compte · {{ user.name }}">{{ (user.name or '?')[:1]|upper }}</a>
         {% else %}
           <span class="topbar-tag">-{{ discount }}&nbsp;%</span>
           <a href="{{ url_for('connexion', next=request.full_path.rstrip('?') if request.endpoint not in ('connexion', 'index') else None) }}" class="btn ghost sm">Connexion</a>

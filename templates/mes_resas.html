@@ -45,12 +45,12 @@
       <p class="eyebrow dark">Salut {{ (user.name or '').split(' ')[0] }} 👋</p>
       <h1>Mes résas</h1>
     </div>
-    <form method="post" action="{{ url_for('deconnexion') }}">
-      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
-      <button class="linkbtn">Se déconnecter</button>
-    </form>
+    <a class="btn ghost sm" href="{{ url_for('compte') }}">⚙️ Mon compte</a>
   </div>
 
+  {% if not user.phone %}
+  <a class="phone-banner" href="{{ url_for('compte') }}">📱 <span><b>Ajoute ton numéro</b> : il est obligatoire pour réserver.</span> <span class="chev">›</span></a>
+  {% endif %}
   <div class="stats">
     <div class="stat stat-hero">
       <small>Économisé avec Resa Padel</small>

@@ -545,3 +545,34 @@ input:user-invalid { border-color: var(--danger); }
 .pair-box summary { cursor: pointer; color: var(--ink-2); font-size: .9rem; }
 .pair-code { font: 800 1.6rem var(--display); letter-spacing: .12em; color: var(--lime); }
 code { font-size: .88em; background: var(--surface-2); padding: 1px 6px; border-radius: 6px; }
+#sheet-phone[hidden] { display: none; }
+
+/* connexion : onglets téléphone / e-mail */
+.auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); margin-bottom: 16px; }
+.auth-tabs button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px; border-radius: 10px; cursor: pointer;
+  font: 600 .92rem var(--body); color: var(--muted); background: none; border: 0; transition: background .2s, color .2s;
+}
+.auth-tabs button svg { font-size: 1.05rem; }
+.auth-tabs button.active { background: var(--surface-2); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); }
+.auth-links { text-align: center; font-size: .88rem; color: var(--muted); margin: 14px 0 0; line-height: 2; }
+.muted-link { color: var(--muted) !important; }
+.pw-wrap { position: relative; display: block; }
+.pw-wrap input { padding-right: 46px; }
+.pw-eye { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: none; border: 0; cursor: pointer; font-size: 1.05rem; opacity: .6; padding: 8px; }
+.pw-eye:hover { opacity: 1; }
+
+/* mon compte */
+.acc-card { padding: 20px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); margin-bottom: 14px; }
+.acc-card h2 { font-size: 1.2rem; margin-bottom: 12px; }
+.acc-ok { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 1.05rem; }
+.acc-ok .badge { margin: 0; }
+.acc-warn { color: var(--warn); margin: 0 0 12px; }
+.acc-more summary { cursor: pointer; color: var(--lime); font-size: .9rem; margin-top: 8px; }
+.mt { margin-top: 14px; }
+.phone-banner {
+  display: flex; align-items: center; gap: 10px; padding: 14px 16px; margin-bottom: 16px; border-radius: 14px; color: var(--ink);
+  background: rgba(255, 205, 77, .1); border: 1px solid rgba(255, 205, 77, .4);
+}
+.phone-banner span:nth-child(1) { flex: 1; }
+.phone-banner .chev { margin-left: auto; }

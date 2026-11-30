@@ -40,9 +40,16 @@ Webhook Discord : sur ton serveur, *Paramètres du salon → Intégrations → W
 
 ### Comptes clients et connexion WhatsApp
 
-Les clients se connectent avec leur numéro : ils reçoivent un code à 6 chiffres sur WhatsApp (valable 10 min,
-5 essais, 1 envoi toutes les 45 s, 5 par heure). Pas de mot de passe. La session dure 90 jours.
-Il faut être connecté pour envoyer une demande : chaque numéro est donc vérifié.
+Deux façons de se connecter (onglets « Téléphone » / « E-mail ») :
+
+- **Téléphone** : code à 6 chiffres reçu sur WhatsApp (valable 10 min, 5 essais, 1 envoi toutes les 45 s, 5 par heure).
+- **E-mail + mot de passe** : création de compte, connexion (8 échecs max par 15 min), « mot de passe oublié »
+  par code WhatsApp envoyé au numéro du compte.
+
+La session dure 90 jours. **Un numéro vérifié est obligatoire pour réserver** : un client inscrit par e-mail
+ajoute son numéro (code WhatsApp) au moment de sa première demande ou depuis `/compte`. Si ce numéro appartenait
+à un compte « téléphone seul », les deux comptes sont fusionnés (demandes et favoris). Page `/compte` : nom,
+e-mail, mot de passe, numéro.
 
 Espace client (`/mes-resas`) : compteur d'économies, prochain match (ajout à l'agenda, itinéraire),
 onglets À venir / En attente / Historique (bouton « Re-réserver ») / Refusées-annulées, clubs favoris (étoile

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Mon compte · Resa Padel{% endblock %}
+{% block body_class %}account-page{% endblock %}
+{% block content %}
+<section class="wrap section" style="max-width:640px">
+  <a class="back" href="{{ url_for('mes_resas') }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg> Mes résas</a>
+  <div class="account-head">
+    <h1>Mon compte</h1>
+    <form method="post" action="{{ url_for('deconnexion') }}">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <button class="linkbtn">Se déconnecter</button>
+    </form>
+  </div>
+
+  <div class="acc-card">
+    <h2>📱 Téléphone</h2>
+    {% if user.phone %}
+      <p class="acc-ok"><b>{{ pretty_phone(user.phone) }}</b> <span class="badge confirmee">vérifié</span></p>
+      <p class="muted small">Tu peux te connecter avec ce numéro (code WhatsApp). C'est là qu'on t'envoie tes confirmations.</p>
+      <details class="acc-more"><summary>Changer de numéro</summary><div id="phone-box" class="mt"></div></details>
+    {% else %}
+      <p class="acc-warn">Aucun numéro : <b>obligatoire pour réserver</b>.</p>
+      <div id="phone-box"></div>
+    {% endif %}
+  </div>
+
+  <form method="post" class="acc-card">
+    <h2>👤 Profil</h2>
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <input type="hidden" name="action" value="profil">
+    <label class="field"><span>Prénom et nom</span><input name="name" value="{{ user.name or '' }}" maxlength="100" required autocomplete="name"></label>
+    <label class="field"><span>E-mail {% if not user.email %}<em>pour te connecter aussi par e-mail</em>{% endif %}</span>
+      <input name="email" type="email" value="{{ user.email or '' }}" maxlength="200" autocomplete="email"></label>
+    <button class="btn lime">Enregistrer</button>
+  </form>
+
+  <form method="post" class="acc-card">
+    <h2>🔒 Mot de passe</h2>
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <input type="hidden" name="action" value="password">
+    {% if not user.email %}
+      <p class="muted small">Ajoute d'abord un e-mail dans ton profil pour pouvoir te connecter avec un mot de passe.</p>
+    {% else %}
+      {% if user.password_hash %}
+        <label class="field"><span>Mot de passe actuel</span><input name="old_password" type="password" required autocomplete="current-password"></label>
+      {% else %}
+        <p class="muted small">Crée un mot de passe pour te connecter avec <b>{{ user.email }}</b>.</p>
+      {% endif %}
+      <label class="field"><span>{{ 'Nouveau mot de passe' if user.password_hash else 'Mot de passe' }} <em>8 caractères minimum</em></span>
+        <input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
+      <button class="btn ghost">{{ 'Changer le mot de passe' if user.password_hash else 'Créer mon mot de passe' }}</button>
+    {% endif %}
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='auth.js') }}"></script>
+<script>
+const box = document.getElementById('phone-box');
+if (box) mountAuth(box, { mode: 'link', autofocus: false, onDone: () => location.reload() });
+</script>
+{% endblock %}

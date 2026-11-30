@@ -59,11 +59,16 @@
     <div class="ticket" id="recap"></div>
 
     <div id="sheet-auth" {{ 'hidden' if user }}>
-      <p class="auth-intro">Pour envoyer ta demande, confirme ton numéro : on t'envoie un code sur WhatsApp.</p>
+      <p class="auth-intro">Connecte-toi ou crée ton compte pour envoyer ta demande.</p>
       <div id="auth-box"></div>
     </div>
 
-    <form id="sheet-form" method="post" action="{{ url_for('create_demande') }}" {{ 'hidden' if not user }}>
+    <div id="sheet-phone" {{ 'hidden' if not user or user.phone }}>
+      <p class="auth-intro">📱 <b>Un numéro est obligatoire pour réserver</b> : c'est là qu'on te confirme ta réservation.</p>
+      <div id="phone-box"></div>
+    </div>
+
+    <form id="sheet-form" method="post" action="{{ url_for('create_demande') }}" {{ 'hidden' if not user or not user.phone }}>
       <input type="hidden" name="csrf" value="{{ csrf_token() }}">
       <input type="hidden" name="club_id" value="{{ club.id }}">
       <input type="hidden" name="day" id="f-day">
@@ -72,7 +77,7 @@
       <input type="hidden" name="service_id" id="f-service">
       <div class="me-line" id="me-line">
         {% if user %}<span class="avatar sm">{{ (user.name or '?')[:1]|upper }}</span>
-        <span><b>{{ user.name }}</b><small>{{ pretty_phone(user.phone) }} · vérifié ✓</small></span>{% endif %}
+        <span><b>{{ user.name }}</b><small>{{ pretty_phone(user.phone) if user.phone }} · vérifié ✓</small></span>{% endif %}
       </div>
       <label class="field"><span>Nom sur la réservation</span><input name="name" maxlength="100" autocomplete="name" value="{{ user.name if user else '' }}" required></label>
       <label class="field"><span>Message <em>facultatif</em></span><textarea name="note" rows="2" maxlength="1000" placeholder="Une précision ?"></textarea></label>
@@ -87,7 +92,7 @@
 <script src="{{ url_for('static', filename='auth.js') }}"></script>
 <script>
 const CLUB = {{ club.id|tojson }};
-let LOGGED = {{ 'true' if user else 'false' }};
+let LOGGED = {{ 'true' if user else 'false' }}, HAS_PHONE = {{ 'true' if user and user.phone else 'false' }};
 const WANT_TIME = new URLSearchParams(location.search).get('time'), WANT_DUR = new URLSearchParams(location.search).get('duree');
 const daysEl = document.getElementById('days'), slotsEl = document.getElementById('slots'),
       statusEl = document.getElementById('status'), dlg = document.getElementById('dlg');
@@ -161,17 +166,24 @@ slotsEl.addEventListener('click', e => {
     <div><small>Terrain</small><b>${b.dataset.single ? 'Single (2 joueurs)' : 'Double (4 joueurs)'}</b></div>
     <div class="ticket-price"><small>Prix du terrain</small><b>${b.dataset.price}&nbsp;€</b><s>${b.dataset.orig}&nbsp;€</s></div>`;
   dlg.showModal();
-  if (!LOGGED) {
-    mountAuth(document.getElementById('auth-box'), { onDone: u => {
-      LOGGED = true;
-      document.getElementById('sheet-auth').hidden = true;
-      document.getElementById('sheet-form').hidden = false;
-      document.getElementById('me-line').innerHTML = `<span class="avatar sm">${esc((u.name || '?')[0].toUpperCase())}</span><span><b>${esc(u.name)}</b><small>Numéro vérifié ✓</small></span>`;
-      document.querySelector('#sheet-form input[name=name]').value = u.name || '';
-      document.querySelector('#sheet-form button[type=submit]').focus();
-    }});
-  }
+  if (!LOGGED) mountAuth(document.getElementById('auth-box'), { onDone: afterAuth });
+  else if (!HAS_PHONE) askPhone();
 });
+function showStep(id) {
+  ['sheet-auth', 'sheet-phone', 'sheet-form'].forEach(x => { document.getElementById(x).hidden = x !== id; });
+}
+function askPhone() {
+  showStep('sheet-phone');
+  mountAuth(document.getElementById('phone-box'), { mode: 'link', onDone: afterAuth });
+}
+function afterAuth(u) {
+  LOGGED = true; HAS_PHONE = !!u.has_phone;
+  if (!HAS_PHONE) return askPhone();
+  showStep('sheet-form');
+  document.getElementById('me-line').innerHTML = `<span class="avatar sm">${esc((u.name || '?')[0].toUpperCase())}</span><span><b>${esc(u.name)}</b><small>${esc(u.phone || '')} · vérifié ✓</small></span>`;
+  document.querySelector('#sheet-form input[name=name]').value = u.name || '';
+  document.querySelector('#sheet-form button[type=submit]').focus();
+}
 dlg.querySelector('.close').addEventListener('click', () => dlg.close());
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
