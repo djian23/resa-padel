@@ -262,6 +262,7 @@ init_db()
 
 
 def notify_discord(content=None, embeds=None):
+    """Webhook Discord : réservé aux nouvelles réservations (ne rien y envoyer d'autre)."""
     if not DISCORD_WEBHOOK_URL:
         return
     payload = {"allowed_mentions": {"parse": []}}
@@ -861,8 +862,6 @@ def annuler_demande(token):
         db().execute("UPDATE demandes SET status = 'annulee', admin_message = COALESCE(admin_message, ?), updated_at = ? "
                      "WHERE id = ?", ("Annulée par le client.", datetime.now().isoformat(timespec="seconds"), d["id"]))
         db().commit()
-        notify_discord(f"↩️ Demande #{d['id']} annulée par le client ({d['name']}) — {d['club_name']}, "
-                       f"{fmt_jour(d['day'])} à {d['time']}")
         flash("Demande annulée.")
     return redirect(safe_next(request.form.get("next"), url_for("demande", token=token)))
 
@@ -1097,7 +1096,6 @@ def admin_securite():
             db().commit()
             session["admin_v"] = version  # cette session reste connectée, les autres sont déconnectées
             app.logger.warning("Mot de passe admin modifié depuis %s", ip)
-            notify_discord("🔐 Le mot de passe admin de Resa Padel vient d'être modifié.")
             flash("Mot de passe admin modifié. Les autres sessions admin ont été déconnectées.")
             return redirect(url_for("admin_securite"))
         return redirect(url_for("admin_securite"))
