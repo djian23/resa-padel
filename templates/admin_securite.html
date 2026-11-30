@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Sécurité · Admin Resa Padel{% endblock %}
+{% block body_class %}admin-page{% endblock %}
+{% block content %}
+<section class="wrap section" style="max-width:560px">
+  <a class="back" href="{{ url_for('admin') }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg> Demandes</a>
+  <h1>Sécurité</h1>
+
+  {% if reset_mode %}
+    <div class="flash">⚠️ Mode secours actif (<code>ADMIN_PASSWORD_RESET=1</code>) : la connexion utilise la variable
+      <code>ADMIN_PASSWORD</code>. Définis un nouveau mot de passe ci-dessous, puis retire <code>ADMIN_PASSWORD_RESET</code> dans Railway.</div>
+  {% endif %}
+
+  <form method="post" class="acc-card" id="pwform" autocomplete="off">
+    <h2>🔒 Mot de passe admin</h2>
+    <p class="muted small">
+      {% if custom %}Dernière modification : {{ changed_at[:10]|jour }} à {{ changed_at[11:16] }}.
+      {% else %}Actuellement : le mot de passe défini dans Railway (<code>ADMIN_PASSWORD</code>).{% endif %}
+    </p>
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <input type="text" name="username" value="admin" autocomplete="username" hidden>
+
+    <label class="field"><span>Mot de passe actuel</span>
+      <span class="pw-wrap"><input name="current" type="password" required autocomplete="current-password">
+      <button type="button" class="pw-eye" aria-label="Afficher">👁</button></span></label>
+
+    <label class="field"><span>Nouveau mot de passe <em>{{ min_len }} caractères minimum</em></span>
+      <span class="pw-wrap"><input name="new" id="new" type="password" required minlength="{{ min_len }}" maxlength="200" autocomplete="new-password">
+      <button type="button" class="pw-eye" aria-label="Afficher">👁</button></span></label>
+    <div class="meter" aria-hidden="true"><span id="meter-bar"></span></div>
+    <p class="meter-label small" id="meter-label">&nbsp;</p>
+
+    <label class="field"><span>Confirmer le nouveau mot de passe</span>
+      <span class="pw-wrap"><input name="confirm" id="confirm" type="password" required autocomplete="new-password">
+      <button type="button" class="pw-eye" aria-label="Afficher">👁</button></span></label>
+    <p class="auth-err small" id="match"></p>
+
+    <div class="row-actions">
+      <button class="btn lime" id="submit">Changer le mot de passe</button>
+      <button type="button" class="btn ghost" id="gen">🎲 Générer un mot de passe</button>
+    </div>
+    <p class="muted small" id="gen-out"></p>
+  </form>
+
+  <div class="acc-card">
+    <h2>Bon à savoir</h2>
+    <ul class="muted small tips">
+      <li>Le mot de passe est enregistré <b>haché</b> (illisible) dans la base, jamais en clair.</li>
+      <li>Après un changement, toutes les autres sessions admin ouvertes sont déconnectées, et une alerte part sur Discord.</li>
+      <li>5 essais ratés depuis la même connexion : blocage 15 minutes.</li>
+      <li><b>Mot de passe oublié ?</b> Dans Railway → service <code>resa-padel</code> → Variables : mets
+        <code>ADMIN_PASSWORD</code> à une nouvelle valeur et ajoute <code>ADMIN_PASSWORD_RESET=1</code>. Connecte-toi
+        avec, change le mot de passe ici, puis supprime <code>ADMIN_PASSWORD_RESET</code>.</li>
+    </ul>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const form = document.getElementById('pwform'), nw = document.getElementById('new'), cf = document.getElementById('confirm');
+const bar = document.getElementById('meter-bar'), label = document.getElementById('meter-label'), match = document.getElementById('match');
+const MIN = {{ min_len }};
+form.querySelectorAll('.pw-eye').forEach(b => b.addEventListener('click', () => {
+  const i = b.previousElementSibling; i.type = i.type === 'password' ? 'text' : 'password';
+}));
+function score(p) {
+  if (!p) return 0;
+  let s = Math.min(4, Math.floor(p.length / 4));
+  s += /[a-z]/.test(p) + /[A-Z]/.test(p) + /\d/.test(p) + /[^\w]/.test(p);
+  if (new Set(p).size < 6) s = Math.min(s, 2);
+  if (p.length < MIN) s = Math.min(s, 3);
+  return Math.min(8, s);
+}
+function update() {
+  const s = score(nw.value), pct = s / 8 * 100;
+  const [txt, col] = !nw.value ? ['', 'transparent'] : nw.value.length < MIN ? [`Trop court (${nw.value.length}/${MIN})`, 'var(--danger)']
+    : s <= 4 ? ['Faible', 'var(--danger)'] : s <= 6 ? ['Correct', 'var(--warn)'] : ['Solide', 'var(--ok)'];
+  bar.style.width = pct + '%'; bar.style.background = col; label.textContent = txt || ' '; label.style.color = col;
+  match.textContent = cf.value && cf.value !== nw.value ? 'Les deux mots de passe ne correspondent pas.' : '';
+}
+nw.addEventListener('input', update); cf.addEventListener('input', update);
+form.addEventListener('submit', e => {
+  if (nw.value.length < MIN || nw.value !== cf.value) { e.preventDefault(); update(); }
+});
+document.getElementById('gen').addEventListener('click', () => {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789-_!@#%';
+  const a = crypto.getRandomValues(new Uint32Array(20));
+  const pw = Array.from(a, x => chars[x % chars.length]).join('');
+  nw.value = cf.value = pw; nw.type = cf.type = 'text'; update();
+  document.getElementById('gen-out').textContent = '👆 Note-le dans ton gestionnaire de mots de passe avant de valider.';
+});
+</script>
+{% endblock %}

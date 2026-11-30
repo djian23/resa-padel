@@ -220,6 +220,11 @@ def init_db():
                 sent_count INTEGER NOT NULL DEFAULT 1,
                 window_start REAL NOT NULL
             );
+            CREATE TABLE IF NOT EXISTS settings (
+                key TEXT PRIMARY KEY,
+                value TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            );
             CREATE TABLE IF NOT EXISTS favorites (
                 user_id INTEGER NOT NULL,
                 club_id TEXT NOT NULL,
@@ -392,10 +397,38 @@ def parse_day(value):
     return d if d in available_days() else None
 
 
+def get_setting(key, default=None):
+    row = db().execute("SELECT value FROM settings WHERE key = ?", (key,)).fetchone()
+    return row["value"] if row else default
+
+
+def set_setting(key, value):
+    db().execute(
+        "INSERT INTO settings (key, value, updated_at) VALUES (?,?,?) "
+        "ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at",
+        (key, value, datetime.now().isoformat(timespec="seconds")),
+    )
+
+
+def admin_password_ok(pw):
+    """Mot de passe admin : celui défini depuis /admin/securite (haché en base) s'il existe,
+    sinon la variable ADMIN_PASSWORD. ADMIN_PASSWORD_RESET=1 force la variable (secours en cas d'oubli)."""
+    stored = get_setting("admin_password_hash")
+    if stored and os.environ.get("ADMIN_PASSWORD_RESET") != "1":
+        return check_password_hash(stored, pw)
+    return bool(ADMIN_PASSWORD) and secrets.compare_digest(pw.encode(), ADMIN_PASSWORD.encode())
+
+
+def admin_session_version():
+    return get_setting("admin_version", "1")
+
+
 def admin_required(fn):
     @wraps(fn)
     def wrapper(*a, **kw):
-        if not session.get("admin"):
+        # une session admin ouverte avant un changement de mot de passe n'est plus valable
+        if not session.get("admin") or session.get("admin_v") != admin_session_version():
+            session.pop("admin", None)
             return redirect(url_for("admin_login", next=request.path))
         return fn(*a, **kw)
 
@@ -430,8 +463,18 @@ def _code_hash(phone, code):
     return hmac.new(app.secret_key.encode(), f"{phone}:{code}".encode(), hashlib.sha256).hexdigest()
 
 
+def client_ip():
+    """IP du visiteur. Derrière le proxy Railway, c'est la DERNIÈRE entrée de X-Forwarded-For
+    (ajoutée par le proxy) : les précédentes peuvent être inventées par le client."""
+    if os.environ.get("RAILWAY_ENVIRONMENT") or os.environ.get("TRUST_PROXY") == "1":
+        xff = [x.strip() for x in request.headers.get("X-Forwarded-For", "").split(",") if x.strip()]
+        if xff:
+            return xff[-1]
+    return request.remote_addr or ""
+
+
 def _ip_allowed(limit=20, window=3600):
-    ip = request.headers.get("X-Forwarded-For", request.remote_addr or "").split(",")[0].strip()
+    ip = client_ip()
     now = time.time()
     with _ip_lock:
         hits = [t for t in _ip_hits.get(ip, []) if now - t < window]
@@ -656,7 +699,7 @@ def auth_login():
     check_csrf()
     b = request.get_json(silent=True) or {}
     email, pw = str(b.get("email", "")).strip().lower()[:200], str(b.get("password", ""))
-    ip = request.headers.get("X-Forwarded-For", request.remote_addr or "").split(",")[0].strip()
+    ip = client_ip()
     if _too_many_failures("e:" + email) or _too_many_failures("ip:" + ip, limit=30):
         return jsonify({"error": "Trop de tentatives. Réessaie dans 15 minutes."}), 429
     u = db().execute("SELECT * FROM users WHERE email = ?", (email,)).fetchone()
@@ -998,19 +1041,77 @@ def demande(token):
 def admin_login():
     if request.method == "POST":
         check_csrf()
-        if ADMIN_PASSWORD and secrets.compare_digest(request.form.get("password", ""), ADMIN_PASSWORD):
+        ip = client_ip()
+        if _too_many_failures("admin:" + ip, limit=5) or _too_many_failures("admin:*", limit=30):
+            flash("Trop de tentatives. Réessaie dans 15 minutes.")
+            return render_template("login.html"), 429
+        if admin_password_ok(request.form.get("password", "")):
+            csrf = session.get("csrf")
+            session.clear() if not g.user else None  # nouvelle session (garde le client connecté s'il y en a un)
             session["admin"] = True
+            session["admin_v"] = admin_session_version()
+            if csrf:
+                session["csrf"] = csrf
             nxt = request.args.get("next", "")
-            return redirect(nxt if nxt.startswith("/admin") else url_for("admin"))
+            return redirect(nxt if nxt.startswith("/admin") and not nxt.startswith("//") else url_for("admin"))
+        _record_failure("admin:" + ip)
+        _record_failure("admin:*")
+        app.logger.warning("Échec de connexion admin depuis %s", ip)
         time.sleep(1)
-        flash("Mot de passe incorrect." if ADMIN_PASSWORD else "ADMIN_PASSWORD n'est pas configuré sur le serveur.")
+        flash("Mot de passe incorrect." if (ADMIN_PASSWORD or get_setting("admin_password_hash"))
+              else "ADMIN_PASSWORD n'est pas configuré sur le serveur.")
     return render_template("login.html")
+
+
+ADMIN_PW_MIN = 12
+
+
+@app.route("/admin/securite", methods=["GET", "POST"])
+@admin_required
+def admin_securite():
+    if request.method == "POST":
+        check_csrf()
+        f = request.form
+        current, new, confirm = f.get("current", ""), f.get("new", ""), f.get("confirm", "")
+        ip = client_ip()
+        if _too_many_failures("admin-change:" + ip, limit=5):
+            flash("Trop de tentatives. Réessaie dans 15 minutes.")
+        elif not admin_password_ok(current):
+            _record_failure("admin-change:" + ip)
+            time.sleep(1)
+            flash("Mot de passe actuel incorrect.")
+        elif len(new) < ADMIN_PW_MIN:
+            flash(f"Le nouveau mot de passe doit faire au moins {ADMIN_PW_MIN} caractères.")
+        elif len(new) > 200:
+            flash("Mot de passe trop long.")
+        elif new != confirm:
+            flash("Les deux nouveaux mots de passe ne sont pas identiques.")
+        elif new == current:
+            flash("Le nouveau mot de passe doit être différent de l'actuel.")
+        elif len(set(new)) < 6:
+            flash("Mot de passe trop simple : varie les caractères.")
+        else:
+            version = str(int(admin_session_version()) + 1)
+            set_setting("admin_password_hash", generate_password_hash(new))
+            set_setting("admin_version", version)
+            db().commit()
+            session["admin_v"] = version  # cette session reste connectée, les autres sont déconnectées
+            app.logger.warning("Mot de passe admin modifié depuis %s", ip)
+            notify_discord("🔐 Le mot de passe admin de Resa Padel vient d'être modifié.")
+            flash("Mot de passe admin modifié. Les autres sessions admin ont été déconnectées.")
+            return redirect(url_for("admin_securite"))
+        return redirect(url_for("admin_securite"))
+    stored = get_setting("admin_password_hash")
+    changed = db().execute("SELECT updated_at FROM settings WHERE key = 'admin_password_hash'").fetchone()
+    return render_template("admin_securite.html", custom=bool(stored), changed_at=changed["updated_at"] if changed else None,
+                           reset_mode=os.environ.get("ADMIN_PASSWORD_RESET") == "1", min_len=ADMIN_PW_MIN)
 
 
 @app.route("/admin/logout", methods=["POST"])
 def admin_logout():
     check_csrf()
     session.pop("admin", None)
+    session.pop("admin_v", None)
     return redirect(url_for("index"))
 
 

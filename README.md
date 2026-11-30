@@ -20,7 +20,8 @@ ADMIN_PASSWORD=monmotdepasse .venv/bin/python app.py      # http://localhost:500
 
 | Variable | Rôle | Défaut |
 |---|---|---|
-| `ADMIN_PASSWORD` | mot de passe de `/admin` (**obligatoire**) | — |
+| `ADMIN_PASSWORD` | mot de passe initial de `/admin` (ensuite, change-le depuis `/admin/securite`) | — |
+| `ADMIN_PASSWORD_RESET` | `1` = secours si mot de passe oublié : `ADMIN_PASSWORD` redevient valable | — |
 | `SECRET_KEY` | clé de session, une longue chaîne aléatoire (**obligatoire en prod**) | aléatoire à chaque démarrage |
 | `DISCORD_WEBHOOK_URL` | webhook Discord qui reçoit chaque nouvelle demande | désactivé |
 | `SITE_URL` | URL publique du site, pour le lien dans la notif Discord | URL de la requête |

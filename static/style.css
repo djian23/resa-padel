@@ -576,3 +576,7 @@ code { font-size: .88em; background: var(--surface-2); padding: 1px 6px; border-
 }
 .phone-banner span:nth-child(1) { flex: 1; }
 .phone-banner .chev { margin-left: auto; }
+.meter { height: 6px; border-radius: 99px; background: var(--bg); overflow: hidden; margin: -4px 0 6px; }
+.meter span { display: block; height: 100%; width: 0; border-radius: 99px; transition: width .25s, background .25s; }
+.meter-label { margin: 0 0 12px; font-weight: 600; }
+.tips { padding-left: 18px; margin: 0; display: grid; gap: 8px; }
